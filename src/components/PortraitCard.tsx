@@ -15,9 +15,9 @@ export interface PortraitCardProps {
    */
   name: string;
   /**
-   * Роль під іменем.
+   * Роль під іменем. Без неї на плашці лишається тільки ім'я.
    */
-  role: string;
+  role?: string;
 }
 
 /**
@@ -34,12 +34,14 @@ export function PortraitCard({ image, alt, name, role }: PortraitCardProps) {
         alt={alt}
         fill
         priority
-        sizes="(min-width: 768px) 33vw, 100vw"
+        sizes="(min-width: 1024px) 33vw, 100vw"
         className="object-cover object-top"
       />
       <figcaption className="absolute inset-x-3 bottom-3 flex flex-col gap-2 rounded-card border border-line bg-canvas/60 px-4 py-3 backdrop-blur-glass">
         <span className="font-display text-heading text-ink">{name}</span>
-        <span className="font-text text-caption text-ink-muted">{role}</span>
+        {role ? (
+          <span className="font-text text-caption text-ink-muted">{role}</span>
+        ) : null}
       </figcaption>
     </figure>
   );

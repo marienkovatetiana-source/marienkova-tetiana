@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import type { ReactNode } from "react";
 
 export interface NavigationItem {
   /** Стабільний ідентифікатор пункту; за ним визначається активний. */
@@ -21,6 +22,11 @@ export interface NavigationProps {
    * Порожнє значення означає, що активного пункту немає.
    */
   activeId?: string;
+  /**
+   * Додаткові дії у згорнутому меню під пунктами (наприклад, Resume і
+   * LinkedIn). Від `lg` не показуються.
+   */
+  menuActions?: ReactNode;
 }
 
 const defaultItems: NavigationItem[] = [
@@ -33,15 +39,19 @@ const defaultItems: NavigationItem[] = [
 const focusRing =
   "outline-ink focus-visible:outline-2 focus-visible:outline-offset-2";
 
+// Matches the Tailwind `lg` breakpoint.
+const wideScreen = "(min-width: 64rem)";
+
 /**
  * Навігація сайту. На широкому екрані пункти стоять у ряд. На вузькому
- * меню згортається в кнопку; відкрите меню лежить поверх контенту й не
- * зсуває сторінку. Закривається клавішею Escape, кліком поза меню або
+ * меню згортається в кнопку; відкрите меню лежить поверх контенту, не
+ * зсуває сторінку, а сторінка під ним не прокручується. Закривається клавішею Escape, кліком поза меню або
  * вибором пункту.
  */
 export function Navigation({
   items = defaultItems,
   activeId = "",
+  menuActions,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
@@ -61,19 +71,33 @@ export function Navigation({
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     }
 
+    // The page under the open menu does not scroll.
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+
+    // On a wide screen there is no collapsed menu, so close it.
+    const media = window.matchMedia(wideScreen);
+    function onWidthChange() {
+      if (media.matches) setOpen(false);
+    }
+
+    media.addEventListener("change", onWidthChange);
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
     return () => {
+      root.style.overflow = previousOverflow;
+      media.removeEventListener("change", onWidthChange);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [open]);
 
-  const listClasses = [
+  const panelClasses = [
     open
       ? "absolute right-0 top-full z-10 mt-2 flex w-max flex-col gap-2 rounded-card border border-line bg-canvas p-3"
       : "hidden",
-    "md:static md:mt-0 md:flex md:w-auto md:flex-row md:gap-2 md:rounded-none md:border-0 md:bg-transparent md:p-0",
+    "lg:static lg:mt-0 lg:flex lg:w-auto lg:flex-row lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0",
   ].join(" ");
 
   return (
@@ -84,32 +108,42 @@ export function Navigation({
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}
-        className={`rounded-control border border-ink-muted bg-canvas px-4 py-3 font-display text-label text-ink transition-colors hover:border-accent hover:bg-accent md:hidden ${focusRing}`}
+        className={`rounded-control border border-ink-muted bg-canvas px-4 py-3 font-display text-label text-ink transition-colors hover:border-accent hover:bg-accent lg:hidden ${focusRing}`}
       >
         {open ? "Close" : "Menu"}
       </button>
 
-      <ul id={listId} className={listClasses}>
-        {items.map((item) => {
-          const active = item.id === activeId;
-          return (
-            <li key={item.id}>
-              <a
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={`block rounded-control px-4 py-3 font-display text-label transition-colors md:py-2 ${focusRing} ${
-                  active
-                    ? "bg-ink text-accent"
-                    : "text-ink-muted hover:text-accent-deep"
-                }`}
-              >
-                {item.label}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <div id={listId} className={panelClasses}>
+        <ul className="flex flex-col gap-2 lg:flex-row">
+          {items.map((item) => {
+            const active = item.id === activeId;
+            return (
+              <li key={item.id}>
+                <a
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`block rounded-control px-4 py-3 font-display text-label transition-colors lg:py-2 ${focusRing} ${
+                    active
+                      ? "bg-ink text-accent"
+                      : "text-ink-muted hover:text-accent-deep"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        {menuActions ? (
+          <div
+            onClick={() => setOpen(false)}
+            className="flex flex-col items-start gap-2 border-t border-line pt-2 lg:hidden"
+          >
+            {menuActions}
+          </div>
+        ) : null}
+      </div>
     </nav>
   );
 }
