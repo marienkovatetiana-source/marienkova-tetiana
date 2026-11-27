@@ -60,7 +60,7 @@ import { Header } from "@/components/Header";
     brandHref: { control: "text" },
     activeId: {
       control: "select",
-      options: ["", "work", "services", "process", "experience", "contact"],
+      options: ["", "work", "about", "contact"],
     },
     avatar: { control: false },
     actions: { control: false },

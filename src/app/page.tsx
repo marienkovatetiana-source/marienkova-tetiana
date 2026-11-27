@@ -1,6 +1,5 @@
 import { ApproachSection } from "@/components/sections/ApproachSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { NavSection } from "@/components/sections/NavSection";
@@ -23,7 +22,6 @@ export default function Home() {
         <ServicesSection />
         <ProcessSection />
         <ApproachSection />
-        <ExperienceSection />
         <ReviewsSection />
         <ContactSection />
       </main>

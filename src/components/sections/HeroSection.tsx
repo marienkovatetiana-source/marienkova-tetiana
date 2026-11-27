@@ -2,7 +2,6 @@ import portrait from "@/assets/portrait.webp";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { PortraitCard } from "@/components/PortraitCard";
-import { resumeHref } from "./links";
 
 export function HeroSection() {
   return (
@@ -29,14 +28,6 @@ export function HeroSection() {
         <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center">
           <Button href="#contact" size="lg" arrow className="w-full md:w-auto">
             Contact me about a role
-          </Button>
-          <Button
-            href={resumeHref}
-            variant="secondary"
-            size="lg"
-            className="w-full md:w-auto"
-          >
-            Resume
           </Button>
         </div>
       </div>

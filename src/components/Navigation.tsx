@@ -14,7 +14,7 @@ export interface NavigationItem {
 
 export interface NavigationProps {
   /**
-   * Пункти меню. За замовчуванням: Work, Services, Process, Experience, Contact.
+   * Пункти меню. За замовчуванням: Work, About (веде на `#process`), Contact.
    */
   items?: NavigationItem[];
   /**
@@ -31,9 +31,8 @@ export interface NavigationProps {
 
 const defaultItems: NavigationItem[] = [
   { id: "work", label: "Work", href: "#work" },
-  { id: "services", label: "Services", href: "#services" },
-  { id: "process", label: "Process", href: "#process" },
-  { id: "experience", label: "Experience", href: "#experience" },
+  // "About" leads to the "How I work" section.
+  { id: "about", label: "About", href: "#process" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 

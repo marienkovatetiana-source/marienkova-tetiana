@@ -35,13 +35,15 @@ const tools = [
 export function ProcessSection() {
   return (
     <section id="process" className="flex scroll-mt-section flex-col gap-6 pb-section">
-      <Badge>How I work</Badge>
-      <h2 className="font-display text-heading text-ink md:text-display">
-        From research to a live site
-      </h2>
-      <p className="font-text text-body text-ink-muted">
-        I build your website myself.
-      </p>
+      <Reveal className="flex flex-col gap-6">
+        <Badge>How I work</Badge>
+        <h2 className="font-display text-heading text-ink md:text-display">
+          From research to a live site
+        </h2>
+        <p className="font-text text-body text-ink-muted">
+          I build your website myself.
+        </p>
+      </Reveal>
       {/* From `lg` cards 2 and 4 sit lower; the bottom padding holds the shift. */}
       <ol className="grid gap-6 lg:grid-cols-2 lg:pb-section">
         {steps.map((step, index) => (

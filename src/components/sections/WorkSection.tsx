@@ -41,7 +41,9 @@ const works: {
 export function WorkSection() {
   return (
     <section id="work" className="flex scroll-mt-section flex-col gap-6 pb-section">
-      <Badge as="h2">Selected work</Badge>
+      <Reveal className="flex flex-col gap-6">
+        <Badge as="h2">Selected work</Badge>
+      </Reveal>
       <div className="grid gap-6 lg:grid-cols-2">
         {works.map((work, index) => (
           <Reveal
