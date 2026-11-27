@@ -1,7 +1,7 @@
 export type ContactFieldName = "name" | "email" | "message";
 
 export interface ContactState {
-  status: "idle" | "error" | "success";
+  status: "idle" | "error" | "failed" | "success";
   values: Record<ContactFieldName, string>;
   errors: Partial<Record<ContactFieldName, string>>;
 }
