@@ -28,7 +28,9 @@ const reviews = [
 export function ReviewsSection() {
   return (
     <section id="reviews" className="flex scroll-mt-section flex-col gap-6 pb-section">
-      <Badge as="h2">Client reviews</Badge>
+      <Reveal className="flex flex-col gap-6">
+        <Badge as="h2">Client reviews</Badge>
+      </Reveal>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {reviews.map((review, index) => (
           // From `md` to `lg` the third card spans both columns.

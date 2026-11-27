@@ -50,10 +50,12 @@ function dividers(index: number) {
 export function ServicesSection() {
   return (
     <section id="services" className="flex scroll-mt-section flex-col gap-6 pb-section">
-      <Badge>What I do</Badge>
-      <h2 className="font-display text-heading text-ink md:text-display">
-        Design and code from one person
-      </h2>
+      <Reveal className="flex flex-col gap-6">
+        <Badge>What I do</Badge>
+        <h2 className="font-display text-heading text-ink md:text-display">
+          Design and code from one person
+        </h2>
+      </Reveal>
       <Reveal>
         <ul className="grid overflow-hidden rounded-card border border-line md:grid-cols-2 xl:grid-cols-3">
           {services.map((service, index) => (

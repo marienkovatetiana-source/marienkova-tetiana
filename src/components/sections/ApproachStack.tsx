@@ -5,6 +5,7 @@ import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { StackCard } from "@/components/StackCard";
 import { StackCounter } from "@/components/StackCounter";
+import { Reveal } from "./Reveal";
 
 const decisions = [
   {
@@ -64,10 +65,12 @@ export function ApproachStack() {
       <div className="lg:w-1/3">
         {/* From `lg` the heading stays beside the cards, with the counter. */}
         <div className="flex flex-col gap-6 lg:sticky lg:top-section">
-          <Badge>Approach</Badge>
-          <h2 className="font-display text-heading text-ink md:text-display">
-            Decisions that shape every site
-          </h2>
+          <Reveal className="flex flex-col gap-6">
+            <Badge>Approach</Badge>
+            <h2 className="font-display text-heading text-ink md:text-display">
+              Decisions that shape every site
+            </h2>
+          </Reveal>
           <div
             className={`hidden lg:block ${onCallToAction ? "lg:invisible" : ""}`}
           >
@@ -85,20 +88,24 @@ export function ApproachStack() {
             className={`md:sticky md:top-section ${offsets[index]}`}
           >
             <div className={cardBox}>
-              <StackCard {...decision} />
+              <Reveal className="flex flex-1 flex-col">
+                <StackCard {...decision} />
+              </Reveal>
             </div>
           </li>
         ))}
         <li className={`md:sticky md:top-section ${offsets[3]}`}>
           <div className={cardBox}>
-            <StackCard
-              tone="accent"
-              title="Looking for a UI/UX designer who codes?"
-            >
-              <Button href="#contact" variant="secondary" arrow className="w-full md:w-auto">
-                Contact me about a role
-              </Button>
-            </StackCard>
+            <Reveal className="flex flex-1 flex-col">
+              <StackCard
+                tone="accent"
+                title="Looking for a UI/UX designer who codes?"
+              >
+                <Button href="#contact" variant="secondary" arrow className="w-full md:w-auto">
+                  Contact me about a role
+                </Button>
+              </StackCard>
+            </Reveal>
           </div>
         </li>
         {/* Room to scroll, so the call to action stays on top for a moment. */}

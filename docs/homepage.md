@@ -6,23 +6,23 @@
 
 Референси (для звірки, якщо доступний браузер; копіювати не піксель у піксель, а переносити ідею в нашу систему — світлий фон, лайм, `rounded-card`, Badge):
 - himeshmehta.in — секція «How it works» (картки «драбинкою», розкриття тексту при наведенні) → наш `process`;
-- hereisramy.com — «Decisions behind my work» (картки-«аркуші» із загнутим кутом і тегами) → наш `work`; «No guesswork…» (картки, що липнуть і накладаються стосом) → наш `approach`; «My Leadership record» (цитата + список, що розкривається) → наш `experience`;
+- hereisramy.com — «Decisions behind my work» (картки-«аркуші» із загнутим кутом і тегами) → наш `work`; «No guesswork…» (картки, що липнуть і накладаються стосом) → наш `approach`;
 - awmedia.marketing — сітка 6 сервісів із тонкими лініями → наш `services`; «How we work» (лічильник змінюється разом із карткою) → лічильник у `approach`.
 
-Порядок секцій: nav → top → work → services → process → approach → experience → reviews → contact → footer.
+Порядок секцій: nav → top → work → services → process → approach → reviews → contact → footer.
 
 ## 0. Навігація — `nav`
-- Зміст: бренд (аватар, ім'я) → `#top`; пункти Work → `#work`, Services → `#services`, Process → `#process`, Experience → `#experience`, Contact → `#contact`; кнопки LinkedIn (ghost) і Resume (PDF) (soft). Липка; ховається при скролі вниз, з'являється при скролі вгору.
+- Зміст: бренд (аватар, ім'я) → `#top`; пункти Work → `#work`, About → `#process` (секція How I work), Contact → `#contact`; кнопки LinkedIn (ghost) і Resume (PDF) (soft). Липка; ховається при скролі вниз, з'являється при скролі вгору.
 - 375 і 768: бренд зліва, кнопка меню справа; меню поверх сторінки, сторінка під ним не прокручується; у меню пункти, Resume і LinkedIn.
-- 1024: пункти в рядок, LinkedIn і Resume праворуч. Якщо 5 пунктів і 2 кнопки не вміщаються — кнопка меню до 1024, у рядок з `xl:` (так зроблено в awmedia.marketing); у Navigation, історії й CLAUDE.md змінити брейкпоінт.
+- 1024: пункти в рядок, LinkedIn і Resume праворуч. Якщо пункти і 2 кнопки не вміщаються — кнопка меню до 1024, у рядок з `xl:` (так зроблено в awmedia.marketing); у Navigation, історії й CLAUDE.md змінити брейкпоінт.
 - 1440: як 1024, вміст у фіксованій ширині.
 - Пізніше (тижні 5–6, коли будуть сторінки кейсів): випадне меню Work з превʼю трьох кейсів, як у awmedia.marketing. Зараз не робимо.
 
 ## 1. Перший екран — `top`
 Без змін.
-- Зміст: роль «UI/UX Designer & Front-end Developer» у Badge над заголовком; заголовок «I design and code websites for businesses starting from zero»; підзаголовок «From competitor research to live code, I build multi-page sites that turn a company's strengths into a clear user path.»; основна кнопка «Contact me about a role» → `#contact`, другорядна «Resume»; портрет (на плашці лише ім'я).
-- 375: текст, кнопки одна під одною на всю ширину, портрет під кнопками.
-- 768: портрет під текстом, кнопки в ряд за шириною тексту.
+- Зміст: роль «UI/UX Designer & Front-end Developer» у Badge над заголовком; заголовок «I design and code websites for businesses starting from zero»; підзаголовок «From competitor research to live code, I build multi-page sites that turn a company's strengths into a clear user path.»; кнопка «Contact me about a role» → `#contact` (Resume лишається тільки в шапці); портрет (на плашці лише ім'я).
+- 375: текст, кнопка на всю ширину, портрет під кнопкою.
+- 768: портрет під текстом, кнопка за шириною тексту.
 - 1024 і 1440: текст ліворуч, портрет праворуч.
 
 ## 2. Обрані роботи — `work` (картки-«аркуші», як у hereisramy.com)
@@ -82,17 +82,8 @@
 - 768, 1024 і 1440: картки липнуть (`position: sticky`) і при скролі накладаються одна на одну стосом, кожна наступна трохи нижче попередньої (зсув кроками відступів). На 1024 і 1440 ліворуч липкий лічильник «01 / 03», який змінюється, коли наступна картка доходить до верху; на картці-заклику лічильник зникає.
 - 375: картки звичайним списком одна під одною, без липкості; номер усередині картки, окремого лічильника немає.
 
-## 6. Experience — `experience` (замість About; як «My Leadership record» у hereisramy.com)
-- Зміст: Badge «Experience»; ліворуч картка-цитата: «I design and code websites for businesses starting from zero.» і кнопка «Resume» (secondary: soft зливається з карткою); праворуч список, що розкривається:
-
-| Рядок | Тривалість | Текст (розкривається) |
-|---|---|---|
-| Web and UI/UX design | 1 year | Multi-page websites from scratch for companies that had no site: research, design systems in Figma, responsive front-end. |
-| Content and SMM | ~4 years | Content and social media for a beauty salon. |
-
-- Назви компаній і дат не ставимо. Рядок — кнопка з `aria-expanded`, іконка «+»/«−» або стрілка з системи; можна відкрити кілька рядків.
-- 375 і 768: цитата над списком, на всю ширину.
-- 1024 і 1440: дві колонки, цитата ліворуч (липка, поки видно список), список праворуч.
+## 6. Experience — прибрано
+Секцію прибрано за рішенням Тетяни: досвід не акцентуємо. Компоненти `QuoteCard` і `DisclosureRow` лишаються в системі.
 
 ## 7. Відгуки — `reviews`
 Як зараз (заглушки, перед публікацією замінити справжніми або прибрати; кнопка «Contact me about a role» → `#contact`, другорядна).
@@ -138,8 +129,8 @@
 - Клітинка сітки сервісів (мітка, назва, опис).
 - Картка кроку (номер, заголовок, текст, що розкривається при наведенні/фокусі від `lg`).
 - Картка стосу + лічильник «01 / 03».
-- Рядок списку, що розкривається (Experience).
-- Картка-цитата (Experience).
+- Рядок списку, що розкривається (зараз на сторінці не використовується).
+- Картка-цитата (зараз на сторінці не використовується).
 - Пізніше: порівняльна картка «Two lanes» (як у awmedia.marketing) — лише коли буде вміст; випадне меню Work з превʼю.
 Кожен новий компонент системи — з історією в Storybook і рядком у CLAUDE.md. Секції — у `src/components/sections/`, без історій.
 
