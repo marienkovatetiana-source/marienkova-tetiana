@@ -18,10 +18,12 @@ const meta = {
 - \`cover\`: обкладинка; картинку імпортують з теки \`assets\`, не з \`public\`.
 - \`coverAlt\`: alt-текст обкладинки; за замовчуванням порожній, бо назва вже є в тексті посилання.
 - \`href\`: адреса сторінки кейсу.
-- \`layout\`: \`stacked\` (за замовчуванням) або \`wide\`.
+- \`layout\`: \`stacked\` (за замовчуванням), \`wide\` або \`sheet\`.
+- \`tone\`: фон «аркуша»: \`surface\`, \`accent\`, \`ink\`.
+- \`tags\`: теги внизу «аркуша».
 
 **Варіанти й стани**
-Дві розкладки: \`stacked\` — обкладинка над текстом; \`wide\` — від \`lg\` обкладинка (2/3 ширини) й текст поруч, на вужчих екранах як \`stacked\`. Стани:
+Розкладка \`sheet\`: «аркуш» із загнутим кутом (\`fold-corner\`, \`fold-flap\`), великий заголовок, опис, обкладинка, теги \`Tag\` і стрілка; при hover і focus стрілка повертається, картка піднімається на крок \`2\`, контур фокусу навколо всієї картки. Ще дві розкладки: \`stacked\` — обкладинка над текстом; \`wide\` — від \`lg\` обкладинка (2/3 ширини) й текст поруч, на вужчих екранах як \`stacked\`. Стани:
 - default: заливка \`surface\`, межа \`line\`.
 - hover: межа стає \`ink-muted\`, назва підкреслюється, іконка-стрілка на обкладинці повертається на 45° і міняє кольори (заливка \`accent-deep\`, стрілка \`accent\`).
 - focus: контур \`ink\` з відступом, видно при навігації клавішею Tab; іконка поводиться як при hover.
@@ -60,7 +62,9 @@ import { WorkCard } from "@/components/WorkCard";
     title: { control: "text" },
     description: { control: "text" },
     href: { control: "text" },
-    layout: { control: "inline-radio", options: ["stacked", "wide"] },
+    layout: { control: "inline-radio", options: ["stacked", "wide", "sheet"] },
+    tone: { control: "inline-radio", options: ["surface", "accent", "ink"] },
+    tags: { control: "object" },
     coverAlt: { control: "text" },
     cover: { control: false },
   },
@@ -70,7 +74,9 @@ import { WorkCard } from "@/components/WorkCard";
     cover,
     coverAlt: "",
     href: "#",
-    layout: "stacked",
+    layout: "sheet",
+    tone: "surface",
+    tags: ["Corporate website", "Careers page", "SEO"],
   },
 } satisfies Meta<typeof WorkCard>;
 
