@@ -1,11 +1,31 @@
 "use server";
 
+import { Resend } from "resend";
 import {
   honeypotName,
   initialContactState,
   messageLimit,
   type ContactState,
 } from "./contactState";
+
+// Resend's test sender delivers only to the address of the Resend account.
+const sender = "Портфоліо <onboarding@resend.dev>";
+const recipient = "marienkovatetiana@gmail.com";
+
+async function sendLetter(name: string, email: string, message: string) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error("RESEND_API_KEY is not set");
+
+  const resend = new Resend(apiKey);
+  const { error } = await resend.emails.send({
+    from: sender,
+    to: recipient,
+    replyTo: email,
+    subject: `Заявка з сайту від ${name.replace(/\s+/g, " ")}`,
+    text: `Ім'я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${message}`,
+  });
+  if (error) throw new Error(`${error.name}: ${error.message}`);
+}
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -48,7 +68,17 @@ export async function submitContact(
     return { status: "error", values, errors };
   }
 
-  // TODO: send the message (the destination is not decided yet). When sending
-  // is added, also handle the failure state from docs/homepage.md.
+  // A missing key, an exception and an error from Resend are handled alike.
+  try {
+    await sendLetter(name, email, message);
+  } catch (error) {
+    // Only the message: the key must never reach the logs.
+    console.error(
+      "Contact form: sending failed.",
+      error instanceof Error ? error.message : "Unknown error",
+    );
+    return { status: "failed", values, errors: {} };
+  }
+
   return success;
 }

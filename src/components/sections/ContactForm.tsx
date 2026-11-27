@@ -12,6 +12,9 @@ import {
   type ContactFieldName,
 } from "./contactState";
 
+// Shown publicly in the failure message.
+const contactEmail = "marienkovatetiana@gmail.com";
+
 const fieldOrder: ContactFieldName[] = ["name", "email", "message"];
 const fieldId = (name: ContactFieldName) => `contact-${name}`;
 
@@ -23,11 +26,13 @@ export function ContactForm() {
   // Controlled fields: React 19 resets uncontrolled ones after every action.
   const [values, setValues] = useState(state.values);
   const summaryRef = useRef<HTMLDivElement>(null);
+  const failureRef = useRef<HTMLParagraphElement>(null);
   const sendingRef = useRef(false);
 
   useEffect(() => {
     sendingRef.current = false;
     if (state.status === "error") summaryRef.current?.focus();
+    if (state.status === "failed") failureRef.current?.focus();
   }, [state]);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -101,6 +106,21 @@ export function ContactForm() {
                 )}
               </ul>
             </div>
+          ) : null}
+
+          {state.status === "failed" ? (
+            <p
+              ref={failureRef}
+              tabIndex={-1}
+              className="rounded-card border border-danger p-6 font-text text-body text-danger"
+            >
+              Your message didn&apos;t go through because of a technical error.
+              Try again, or write to me at{" "}
+              <a href={`mailto:${contactEmail}`} className="underline">
+                {contactEmail}
+              </a>
+              .
+            </p>
           ) : null}
 
           <form
