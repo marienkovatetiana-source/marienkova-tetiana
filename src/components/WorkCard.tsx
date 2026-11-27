@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { StaticImageData } from "next/image";
+import { Tag } from "./Tag";
 
 export interface WorkCardProps {
   /**
@@ -27,10 +28,44 @@ export interface WorkCardProps {
   href: string;
   /**
    * Розкладка: `stacked` — обкладинка над текстом; `wide` — від `lg`
-   * обкладинка й текст поруч.
+   * обкладинка й текст поруч; `sheet` — «аркуш» із загнутим кутом,
+   * кольоровим фоном і тегами.
    * @default "stacked"
    */
-  layout?: "stacked" | "wide";
+  layout?: "stacked" | "wide" | "sheet";
+  /**
+   * Фон «аркуша». Діє лише з `layout="sheet"`.
+   * @default "surface"
+   */
+  tone?: "surface" | "accent" | "ink";
+  /**
+   * Теги внизу «аркуша». Діє лише з `layout="sheet"`.
+   */
+  tags?: string[];
+}
+
+const sheetTones = {
+  surface: "bg-surface text-ink",
+  accent: "bg-accent text-ink",
+  ink: "bg-ink text-canvas",
+};
+
+function Arrow() {
+  return (
+    <svg
+      viewBox="0 0 14 14"
+      fill="none"
+      className="h-4 w-4 transition-transform group-hover:rotate-45 group-focus-visible:rotate-45"
+    >
+      <path
+        d="M4 10L10 4M10 4H5M10 4V9"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 /**
@@ -45,7 +80,64 @@ export function WorkCard({
   coverAlt = "",
   href,
   layout = "stacked",
+  tone = "surface",
+  tags = [],
 }: WorkCardProps) {
+  if (layout === "sheet") {
+    const dark = tone === "ink";
+    const muted = dark
+      ? "text-canvas"
+      : tone === "accent"
+        ? "text-ink"
+        : "text-ink-muted";
+    return (
+      <Link
+        href={href}
+        className="group flex h-full flex-col rounded-card outline-ink focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        {/* The fold clips its element, so the focus outline stays on the link. */}
+        <div
+          className={`fold-corner relative flex flex-1 flex-col gap-4 rounded-card p-6 transition-transform group-hover:-translate-y-2 group-focus-visible:-translate-y-2 motion-reduce:transition-none ${sheetTones[tone]}`}
+        >
+          <span
+            aria-hidden="true"
+            className={`fold-flap absolute right-0 top-0 ${dark ? "bg-ink-muted" : "bg-line"}`}
+          />
+          <h3 className="pr-8 font-display text-heading md:text-display">
+            {title}
+          </h3>
+          <p className={`font-text text-body ${muted}`}>{description}</p>
+          <div className="relative aspect-cover overflow-hidden rounded-card bg-line">
+            <Image
+              src={cover}
+              alt={coverAlt}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+          <div className="mt-auto flex items-end justify-between gap-4">
+            <ul className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <li key={tag}>
+                  <Tag tone={dark ? "dark" : "light"}>{tag}</Tag>
+                </li>
+              ))}
+            </ul>
+            <span
+              aria-hidden="true"
+              className={`grid h-8 w-8 flex-none place-items-center rounded-control ${
+                dark ? "bg-accent text-accent-deep" : "bg-accent-deep text-accent"
+              }`}
+            >
+              <Arrow />
+            </span>
+          </div>
+        </div>
+      </Link>
+    );
+  }
+
   const wide = layout === "wide";
 
   return (
@@ -75,19 +167,7 @@ export function WorkCard({
           aria-hidden="true"
           className="absolute bottom-3 left-3 grid h-8 w-8 place-items-center rounded-control border border-canvas/50 bg-accent/75 text-accent-deep backdrop-blur-glass transition-colors group-hover:bg-accent-deep/85 group-hover:text-accent group-focus-visible:bg-accent-deep/85 group-focus-visible:text-accent"
         >
-          <svg
-            viewBox="0 0 14 14"
-            fill="none"
-            className="h-4 w-4 transition-transform group-hover:rotate-45 group-focus-visible:rotate-45"
-          >
-            <path
-              d="M4 10L10 4M10 4H5M10 4V9"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <Arrow />
         </span>
       </div>
       <div className="flex flex-col gap-2 px-2 pb-2">

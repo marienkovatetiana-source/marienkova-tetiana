@@ -87,10 +87,28 @@
 @theme static {
   --tilt-card: 3deg; /* tilt of the portrait card (class: tilt-card) */
   --grid-cell: 48px; /* cell size of the page background grid (class: bg-grid) */
+  --fold: 48px; /* size of the folded corner (classes: fold-corner, fold-flap) */
 }
 
 @utility tilt-card {
   rotate: var(--tilt-card);
+}
+
+/* Folded paper corner, top right: `fold-corner` cuts the corner off the
+   sheet, `fold-flap` is the square of the turned-down part. */
+@utility fold-corner {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--fold)) 0,
+    100% var(--fold),
+    100% 100%,
+    0 100%
+  );
+}
+
+@utility fold-flap {
+  width: var(--fold);
+  height: var(--fold);
 }
 
 /* Square grid for the page background; fades out towards the bottom.

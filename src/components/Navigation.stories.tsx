@@ -17,10 +17,10 @@ const meta = {
     docs: {
       description: {
         component: `
-Меню сайту: Work, Process, About, Contact. На широкому екрані пункти в ряд, на вузькому меню згортається в кнопку.
+Меню сайту: Work, Services, Process, Experience, Contact. На широкому екрані пункти в ряд, на вузькому меню згортається в кнопку.
 
 **Параметри**
-- \`items\`: список пунктів \`{ id, label, href }\`; за замовчуванням чотири пункти сайту.
+- \`items\`: список пунктів \`{ id, label, href }\`; за замовчуванням п'ять пунктів сайту.
 - \`activeId\`: \`id\` активного пункту; порожнє значення — активного немає.
 - \`menuActions\`: дії під пунктами у згорнутому меню; від \`lg\` не показуються.
 
@@ -60,7 +60,7 @@ import { Navigation } from "@/components/Navigation";
   argTypes: {
     activeId: {
       control: "select",
-      options: ["", "work", "process", "about", "contact"],
+      options: ["", "work", "services", "process", "experience", "contact"],
       name: "activeId (активний пункт)",
     },
     items: { control: false },

@@ -1,6 +1,7 @@
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { ReviewCard } from "@/components/ReviewCard";
+import { Reveal } from "./Reveal";
 
 // TODO: replace with real client reviews before publishing.
 const reviews = [
@@ -28,9 +29,15 @@ export function ReviewsSection() {
   return (
     <section id="reviews" className="flex scroll-mt-section flex-col gap-6 pb-section">
       <Badge as="h2">Client reviews</Badge>
-      <div className="grid gap-6 md:grid-cols-3">
-        {reviews.map((review) => (
-          <ReviewCard key={review.name} {...review} />
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {reviews.map((review, index) => (
+          // From `md` to `lg` the third card spans both columns.
+          <Reveal
+            key={review.name}
+            className={index === 2 ? "md:col-span-2 lg:col-span-1" : ""}
+          >
+            <ReviewCard {...review} />
+          </Reveal>
         ))}
       </div>
       <div>
