@@ -25,6 +25,12 @@ export interface WorkCardProps {
    * Куди веде картка (сторінка кейсу).
    */
   href: string;
+  /**
+   * Розкладка: `stacked` — обкладинка над текстом; `wide` — від `lg`
+   * обкладинка й текст поруч.
+   * @default "stacked"
+   */
+  layout?: "stacked" | "wide";
 }
 
 /**
@@ -38,18 +44,31 @@ export function WorkCard({
   cover,
   coverAlt = "",
   href,
+  layout = "stacked",
 }: WorkCardProps) {
+  const wide = layout === "wide";
+
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-4 rounded-card border border-line bg-surface p-3 outline-ink transition-colors hover:border-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2"
+      className={`group flex flex-col gap-4 rounded-card border border-line bg-surface p-3 outline-ink transition-colors hover:border-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        wide ? "lg:flex-row lg:items-center lg:gap-6" : ""
+      }`}
     >
-      <div className="relative aspect-cover overflow-hidden rounded-card bg-line">
+      <div
+        className={`relative aspect-cover overflow-hidden rounded-card bg-line ${
+          wide ? "lg:w-2/3 lg:flex-none" : ""
+        }`}
+      >
         <Image
           src={cover}
           alt={coverAlt}
           fill
-          sizes="(min-width: 1024px) 33vw, 100vw"
+          sizes={
+            wide
+              ? "(min-width: 1024px) 66vw, 100vw"
+              : "(min-width: 1024px) 33vw, 100vw"
+          }
           className="object-cover object-top"
         />
         <span

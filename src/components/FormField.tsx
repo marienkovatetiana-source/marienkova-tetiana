@@ -1,14 +1,22 @@
 "use client";
 
 import { useId } from "react";
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 
-export interface FormFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "size"> {
+interface FormFieldBaseProps {
   /**
    * Підпис поля. Завжди стоїть над полем.
    */
   label: string;
+  /**
+   * `id` поля, щоб на нього можна було послатися (наприклад, зі зведення
+   * помилок). Без нього `id` створюється автоматично.
+   */
+  id?: string;
+  /**
+   * Підказка під полем. У стані помилки її замінює текст помилки.
+   */
+  hint?: string;
   /**
    * Стан помилки: межа поля стає `danger`, під полем з'являється
    * іконка й текст помилки.
@@ -21,34 +29,68 @@ export interface FormFieldProps
   errorText?: string;
 }
 
-/**
- * Текстове поле з підписом. Підпис над полем, текст помилки під ним.
- * Кути `rounded-control`, межа `ink-muted`. Кольори, текст і відступи
- * беруться з токенів `@theme`.
- */
-export function FormField({
-  label,
-  error = false,
-  errorText,
-  disabled = false,
-  className,
-  type = "text",
-  ...rest
-}: FormFieldProps) {
-  const id = useId();
-  const errorId = `${id}-error`;
-  const showError = error && Boolean(errorText);
+type SingleLineProps = FormFieldBaseProps &
+  Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "size"> & {
+    /**
+     * Багаторядкове поле (`textarea`) замість однорядкового.
+     * @default false
+     */
+    multiline?: false;
+  };
 
-  const inputClasses = [
-    "w-full rounded-control border bg-canvas px-4 py-3 font-text text-body text-ink",
-    "placeholder:text-ink-muted transition-colors outline-ink",
-    "focus-visible:outline-2 focus-visible:outline-offset-2",
-    error ? "border-danger" : "border-ink-muted hover:border-ink",
-    "disabled:cursor-not-allowed disabled:border-ink-muted disabled:bg-surface disabled:text-ink-muted disabled:hover:border-ink-muted",
+type MultiLineProps = FormFieldBaseProps &
+  Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "id"> & {
+    multiline: true;
+  };
+
+export type FormFieldProps = SingleLineProps | MultiLineProps;
+
+/**
+ * Текстове поле з підписом, однорядкове або багаторядкове. Підпис над полем,
+ * під ним підказка або текст помилки. Кути `rounded-control`
+ * (багаторядкове: `rounded-card`), межа `ink-muted`. Кольори, текст і
+ * відступи беруться з токенів `@theme`.
+ */
+export function FormField(props: FormFieldProps) {
+  const {
+    label,
+    id: idProp,
+    hint,
+    error = false,
+    errorText,
+    disabled = false,
     className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+    multiline,
+    "aria-describedby": describedBy,
+    ...rest
+  } = props;
+  const autoId = useId();
+  const id = idProp ?? autoId;
+  const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
+  const showError = error && Boolean(errorText);
+  const showHint = !showError && Boolean(hint);
+
+  const fieldProps = {
+    id,
+    disabled,
+    "aria-invalid": error || undefined,
+    "aria-describedby":
+      [describedBy, showError ? errorId : showHint ? hintId : undefined]
+        .filter(Boolean)
+        .join(" ") || undefined,
+    className: [
+      "w-full border bg-canvas px-4 py-3 font-text text-body text-ink",
+      multiline ? "resize-y rounded-card" : "rounded-control",
+      "placeholder:text-ink-muted transition-colors outline-ink",
+      "focus-visible:outline-2 focus-visible:outline-offset-2",
+      error ? "border-danger" : "border-ink-muted hover:border-ink",
+      "disabled:cursor-not-allowed disabled:border-ink-muted disabled:bg-surface disabled:text-ink-muted disabled:hover:border-ink-muted",
+      className,
+    ]
+      .filter(Boolean)
+      .join(" "),
+  };
 
   return (
     <div className="flex w-full flex-col gap-2">
@@ -62,15 +104,24 @@ export function FormField({
       >
         {label}
       </label>
-      <input
-        {...rest}
-        id={id}
-        type={type}
-        disabled={disabled}
-        aria-invalid={error || undefined}
-        aria-describedby={showError ? errorId : rest["aria-describedby"]}
-        className={inputClasses}
-      />
+      {multiline ? (
+        <textarea
+          rows={6}
+          {...(rest as TextareaHTMLAttributes<HTMLTextAreaElement>)}
+          {...fieldProps}
+        />
+      ) : (
+        <input
+          type="text"
+          {...(rest as InputHTMLAttributes<HTMLInputElement>)}
+          {...fieldProps}
+        />
+      )}
+      {showHint ? (
+        <p id={hintId} className="font-text text-caption text-ink-muted">
+          {hint}
+        </p>
+      ) : null}
       {showError ? (
         <p
           id={errorId}
@@ -91,7 +142,10 @@ export function FormField({
             />
             <circle cx="8" cy="11.25" r="0.9" fill="currentColor" />
           </svg>
-          <span>{errorText}</span>
+          <span>
+            <span className="sr-only">Error: </span>
+            {errorText}
+          </span>
         </p>
       ) : null}
     </div>

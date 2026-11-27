@@ -55,13 +55,13 @@
 Кожен компонент має одну історію в Storybook `Components/<Назва>` з Controls і сторінку docs.
 
 - `Button`: `variant` `primary` (на `accent`), `secondary` (без заливки, межа `ink-muted`), `ghost` (тільки текст, для LinkedIn) і `soft` (на `surface` з тінню `shadow-soft`, для Resume); `size` `md` і `lg`; з `href` стає посиланням; `arrow` додає круглу іконку-стрілку, що повертається на 45° при hover і focus. Стани: default, hover, focus, disabled. Вимкнена: `disabled` дає `aria-disabled`, фокус лишається, пояснення в `disabledReason` зв'язане через `aria-describedby`.
-- `FormField`: текстове поле з підписом над ним. Параметри `label`, `error`, `errorText`, `disabled`. Стани: default, hover, focus, заповнене, помилка (межа й текст `danger`, іконка), disabled.
-- `WorkCard`: картка роботи (обкладинка `aspect-cover` з круглою іконкою-стрілкою, назва, опис, `href`). Стани: default, hover (стрілка повертається на 45° і міняє кольори), focus.
-- `Navigation`: пункти меню, `activeId` задає активний. Стани пункту: default, hover (зелений текст), focus, активний. На вузькому екрані (менше `md`) згортається в кнопку, відкрите меню лежить поверх контенту й закривається Escape.
+- `FormField`: текстове поле з підписом над ним; `multiline` робить `textarea` (кути `rounded-card`). Параметри `label`, `id`, `hint` (у помилці її замінює текст помилки), `autoComplete`, `error`, `errorText` (скрінрідер чує префікс «Error:»), `disabled`. Стани: default, hover, focus, заповнене, помилка (межа й текст `danger`, іконка), disabled.
+- `WorkCard`: картка роботи (обкладинка `aspect-cover` з круглою іконкою-стрілкою, назва, опис, `href`; `layout="wide"` ставить обкладинку й текст поруч від `lg`). Стани: default, hover (стрілка повертається на 45° і міняє кольори), focus.
+- `Navigation`: пункти меню, `activeId` задає активний. Стани пункту: default, hover (зелений текст), focus, активний. На вузькому екрані (менше `lg`) згортається в кнопку; відкрите меню лежить поверх контенту, сторінка під ним не прокручується, закривається Escape. `menuActions`: дії в згорнутому меню.
 - `Badge`: мітка-«пігулка» з лаймовою крапкою; єдиний вигляд для назв секцій (`as="h2"`) і ролі в hero.
 - `ReviewCard`: відгук замовника (текст, ім'я, роль), не клікабельний.
-- `Header`: липка шапка з брендом (аватар, ім'я), `Navigation` і слотом `actions`.
-- `PortraitCard`: портрет із нахилом `tilt-card` і плашкою імені й ролі.
+- `Header`: липка шапка з брендом (аватар, ім'я), `Navigation` і слотом `actions` (менше `lg` вони в меню). Ховається при скролі вниз, з'являється при скролі вгору.
+- `PortraitCard`: портрет із нахилом `tilt-card` і плашкою імені; роль на плашці необов'язкова.
 
 ## Правила
 
@@ -74,9 +74,12 @@
 - Вимкнена кнопка робиться через `aria-disabled` з поясненням під нею, а не атрибутом `disabled`.
 - Картинки лежать у `src/assets` і імпортуються (`import cover from "@/assets/..."`), не з `public`.
 - Після змін у компоненті оновлюй його історію й docs у Storybook. Змінився `@theme`: онови сторінку `Foundations/Tokens` і перезапусти dev-сервери (нові класи без перезапуску можуть не з'явитися).
+- Брейкпоінти: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовуються.
+- Секції сторінок лежать у `src/components/sections/`. Це не компоненти системи: історій у Storybook не потребують.
 
 ## Посилання
 
 - План сайту: [docs/План сайту-портфоліо — чернетка.md](docs/План%20сайту-портфоліо%20—%20чернетка.md)
 - Рішення про токени: [docs/token-decisions.md](docs/token-decisions.md)
+- Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Storybook: `npm run storybook`, http://localhost:6006 (токени: `Foundations/Tokens`)

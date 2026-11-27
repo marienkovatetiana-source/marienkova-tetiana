@@ -1,9 +1,16 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { Navigation } from "./Navigation";
 
 export interface HeaderProps {
+  /**
+   * `id` шапки, щоб на неї можна було послатися якорем.
+   */
+  id?: string;
   /**
    * Ім'я або назва бренду.
    */
@@ -23,7 +30,7 @@ export interface HeaderProps {
   activeId?: string;
   /**
    * Кнопки праворуч (наприклад, LinkedIn і Resume). На вузькому екрані
-   * ховаються, лишається бренд і кнопка меню.
+   * переходять у згорнуте меню.
    */
   actions?: ReactNode;
 }
@@ -31,17 +38,41 @@ export interface HeaderProps {
 /**
  * Шапка сайту: бренд (аватар і ім'я), навігація, кнопки дій. Липка,
  * з ефектом матового скла (`bg-canvas` з прозорістю й `backdrop-blur-glass`).
+ * Ховається при прокручуванні вниз і з'являється при прокручуванні вгору
+ * чи коли на неї переходить фокус.
  */
 export function Header({
+  id,
   brandName,
   avatar,
   brandHref = "#top",
   activeId,
   actions,
 }: HeaderProps) {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    function onScroll() {
+      const y = window.scrollY;
+      if (y === lastY) return;
+      // Near the top of the page the header always stays.
+      setHidden(y > lastY && y > 96);
+      lastY = y;
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-4 z-10 mx-4 mt-4 md:mx-auto md:w-max md:max-w-full">
-      <div className="flex items-center justify-between gap-6 rounded-card border border-line bg-canvas/60 px-3 py-2 backdrop-blur-glass md:justify-start">
+    <header
+      id={id}
+      onFocus={() => setHidden(false)}
+      className={`sticky top-4 z-10 mx-4 mt-4 transition-all motion-reduce:transition-none lg:mx-auto lg:w-max lg:max-w-full ${
+        hidden ? "pointer-events-none -translate-y-full opacity-0" : ""
+      }`}
+    >
+      <div className="flex items-center justify-between gap-6 rounded-card border border-line bg-canvas/60 px-3 py-2 backdrop-blur-glass lg:justify-start">
         <a
           href={brandHref}
           className="flex items-center gap-3 rounded-control font-display text-label text-ink outline-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -51,11 +82,11 @@ export function Header({
             alt=""
             className="aspect-avatar h-8 w-8 rounded-control object-cover"
           />
-          <span className="hidden sm:inline">{brandName}</span>
+          <span>{brandName}</span>
         </a>
-        <Navigation activeId={activeId} />
+        <Navigation activeId={activeId} menuActions={actions} />
         {actions ? (
-          <div className="hidden items-center gap-2 md:flex">{actions}</div>
+          <div className="hidden items-center gap-2 lg:flex">{actions}</div>
         ) : null}
       </div>
     </header>
