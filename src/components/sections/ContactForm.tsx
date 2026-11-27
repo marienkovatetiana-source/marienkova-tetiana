@@ -10,6 +10,7 @@ import {
   initialContactState,
   messageLimit,
   type ContactFieldName,
+  type ContactState,
 } from "./contactState";
 
 // Shown publicly in the failure message.
@@ -18,11 +19,30 @@ const contactEmail = "marienkovatetiana@gmail.com";
 const fieldOrder: ContactFieldName[] = ["name", "email", "message"];
 const fieldId = (name: ContactFieldName) => `contact-${name}`;
 
+// The request may not reach the server at all (no network, server down).
+// Without this the whole page is replaced by an error and the text is lost.
+async function send(
+  previous: ContactState,
+  formData: FormData,
+): Promise<ContactState> {
+  try {
+    return await submitContact(previous, formData);
+  } catch {
+    const read = (name: ContactFieldName) => String(formData.get(name) ?? "");
+    return {
+      status: "failed",
+      values: {
+        name: read("name"),
+        email: read("email"),
+        message: read("message"),
+      },
+      errors: {},
+    };
+  }
+}
+
 export function ContactForm() {
-  const [state, formAction, pending] = useActionState(
-    submitContact,
-    initialContactState,
-  );
+  const [state, formAction, pending] = useActionState(send, initialContactState);
   // Controlled fields: React 19 resets uncontrolled ones after every action.
   const [values, setValues] = useState(state.values);
   const summaryRef = useRef<HTMLDivElement>(null);
