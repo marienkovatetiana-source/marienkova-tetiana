@@ -4,9 +4,19 @@ import { Reveal } from "./Reveal";
 
 const services = [
   {
+    label: "RESEARCH",
+    title: "Research and UX audit",
+    description: "I study the market and find what stops users on your site.",
+  },
+  {
+    label: "UX",
+    title: "Wireframes and prototypes",
+    description: "User flows and clickable prototypes, tested before visual design.",
+  },
+  {
     label: "DESIGN",
     title: "UI/UX design",
-    description: "Interfaces built around a clear user path.",
+    description: "Interfaces built around a clear user path, on every screen size.",
   },
   {
     label: "SYSTEMS",
@@ -20,18 +30,8 @@ const services = [
   },
   {
     label: "TURNKEY",
-    title: "Websites from scratch",
+    title: "Websites and landing pages",
     description: "From brief to launch, design and code by one person.",
-  },
-  {
-    label: "RESEARCH",
-    title: "Competitor research",
-    description: "I study the market before the first screen.",
-  },
-  {
-    label: "UX",
-    title: "User flows and wireframes",
-    description: "Structure tested before visual design.",
   },
 ];
 
@@ -49,22 +49,24 @@ function dividers(index: number) {
 
 export function ServicesSection() {
   return (
-    <section id="services" className="flex scroll-mt-section flex-col gap-6 pb-section">
-      <Reveal className="flex flex-col gap-6">
-        <Badge>What I do</Badge>
-        <h2 className="font-display text-heading text-ink md:text-display">
-          Design and code from one person
-        </h2>
-      </Reveal>
-      <Reveal>
-        <ul className="grid overflow-hidden rounded-card border border-line md:grid-cols-2 xl:grid-cols-3">
-          {services.map((service, index) => (
-            <li key={service.title} className={dividers(index)}>
-              <ServiceCell {...service} />
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+    <section id="services" className="scroll-mt-section pb-section">
+      <div className="surface-night flex flex-col gap-6 rounded-card p-4 md:p-8">
+        <Reveal className="flex flex-col gap-6">
+          <Badge>What I do</Badge>
+          <h2 className="font-display text-heading text-ink md:text-display">
+            Design and code from one person
+          </h2>
+        </Reveal>
+        <Reveal>
+          <ul className="grid overflow-hidden rounded-card border border-line md:grid-cols-2 xl:grid-cols-3">
+            {services.map((service, index) => (
+              <li key={service.title} className={dividers(index)}>
+                <ServiceCell {...service} />
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
     </section>
   );
 }

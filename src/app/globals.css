@@ -86,8 +86,35 @@
    plus a utility. */
 @theme static {
   --tilt-card: 3deg; /* tilt of the portrait card (class: tilt-card) */
-  --grid-cell: 48px; /* cell size of the page background grid (class: bg-grid) */
   --fold: 48px; /* size of the folded corner (classes: fold-corner, fold-flap) */
+}
+
+/* The two ends of the palette, resolved once on the root, so that a dark
+   block can swap them without referring to itself. */
+:root {
+  --night: var(--color-ink);
+  --day: var(--color-canvas);
+}
+
+/* Dark block: the same color roles, turned over inside it. No new colors:
+   the grays are `ink` and `canvas` mixed. Links and buttons on it hover as
+   `accent-deep` with `accent` text. */
+@utility surface-night {
+  --color-canvas: var(--night);
+  --color-surface: color-mix(in srgb, var(--day) 8%, var(--night));
+  --color-line: color-mix(in srgb, var(--day) 18%, var(--night));
+  --color-ink: var(--day);
+  --color-ink-muted: color-mix(in srgb, var(--day) 68%, var(--night));
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+
+  & a:hover,
+  & button:hover {
+    background-color: var(--color-accent-deep);
+    border-color: var(--color-accent-deep);
+    color: var(--color-accent);
+    box-shadow: none;
+  }
 }
 
 @utility tilt-card {
@@ -111,22 +138,10 @@
   height: var(--fold);
 }
 
-/* Square grid for the page background; fades out towards the bottom.
-   Lines use the `line` color. The color in the mask only sets the alpha. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--color-line) 60%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-line) 60%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: var(--grid-cell) var(--grid-cell);
-  background-position: center top;
-  mask-image: linear-gradient(var(--color-ink) 40%, transparent);
+/* Fades an element out towards the bottom. The color in the mask only sets
+   the alpha. */
+@utility fade-down {
+  mask-image: linear-gradient(var(--color-ink) 55%, transparent);
 }
 
 /* Fonts refer to variables that next/font sets at runtime (see fonts.ts),

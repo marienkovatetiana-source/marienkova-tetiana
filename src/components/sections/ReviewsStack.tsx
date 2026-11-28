@@ -8,32 +8,42 @@ import { StackCard } from "@/components/StackCard";
 import { StackCounter } from "@/components/StackCounter";
 import { Reveal } from "./Reveal";
 
-// TODO: replace with real client reviews before publishing.
+// Real reviews, approved by the business owners. Keep the wording as it is.
 const reviews = [
   {
-    quote:
-      "Tetiana turned a messy brief into a clear, fast website. Our services finally make sense to visitors, and the enquiries we get are far more relevant.",
-    name: "Daniel Brooks",
-    role: "Operations Manager, logistics company",
+    quote: [
+      "We had no website at all. We also had no time to sit down and figure out what it should look like. Tatiana understood that and took the process into her own hands. We filled in the brief together, and she worked out the rest herself. She looked at competitors and asked questions whenever something didn't add up.",
+      "We mostly work with long-term partners, so we don't need a site that pushes sales. We needed a site that shows people they can rely on us. Tatiana got that the first time.",
+      "We didn't have a logo either. All I had were pictures in my head of how I wanted it to look. Tatiana drew exactly what I had imagined.",
+      "What surprised me most was that instead of pictures, she showed us a working site we could open and scroll through. It made it much easier to see what we'd end up with.",
+    ].join("\n\n"),
+    name: "Andrius",
+    role: "Director of UAB Okvada",
   },
   {
-    quote:
-      "Design and code came from one person, so nothing got lost between the mockup and the live site. Communication was easy and deadlines were kept.",
-    name: "Sofia Marin",
-    role: "Marketing Lead, digital agency",
+    quote: [
+      "I wanted the website to feel like the salon itself. Calm, with no loud buttons and no stock photos. Tatiana took photos of our real work and built the design around them.",
+      "I liked that she thought about our clients: how they could quickly find the right service and book it. She was easy to talk to and always quick with changes.",
+      "Unfortunately, because of a move, I had to close the salon in Antwerp. I'm now getting a new studio ready in Germany, and this project will be really useful. The layout is beautiful and every detail is thought through, so I can rebuild it under a new name and launch it again.",
+    ].join("\n\n"),
+    name: "Vesta",
+    role: "Owner of Plantin Beauty Studio",
   },
   {
-    quote:
-      "Our new site looks premium and is simple to use on a phone. Clients now book online without calling us first.",
-    name: "Irina Volkova",
-    role: "Owner, beauty studio",
+    quote: [
+      "I've been working with Tanya for a while now, and we've done more than one project together. She's always easy and comfortable to work with, and she's always willing to meet me halfway. If she disagrees with one of my decisions, she suggests another way and explains why.",
+      "For a long time I had this idea of a homepage built around a wheel, where every part of it leads somewhere. I just couldn't figure out how to make it look good and keep it strict, so it wouldn't turn into a wheel of fortune or a casino. Huge thanks to Tanya for finding that balance and designing every page of the site for us.",
+      "Tanya works hard and comes up with ideas I wouldn't have thought of myself. You can hand her creatives, a logo or the code of a website, and she'll handle it. If a task is new to her, she learns it very quickly. I'm really happy to have design and development in one pair of hands, so we didn't have to hire two separate people.",
+    ].join("\n\n"),
+    name: "Alexander",
+    role: "Founder of VISEORI",
   },
 ];
 
 // Each next card sits a little lower in the stack. Top and bottom padding add
 // up to the same height, so the steps stay when the stack scrolls away.
 const offsets = ["md:pb-8", "md:pt-4 md:pb-4", "md:pt-6 md:pb-2", "md:pt-8"];
-// All cards have one shape from `md`, so the upper one covers the lower one.
+// The shape of a card from `md`; a long text makes it taller.
 const cardBox = "md:flex md:aspect-cover md:flex-col";
 
 export function ReviewsStack() {
@@ -63,6 +73,34 @@ export function ReviewsStack() {
     };
   }, []);
 
+  // Texts differ in length: give every card the height of the tallest, so the
+  // upper card always covers the lower one.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const boxes = Array.from(list.querySelectorAll<HTMLElement>("[data-card]"));
+    const wide = window.matchMedia("(min-width: 768px)");
+
+    function equalize() {
+      boxes.forEach((box) => {
+        box.style.height = "";
+        box.style.aspectRatio = "";
+      });
+      if (!wide.matches) return;
+      const tallest = Math.max(...boxes.map((box) => box.offsetHeight));
+      boxes.forEach((box) => {
+        // With the ratio kept, a taller box would also get wider.
+        box.style.aspectRatio = "auto";
+        box.style.height = `${tallest}px`;
+      });
+    }
+
+    equalize();
+    document.fonts.ready.then(equalize);
+    window.addEventListener("resize", equalize);
+    return () => window.removeEventListener("resize", equalize);
+  }, []);
+
   const onCallToAction = current >= reviews.length;
 
   return (
@@ -89,7 +127,7 @@ export function ReviewsStack() {
             key={review.name}
             className={`md:sticky md:top-section ${offsets[index]}`}
           >
-            <div className={cardBox}>
+            <div data-card className={cardBox}>
               <Reveal className="flex flex-1 flex-col">
                 <ReviewCard {...review} />
               </Reveal>
@@ -97,15 +135,31 @@ export function ReviewsStack() {
           </li>
         ))}
         <li className={`md:sticky md:top-section ${offsets[3]}`}>
-          <div className={cardBox}>
+          <div data-card className={cardBox}>
             <Reveal className="flex flex-1 flex-col">
               <StackCard
                 tone="accent"
                 title="Looking for a UI/UX designer who codes?"
               >
-                <Button href="#contact" variant="secondary" arrow className="w-full md:w-auto">
-                  Contact me about a role
-                </Button>
+                <div className="flex flex-col gap-2">
+                  <p className="font-display text-lead text-ink">
+                    Full-time roles
+                  </p>
+                  <p className="font-text text-body text-ink">
+                    Remote worldwide, any time zone
+                    <br />
+                    Hybrid in Kaunas or Vilnius
+                  </p>
+                </div>
+                <p className="font-display text-lead text-ink">
+                  Also open to short projects
+                </p>
+                {/* `Button` has its own wrapper, so the position is set here. */}
+                <div className="mt-auto flex w-full flex-col md:w-auto">
+                  <Button href="#contact" variant="secondary" arrow className="w-full md:w-auto">
+                    Let&apos;s work together
+                  </Button>
+                </div>
               </StackCard>
             </Reveal>
           </div>

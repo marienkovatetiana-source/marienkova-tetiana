@@ -21,7 +21,7 @@ const meta = {
 **Параметри**
 - \`number\`: номер, необов'язковий.
 - \`title\`, \`text\`.
-- \`tone\`: \`surface\` (за замовчуванням) або \`accent\` для картки-заклику.
+- \`tone\`: \`surface\` (за замовчуванням) або \`accent\` для картки-заклику, \`ink\` для темної картки-акценту (\`surface-night\`).
 - \`children\`: дія.
 
 **Варіанти й стани**
@@ -48,7 +48,7 @@ const meta = {
     number: { control: "text" },
     title: { control: "text" },
     text: { control: "text" },
-    tone: { control: "inline-radio", options: ["surface", "accent"] },
+    tone: { control: "inline-radio", options: ["surface", "accent", "ink"] },
     children: { control: false },
   },
   args: {

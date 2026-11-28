@@ -12,9 +12,7 @@ import {
   type ContactFieldName,
   type ContactState,
 } from "./contactState";
-
-// Shown publicly in the failure message.
-const contactEmail = "marienkovatetiana@gmail.com";
+import { contactEmail } from "./links";
 
 const fieldOrder: ContactFieldName[] = ["name", "email", "message"];
 const fieldId = (name: ContactFieldName) => `contact-${name}`;
