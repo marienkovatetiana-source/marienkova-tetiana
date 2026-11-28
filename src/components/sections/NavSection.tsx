@@ -1,7 +1,7 @@
 import avatar from "@/assets/avatar.jpg";
 import { Button } from "@/components/Button";
 import { Header } from "@/components/Header";
-import { linkedinHref, resumeHref } from "./links";
+import { resumeHref } from "./links";
 
 export function NavSection() {
   return (
@@ -10,14 +10,9 @@ export function NavSection() {
       brandName="Tetiana Marienkova"
       avatar={avatar}
       actions={
-        <>
-          <Button href={linkedinHref} variant="ghost">
-            LinkedIn
-          </Button>
-          <Button href={resumeHref} variant="soft">
-            Resume (PDF)
-          </Button>
-        </>
+        <Button href={resumeHref} variant="soft">
+          Resume (PDF)
+        </Button>
       }
     />
   );

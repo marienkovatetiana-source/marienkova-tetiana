@@ -12,40 +12,40 @@
 Порядок секцій: nav → top → work → services → process → reviews → approach → contact → footer.
 
 ## 0. Навігація — `nav`
-- Зміст: бренд (аватар, ім'я) → `#top`; пункти Work → `#work`, About → `#process` (секція How I work), Contact → `#contact`; кнопки LinkedIn (ghost) і Resume (PDF) (soft). Липка; ховається при скролі вниз, з'являється при скролі вгору.
-- 375 і 768: бренд зліва, кнопка меню справа; меню поверх сторінки, сторінка під ним не прокручується; у меню пункти, Resume і LinkedIn.
-- 1024: пункти в рядок, LinkedIn і Resume праворуч. Якщо пункти і 2 кнопки не вміщаються — кнопка меню до 1024, у рядок з `xl:` (так зроблено в awmedia.marketing); у Navigation, історії й CLAUDE.md змінити брейкпоінт.
+- Зміст: бренд (аватар, ім'я) → `#top`; пункти Work → `#work`, About → `#process` (секція How I work), Contact → `#contact`; кнопка Resume (PDF) (soft). LinkedIn у шапці немає, він у футері. Липка; ховається при скролі вниз, з'являється при скролі вгору.
+- 375 і 768: бренд зліва, кнопка меню справа; меню поверх сторінки, сторінка під ним не прокручується; у меню пункти й Resume.
+- 1024: пункти в рядок, Resume праворуч. Якщо пункти й кнопка не вміщаються — кнопка меню до 1024, у рядок з `xl:` (так зроблено в awmedia.marketing); у Navigation, історії й CLAUDE.md змінити брейкпоінт.
 - 1440: як 1024, вміст у фіксованій ширині.
 - Пізніше (тижні 5–6, коли будуть сторінки кейсів): випадне меню Work з превʼю трьох кейсів, як у awmedia.marketing. Зараз не робимо.
 
 ## 1. Перший екран — `top`
 Без змін.
-- Зміст: роль «UI/UX Designer & Front-end Developer» у Badge над заголовком; заголовок «I design and code interfaces that turn visitors into customers»; підзаголовок «From competitor research to live code, I build each interface around a company's strengths and a clear user path.»; кнопка «Contact me about a role» → `#contact` (Resume лишається тільки в шапці); портрет (на плашці лише ім'я).
+- Зміст: роль «UI/UX Designer & Front-end Developer» у Badge над заголовком; заголовок «I design and code interfaces that turn visitors into customers»; підзаголовок «From competitor research to live code, I build each interface around a company's strengths and a clear user path.»; кнопка «Let's work together» → `#contact` (Resume лишається тільки в шапці); портрет (на плашці лише ім'я).
 - 375: текст, кнопка на всю ширину, портрет під кнопкою.
 - 768: портрет під текстом, кнопка за шириною тексту.
 - 1024 і 1440: текст ліворуч, портрет праворуч.
 
 ## 2. Обрані роботи — `work` (картки-«аркуші», як у hereisramy.com)
-- Зміст: Badge «Selected work»; три картки; кнопка «All work» → `#work`.
+- Зміст: Badge «Selected work»; заголовок h2 «From problem to website»; три картки; кнопка «All work» → `#work`.
   - OKVADA — «Corporate website for a transport company»; теги: Corporate website · Careers page · SEO.
   - VISEORI — «Project for a digital agency»; теги: Digital agency · Lead generation.
   - Plantin Beauty Studio — «Multi-page website for a nail studio»; теги: Online booking · FAQ.
 - Картка: великий заголовок (назва кейсу), рядок опису, теги-пігулки внизу, загнутий кут угорі праворуч (як аркуш паперу). Фон карток по черзі з палітри: `surface`, `accent`, `ink` (на `ink` текст `canvas`, теги з контуром). Нових кольорів не вводити. Картки з обкладинками (рішення Тетяни).
-- Наведення: стрілка повертається на 45° (як зараз у WorkCard), картка трохи піднімається. Поява при скролі: картки по черзі проявляються й піднімаються.
+- Наведення: стрілка повертається на 45° (як зараз у WorkCard), картка трохи піднімається. Поява при скролі (від 1024, як «Decisions behind my work» у hereisramy.com): картки лежать веером праворуч від заголовка й під час прокрутки розлітаються в сітку. При фокусі з клавіатури, зменшеному русі й без JavaScript сітка стоїть одразу.
 - 375 і 768: картки одна під одною.
-- 1024 і 1440: дві колонки; третя картка на всю ширину.
+- 1024 і 1440: дві колонки; третя картка на всю ширину, у ній текст ліворуч, обкладинка праворуч. Коли буде 4-й проєкт — сітка 2×2.
 
 ## 3. What I do — `services` (сітка, як у awmedia.marketing)
-- Зміст: Badge «What I do»; заголовок h2 «Design and code from one person»; сітка з 6 клітинок, розділених тонкими лініями `line`, уся сітка в рамці `rounded-card`. У клітинці: дрібна мітка зверху (`text-label`, `ink-muted`, великими літерами), назва (`text-heading`), рядок опису (`ink-muted`). Клітинки не клікабельні, стрілок немає.
+- Зміст: Badge «What I do»; заголовок h2 «Design and code from one person»; сітка з 6 клітинок, розділених тонкими лініями `line`, уся сітка в рамці `rounded-card`. Уся секція — чорна плашка (`surface-night`, `rounded-card`). У клітинці: дрібна мітка зверху (`text-label`, `ink-muted`, великими літерами), назва (`text-heading`), рядок опису (`ink-muted`). Клітинки не клікабельні, стрілок немає.
 
 | Мітка | Назва | Опис |
 |---|---|---|
-| DESIGN | UI/UX design | Interfaces built around a clear user path. |
+| RESEARCH | Research and UX audit | I study the market and find what stops users on your site. |
+| UX | Wireframes and prototypes | User flows and clickable prototypes, tested before visual design. |
+| DESIGN | UI/UX design | Interfaces built around a clear user path, on every screen size. |
 | SYSTEMS | Design systems in Figma | Components and tokens that keep every page consistent. |
 | CODE | Front-end development | Responsive layouts in HTML, CSS and JavaScript. |
-| TURNKEY | Websites from scratch | From brief to launch, design and code by one person. |
-| RESEARCH | Competitor research | I study the market before the first screen. |
-| UX | User flows and wireframes | Structure tested before visual design. |
+| TURNKEY | Websites and landing pages | From brief to launch, design and code by one person. |
 
 - 375: одна колонка.
 - 768 і 1024: дві колонки (3 ряди).
@@ -67,7 +67,7 @@
 - Текст карток завжди є в розмітці (скрінрідер читає його незалежно від наведення).
 
 ## 5. Відгуки — `reviews` (стос карток, як у hereisramy.com, + лічильник, як у awmedia.marketing)
-- Зміст: Badge «Client reviews» (h2); 3 картки відгуків (заглушки, перед публікацією замінити справжніми) + картка-заклик «Looking for a UI/UX designer who codes?» з кнопкою «Contact me about a role» → `#contact` (фон `accent`, кнопка secondary).
+- Зміст: Badge «Client reviews» (h2); 3 картки відгуків (справжні, погоджені з власниками: Andrius, Director of UAB Okvada; Vesta, Owner of Plantin Beauty Studio; Alexander, Founder of VISEORI; тексти — у `ReviewsStack.tsx`, не змінювати) + картка-заклик «Looking for a UI/UX designer who codes?» з текстом «Full-time roles» / «Remote worldwide, any time zone» / «Hybrid in Kaunas or Vilnius» / «Also open to short projects» і кнопкою «Let's work together» → `#contact` (фон `accent`, кнопка secondary).
 - 768, 1024 і 1440: картки липнуть (`position: sticky`) і при скролі накладаються стосом, кожна наступна трохи нижче попередньої (зсув кроками відступів). Остання картка на мить затримується перед тим, як стос поїде далі.
 - 1024 і 1440: Badge і лічильник «01 / 03» у лівій колонці, тримаються поруч зі стосом; лічильник перемикається, коли наступна картка доходить до середини екрана; на картці-заклику зникає.
 - 375: картки звичайним списком одна під одною, без липкості; лічильника немає.
@@ -81,7 +81,7 @@
 | 02 | Answer the main doubt | Clients of Plantin Beauty Studio often didn't know which service to choose. A block of answers and a WhatsApp button close that doubt. |
 | 03 | One person from design to code | I move the design into code myself, so nothing gets lost between the designer and the developer. |
 
-- Картки: фон `surface`, `rounded-card`, номер великим `text-display`.
+- Картки: фон `surface`, `rounded-card`, номер великим `text-display`; середня картка темна (`surface-night`).
 - 375: одна колонка.
 - 768: дві колонки, третя картка на всю ширину.
 - 1024 і 1440: три в ряд.
@@ -94,7 +94,7 @@
 - 375: заголовок, форма в одну колонку, поля й кнопка на всю ширину.
 - 768: одна колонка, ширина форми обмежена.
 - 1024 і 1440: заголовок ліворуч, форма праворуч, вирівняні по верху.
-- Зміст: заголовок «Tell me about the role»; форма Name, Email, Message (лічильник «0 / 1000» у підказці поля); кнопка «Send message to Tetiana»; під нею «I'll reply within 24 hours.» Перевірки — у серверній функції; зведення помилок «Check the form»; поле-пастка для ботів. Лист надсилається через Resend; будь-яка помилка надсилання: форма лишається з введеним, над нею повідомлення про збій.
+- Зміст: заголовок «Tell me about the role or project»; форма Name, Email, Message (лічильник «0 / 1000» у підказці поля); кнопка «Send message to Tetiana»; під нею «I'll reply within 24 hours.» Перевірки — у серверній функції; зведення помилок «Check the form»; поле-пастка для ботів. Лист надсилається через Resend; будь-яка помилка надсилання: форма лишається з введеним, над нею повідомлення про збій.
 
 | Поле або ситуація | Текст |
 |---|---|
@@ -113,9 +113,10 @@
 | Під час надсилання | Sending message… |
 
 ## 9. Футер — `footer`
-Без змін: ім'я, © 2026, Email, LinkedIn, Telegram, «↑ Back to top» → `#top`. 375 і 768: усе одне під одним; 1024 і 1440: в один рядок.
+Чорний на всю ширину (`surface-night`); hover посилань і кнопки — темно-зелена заливка з лаймовим текстом. Зміст: ім'я, під ним двома рядками «Based in Kaunas, Lithuania» / «Remote worldwide», Email, LinkedIn, Telegram, GitHub, «↑ Back to top» → `#top`. Року й © немає. 375 і 768: усе одне під одним; 1024 і 1440: в один рядок.
 
 ## Загальне
+- Фон першого екрана: сіра сітка-клітинка (клітинка близько 64 px; краї контенту й верх першого елемента лежать на лініях), лінії прогинаються від курсора; донизу згасає. На дотику й при зменшеному русі нерухома.
 - Кнопки за шириною тексту, крім основних кнопок на 375 (на всю ширину).
 - Поява блоків при скролі: проявлення й невеликий підйом.
 - Ритм: сітка (services), «драбинка» (process) і стос (reviews) не повинні виглядати однаково — різні фони секцій/карток із палітри.
@@ -133,9 +134,9 @@
 Кожен новий компонент системи — з історією в Storybook і рядком у CLAUDE.md. Секції — у `src/components/sections/`, без історій.
 
 ## Посилання на ще не створене
-- Resume і LinkedIn поки `#`.
+- Resume поки `#` (файл резюме буде пізніше). LinkedIn, Telegram і GitHub відкриваються в новій вкладці.
 - Картки робіт і «All work» ведуть на `#work`: сторінок кейсів ще немає (тижні 5–6).
-- Адреси Email і Telegram, пошта для `mailto:` у збої форми — TODO.
+- Email (він же `mailto:` у збої форми), LinkedIn і Telegram підставлені: `src/components/sections/links.ts`.
 
 ## Відкриті питання
 1. Вміст порівняльної картки «Two lanes» (поки не робимо).

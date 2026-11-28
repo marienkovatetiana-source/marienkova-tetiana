@@ -29,17 +29,18 @@ export interface WorkCardProps {
   /**
    * Розкладка: `stacked` — обкладинка над текстом; `wide` — від `lg`
    * обкладинка й текст поруч; `sheet` — «аркуш» із загнутим кутом,
-   * кольоровим фоном і тегами.
+   * кольоровим фоном і тегами; `sheet-wide` — такий самий «аркуш», але від
+   * `lg` текст ліворуч, а обкладинка праворуч (для картки на всю ширину).
    * @default "stacked"
    */
-  layout?: "stacked" | "wide" | "sheet";
+  layout?: "stacked" | "wide" | "sheet" | "sheet-wide";
   /**
-   * Фон «аркуша». Діє лише з `layout="sheet"`.
+   * Фон «аркуша». Діє з `layout="sheet"` і `"sheet-wide"`.
    * @default "surface"
    */
   tone?: "surface" | "accent" | "ink";
   /**
-   * Теги внизу «аркуша». Діє лише з `layout="sheet"`.
+   * Теги внизу «аркуша». Діє з `layout="sheet"` і `"sheet-wide"`.
    */
   tags?: string[];
 }
@@ -83,7 +84,8 @@ export function WorkCard({
   tone = "surface",
   tags = [],
 }: WorkCardProps) {
-  if (layout === "sheet") {
+  if (layout === "sheet" || layout === "sheet-wide") {
+    const side = layout === "sheet-wide";
     const dark = tone === "ink";
     const muted = dark
       ? "text-canvas"
@@ -103,35 +105,45 @@ export function WorkCard({
             aria-hidden="true"
             className={`fold-flap absolute right-0 top-0 ${dark ? "bg-ink-muted" : "bg-line"}`}
           />
-          <h3 className="pr-8 font-display text-heading md:text-display">
-            {title}
-          </h3>
-          <p className={`font-text text-body ${muted}`}>{description}</p>
-          <div className="relative aspect-cover overflow-hidden rounded-card bg-line">
-            <Image
-              src={cover}
-              alt={coverAlt}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-top"
-            />
-          </div>
-          <div className="mt-auto flex items-end justify-between gap-4">
-            <ul className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <li key={tag}>
-                  <Tag tone={dark ? "dark" : "light"}>{tag}</Tag>
-                </li>
-              ))}
-            </ul>
-            <span
-              aria-hidden="true"
-              className={`grid h-8 w-8 flex-none place-items-center rounded-control ${
-                dark ? "bg-accent text-accent-deep" : "bg-accent-deep text-accent"
-              }`}
-            >
-              <Arrow />
-            </span>
+          {/* In the wide sheet the cover moves to the right from `lg`. */}
+          <div
+            className={`flex flex-1 flex-col gap-4 ${side ? "lg:flex-row lg:items-stretch lg:gap-8" : ""}`}
+          >
+            <div className={side ? "contents lg:flex lg:w-1/2 lg:flex-col lg:gap-4" : "contents"}>
+              <h3 className="pr-8 font-display text-heading md:text-display">
+                {title}
+              </h3>
+              <p className={`font-text text-body ${muted}`}>{description}</p>
+              <div className="order-last mt-auto flex items-end justify-between gap-4">
+                <ul className="flex flex-wrap gap-2">
+                  {tags.map((tag) => (
+                    <li key={tag}>
+                      <Tag tone={dark ? "dark" : "light"}>{tag}</Tag>
+                    </li>
+                  ))}
+                </ul>
+                <span
+                  aria-hidden="true"
+                  className={`grid h-8 w-8 flex-none place-items-center rounded-control ${
+                    dark ? "bg-accent text-accent-deep" : "bg-accent-deep text-accent"
+                  }`}
+                >
+                  <Arrow />
+                </span>
+              </div>
+            </div>
+            {/* The side cover stays clear of the folded corner. */}
+            <div className={side ? "lg:w-1/2 lg:pt-6" : ""}>
+              <div className="relative aspect-cover overflow-hidden rounded-card bg-line">
+                <Image
+                  src={cover}
+                  alt={coverAlt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </Link>

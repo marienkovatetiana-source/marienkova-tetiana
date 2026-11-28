@@ -1,4 +1,4 @@
-import portrait from "@/assets/portrait.webp";
+import portrait from "@/assets/portrait.jpg";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { PortraitCard } from "@/components/PortraitCard";
@@ -27,7 +27,7 @@ export function HeroSection() {
         </p>
         <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center">
           <Button href="#contact" size="lg" arrow className="w-full md:w-auto">
-            Contact me about a role
+            Let&apos;s work together
           </Button>
         </div>
       </div>

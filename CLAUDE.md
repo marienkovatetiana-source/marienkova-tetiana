@@ -48,15 +48,16 @@
 - Лише для сторінок, не для компонентів: `py-section` і `pb-section` (96 px між великими секціями), `max-w-page` (1200 px ширина контенту).
 - Радіуси: `rounded-control` (pill: кнопки, поля, пункти меню, аватар) і `rounded-card` (28 px: картки, портрет, шапка, плашки).
 - Пропорції: `aspect-cover` (9/5, обкладинка картки), `aspect-portrait` (4/5), `aspect-avatar` (1/1).
-- Ефекти: `backdrop-blur-glass` (матове скло шапки й плашок), `tilt-card` (нахил картки з портретом), `shadow-soft` (м'яка тінь), `fold-corner` і `fold-flap` (загнутий кут «аркуша», розмір `--fold` 48 px), `bg-grid` (сітка-клітинка фону сторінки, клітинка `--grid-cell` 48 px, лінії кольору `line`, згасає донизу).
+- Темний блок: `surface-night` перевертає ролі кольорів усередині (чорний фон, білий текст, сірі — суміш `ink` і `canvas`, нових кольорів немає); посилання й кнопки на ньому при hover — `accent-deep` з текстом `accent`. Стоїть на блоці послуг, середній картці Approach і футері.
+- Ефекти: `backdrop-blur-glass` (матове скло шапки й плашок), `tilt-card` (нахил картки з портретом), `shadow-soft` (м'яка тінь), `fold-corner` і `fold-flap` (загнутий кут «аркуша», розмір `--fold` 48 px), `fade-down` (елемент згасає донизу). Фон першого екрана — сіра сітка-клітинка `ink`, клітинка близько 64 px, підібрана так, щоб краї контенту й верх першого елемента лежали на лініях (`GridField.tsx` у секціях): лінії прогинаються від курсора; на дотику й при зменшеному русі нерухомі.
 
 ## Компоненти
 
 Кожен компонент має одну історію в Storybook `Components/<Назва>` з Controls і сторінку docs.
 
-- `Button`: `variant` `primary` (на `accent`), `secondary` (без заливки, межа `ink-muted`), `ghost` (тільки текст, для LinkedIn) і `soft` (на `surface` з тінню `shadow-soft`, для Resume); `size` `md` і `lg`; з `href` стає посиланням; `arrow` додає круглу іконку-стрілку, що повертається на 45° при hover і focus. Стани: default, hover, focus, disabled. Вимкнена: `disabled` дає `aria-disabled`, фокус лишається, пояснення в `disabledReason` зв'язане через `aria-describedby`.
+- `Button`: `variant` `primary` (на `accent`), `secondary` (без заливки, межа `ink-muted`), `ghost` (тільки текст, для посилань у футері) і `soft` (на `surface` з тінню `shadow-soft`, для Resume); `size` `md` і `lg`; з `href` стає посиланням; `arrow` додає круглу іконку-стрілку, що повертається на 45° при hover і focus. Стани: default, hover, focus, disabled. Вимкнена: `disabled` дає `aria-disabled`, фокус лишається, пояснення в `disabledReason` зв'язане через `aria-describedby`.
 - `FormField`: текстове поле з підписом над ним; `multiline` робить `textarea` (кути `rounded-card`). Параметри `label`, `id`, `hint` (у помилці її замінює текст помилки), `autoComplete`, `error`, `errorText` (скрінрідер чує префікс «Error:»), `disabled`. Стани: default, hover, focus, заповнене, помилка (межа й текст `danger`, іконка), disabled.
-- `WorkCard`: картка роботи (обкладинка `aspect-cover` з круглою іконкою-стрілкою, назва, опис, `href`; `layout="wide"` ставить обкладинку й текст поруч від `lg`; `layout="sheet"` — «аркуш» із загнутим кутом, `tone` `surface`/`accent`/`ink` і `tags`; такий «аркуш» при hover і focus піднімається). Стани: default, hover (стрілка повертається на 45° і міняє кольори), focus.
+- `WorkCard`: картка роботи (обкладинка `aspect-cover` з круглою іконкою-стрілкою, назва, опис, `href`; `layout="wide"` ставить обкладинку й текст поруч від `lg`; `layout="sheet"` — «аркуш» із загнутим кутом, `tone` `surface`/`accent`/`ink` і `tags`; такий «аркуш» при hover і focus піднімається; `layout="sheet-wide"` — «аркуш» на всю ширину: від `lg` обкладинка праворуч від тексту). Стани: default, hover (стрілка повертається на 45° і міняє кольори), focus.
 - `Navigation`: пункти меню, `activeId` задає активний. Стани пункту: default, hover (зелений текст), focus, активний. На вузькому екрані (менше `lg`) згортається в кнопку; відкрите меню лежить поверх контенту, сторінка під ним не прокручується, закривається Escape. `menuActions`: дії в згорнутому меню.
 - `Badge`: мітка-«пігулка» з лаймовою крапкою; єдиний вигляд для назв секцій (`as="h2"`) і ролі в hero.
 - `ReviewCard`: відгук замовника (текст, ім'я, роль), не клікабельний.
@@ -65,7 +66,7 @@
 - `Tag`: тег-пігулка без крапки, `tone` `light` або `dark`, не клікабельний.
 - `ServiceCell`: клітинка сітки сервісів (мітка, назва, опис), не клікабельна.
 - `StepCard`: картка кроку (номер, заголовок, текст). Від `lg` з мишею текст видно при hover і focus; нижче й на дотику — завжди.
-- `StackCard`: картка стосу (`tone` `surface` або `accent`); `StackCounter`: лічильник «01 / 03». Липкість задає секція.
+- `StackCard`: картка стосу (`tone` `surface`, `accent` або темна `ink`); `StackCounter`: лічильник «01 / 03». Липкість задає секція.
 - `DisclosureRow`: рядок, що розкривається (`aria-expanded`, «+»/«−»). Стани: default, hover, focus, відкритий, disabled.
 - `QuoteCard`: картка-цитата з дією.
 

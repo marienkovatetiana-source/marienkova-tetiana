@@ -36,7 +36,8 @@ export function ApproachSection() {
             key={decision.number}
             className={`flex flex-col ${index === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}
           >
-            <StackCard {...decision} />
+            {/* The middle card is the dark accent. */}
+            <StackCard {...decision} tone={index === 1 ? "ink" : "surface"} />
           </Reveal>
         ))}
       </div>

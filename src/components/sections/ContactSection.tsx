@@ -10,7 +10,7 @@ export function ContactSection() {
     >
       <div className="lg:w-1/3">
         <Reveal className="flex flex-col gap-6">
-          <Badge as="h2">Tell me about the role</Badge>
+          <Badge as="h2">Tell me about the role or project</Badge>
         </Reveal>
       </div>
       <div className="w-full md:w-2/3 lg:w-1/2">

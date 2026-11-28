@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import portrait from "@/assets/portrait.webp";
+import portrait from "@/assets/portrait.jpg";
 import { PortraitCard } from "./PortraitCard";
 
 const meta = {
@@ -45,7 +45,7 @@ const meta = {
 
 **Як брати в код**
 \`\`\`tsx
-import portrait from "@/assets/portrait.webp";
+import portrait from "@/assets/portrait.jpg";
 import { PortraitCard } from "@/components/PortraitCard";
 
 <PortraitCard
