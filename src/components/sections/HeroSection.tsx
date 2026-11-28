@@ -19,11 +19,11 @@ export function HeroSection() {
           </span>
         </Badge>
         <h1 className="font-display text-heading text-ink md:text-display">
-          I design and code websites for businesses starting from zero
+          I design and code interfaces that turn visitors into customers
         </h1>
         <p className="font-display text-body text-ink-muted md:text-lead">
-          From competitor research to live code, I build multi-page sites that
-          turn a company&apos;s strengths into a clear user path.
+          From competitor research to live code, I build each interface around a
+          company&apos;s strengths and a clear user path.
         </p>
         <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center">
           <Button href="#contact" size="lg" arrow className="w-full md:w-auto">

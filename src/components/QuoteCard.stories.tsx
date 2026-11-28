@@ -48,7 +48,7 @@ const meta = {
     children: { control: false },
   },
   args: {
-    quote: "I design and code websites for businesses starting from zero.",
+    quote: "I design and code interfaces that turn visitors into customers.",
   },
 } satisfies Meta<typeof QuoteCard>;
 
