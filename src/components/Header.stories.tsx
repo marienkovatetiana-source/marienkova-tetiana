@@ -9,6 +9,7 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
+    nextjs: { appDirectory: true, navigation: { pathname: "/" } },
     docs: {
       description: {
         component: `
@@ -18,8 +19,7 @@ const meta = {
 - \`id\`: \`id\` шапки для якоря.
 - \`brandName\`: ім'я або назва бренду.
 - \`avatar\`: аватар, картинка з теки \`assets\`.
-- \`brandHref\`: куди веде клік по бренду (за замовчуванням \`/#top\`).
-- \`activeId\`: \`id\` активного пункту меню.
+- \`brandHref\`: куди веде клік по бренду (за замовчуванням \`/\`; на цій сторінці бренд отримує \`aria-current="page"\`).
 - \`actions\`: кнопки праворуч, наприклад дві \`Button\` з \`href\`.
 
 **Варіанти й стани**
@@ -58,18 +58,13 @@ import { Header } from "@/components/Header";
     id: { control: "text" },
     brandName: { control: "text" },
     brandHref: { control: "text" },
-    activeId: {
-      control: "select",
-      options: ["", "work", "about", "contact"],
-    },
     avatar: { control: false },
     actions: { control: false },
   },
   args: {
     brandName: "Tetiana Marienkova",
     avatar,
-    brandHref: "/#top",
-    activeId: "",
+    brandHref: "/",
   },
 } satisfies Meta<typeof Header>;
 

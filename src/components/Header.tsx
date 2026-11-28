@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import { Navigation } from "./Navigation";
+import { currentPath, Navigation } from "./Navigation";
 
 export interface HeaderProps {
   /**
@@ -21,13 +23,9 @@ export interface HeaderProps {
   avatar: StaticImageData;
   /**
    * Куди веде клік по бренду.
-   * @default "/#top"
+   * @default "/"
    */
   brandHref?: string;
-  /**
-   * `id` активного пункту меню.
-   */
-  activeId?: string;
   /**
    * Кнопки праворуч (наприклад, LinkedIn і Resume). На вузькому екрані
    * переходять у згорнуте меню.
@@ -45,11 +43,11 @@ export function Header({
   id,
   brandName,
   avatar,
-  brandHref = "/#top",
-  activeId,
+  brandHref = "/",
   actions,
 }: HeaderProps) {
   const [hidden, setHidden] = useState(false);
+  const path = currentPath(usePathname());
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -73,8 +71,9 @@ export function Header({
       }`}
     >
       <div className="flex items-center justify-between gap-6 rounded-card border border-line bg-canvas/60 px-3 py-2 backdrop-blur-glass lg:justify-start">
-        <a
+        <Link
           href={brandHref}
+          aria-current={brandHref === path ? "page" : undefined}
           className="flex items-center gap-3 rounded-control font-display text-label text-ink outline-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <Image
@@ -83,8 +82,8 @@ export function Header({
             className="aspect-avatar h-8 w-8 rounded-control object-cover"
           />
           <span>{brandName}</span>
-        </a>
-        <Navigation activeId={activeId} menuActions={actions} />
+        </Link>
+        <Navigation menuActions={actions} />
         {actions ? (
           <div className="hidden items-center gap-2 lg:flex">{actions}</div>
         ) : null}

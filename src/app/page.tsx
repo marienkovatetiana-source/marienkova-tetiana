@@ -1,3 +1,4 @@
+import { AboutTeaserSection } from "@/components/sections/AboutTeaserSection";
 import { ApproachSection } from "@/components/sections/ApproachSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -15,6 +16,7 @@ export default function Home() {
       <ProcessSection />
       <ReviewsSection />
       <ApproachSection />
+      <AboutTeaserSection />
       <ContactSection />
     </>
   );

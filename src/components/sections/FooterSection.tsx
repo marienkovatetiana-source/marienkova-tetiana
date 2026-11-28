@@ -1,16 +1,10 @@
 import { Button } from "@/components/Button";
-import {
-  emailHref,
-  githubHref,
-  linkedinHref,
-  telegramHref,
-} from "./links";
 
-const contacts = [
-  { label: "Email", href: emailHref },
-  { label: "LinkedIn", href: linkedinHref },
-  { label: "Telegram", href: telegramHref },
-  { label: "GitHub", href: githubHref },
+// The same places as in the header menu. Ways to get in touch are on /contact.
+const pages = [
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function FooterSection() {
@@ -23,22 +17,16 @@ export function FooterSection() {
           <span className="text-ink-muted">Remote worldwide</span>
         </p>
         <ul className="flex flex-col items-start gap-2 lg:flex-row">
-          {contacts.map((contact) => (
-            <li key={contact.label}>
-              <Button
-                href={contact.href}
-                variant="ghost"
-                // Profiles open in a new tab, so the portfolio stays open.
-                {...(contact.href.startsWith("http")
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-              >
-                {contact.label}
+          {pages.map((page) => (
+            <li key={page.label}>
+              <Button href={page.href} variant="ghost">
+                {page.label}
               </Button>
             </li>
           ))}
         </ul>
-        <Button href="/#top" variant="secondary">
+        {/* No leading slash: back to the top of the page you are on. */}
+        <Button href="#top" variant="secondary">
           <span aria-hidden="true">↑</span> Back to top
         </Button>
       </div>

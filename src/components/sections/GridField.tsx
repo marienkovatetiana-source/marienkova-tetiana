@@ -74,7 +74,7 @@ export function GridField() {
         page.clientWidth -
         parseFloat(style.paddingLeft) -
         parseFloat(style.paddingRight);
-      const first = page.querySelector("#top > div > *");
+      const first = page.querySelector("#top > div > *, #contact-intro > *");
       const top = first ? first.getBoundingClientRect().top - box.top : 0;
       // A whole number of squares fits the content width.
       const cell = inner / Math.round(inner / base);
