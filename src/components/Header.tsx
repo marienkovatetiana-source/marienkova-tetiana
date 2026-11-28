@@ -21,7 +21,7 @@ export interface HeaderProps {
   avatar: StaticImageData;
   /**
    * Куди веде клік по бренду.
-   * @default "#top"
+   * @default "/#top"
    */
   brandHref?: string;
   /**
@@ -45,7 +45,7 @@ export function Header({
   id,
   brandName,
   avatar,
-  brandHref = "#top",
+  brandHref = "/#top",
   activeId,
   actions,
 }: HeaderProps) {

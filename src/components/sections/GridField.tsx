@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 const base = 64; // wanted size of a grid square, px
@@ -14,6 +15,8 @@ const piece = 8; // length of the straight pieces a bent line is made of, px
  */
 export function GridField() {
   const ref = useRef<HTMLCanvasElement>(null);
+  // The grid stays between pages, so it is redrawn for each page's content.
+  const pathname = usePathname();
 
   useEffect(() => {
     const canvas = ref.current;
@@ -112,7 +115,7 @@ export function GridField() {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("resize", draw);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <canvas

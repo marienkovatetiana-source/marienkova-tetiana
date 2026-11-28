@@ -18,7 +18,7 @@ const meta = {
 - \`id\`: \`id\` шапки для якоря.
 - \`brandName\`: ім'я або назва бренду.
 - \`avatar\`: аватар, картинка з теки \`assets\`.
-- \`brandHref\`: куди веде клік по бренду (за замовчуванням \`#top\`).
+- \`brandHref\`: куди веде клік по бренду (за замовчуванням \`/#top\`).
 - \`activeId\`: \`id\` активного пункту меню.
 - \`actions\`: кнопки праворуч, наприклад дві \`Button\` з \`href\`.
 
@@ -68,7 +68,7 @@ import { Header } from "@/components/Header";
   args: {
     brandName: "Tetiana Marienkova",
     avatar,
-    brandHref: "#top",
+    brandHref: "/#top",
     activeId: "",
   },
 } satisfies Meta<typeof Header>;

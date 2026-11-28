@@ -14,7 +14,7 @@ export interface NavigationItem {
 
 export interface NavigationProps {
   /**
-   * Пункти меню. За замовчуванням: Work, About (веде на `#process`), Contact.
+   * Пункти меню. За замовчуванням: Work, About (веде на сторінку `/about`), Contact.
    */
   items?: NavigationItem[];
   /**
@@ -30,10 +30,9 @@ export interface NavigationProps {
 }
 
 const defaultItems: NavigationItem[] = [
-  { id: "work", label: "Work", href: "#work" },
-  // "About" leads to the "How I work" section.
-  { id: "about", label: "About", href: "#process" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "work", label: "Work", href: "/#work" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
 const focusRing =
