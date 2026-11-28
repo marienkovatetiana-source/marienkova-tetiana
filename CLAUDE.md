@@ -58,7 +58,7 @@
 - `Button`: `variant` `primary` (на `accent`), `secondary` (без заливки, межа `ink-muted`), `ghost` (тільки текст, для посилань у футері) і `soft` (на `surface` з тінню `shadow-soft`, для Resume); `size` `md` і `lg`; з `href` стає посиланням; `arrow` додає круглу іконку-стрілку, що повертається на 45° при hover і focus. Стани: default, hover, focus, disabled. Вимкнена: `disabled` дає `aria-disabled`, фокус лишається, пояснення в `disabledReason` зв'язане через `aria-describedby`.
 - `FormField`: текстове поле з підписом над ним; `multiline` робить `textarea` (кути `rounded-card`). Параметри `label`, `id`, `hint` (у помилці її замінює текст помилки), `autoComplete`, `error`, `errorText` (скрінрідер чує префікс «Error:»), `disabled`. Стани: default, hover, focus, заповнене, помилка (межа й текст `danger`, іконка), disabled.
 - `WorkCard`: картка роботи (обкладинка `aspect-cover` з круглою іконкою-стрілкою, назва, опис, `href`; `layout="wide"` ставить обкладинку й текст поруч від `lg`; `layout="sheet"` — «аркуш» із загнутим кутом, `tone` `surface`/`accent`/`ink` і `tags`; такий «аркуш» при hover і focus піднімається; `layout="sheet-wide"` — «аркуш» на всю ширину: від `lg` обкладинка праворуч від тексту). Стани: default, hover (стрілка повертається на 45° і міняє кольори), focus.
-- `Navigation`: пункти меню, `activeId` задає активний. Стани пункту: default, hover (зелений текст), focus, активний. На вузькому екрані (менше `lg`) згортається в кнопку; відкрите меню лежить поверх контенту, сторінка під ним не прокручується, закривається Escape. `menuActions`: дії в згорнутому меню.
+- `Navigation`: пункти меню (Work `/#work`, About `/about`, Contact `/contact`), активний визначається за адресою (`usePathname`, `aria-current="page"`). Стани пункту: default, hover (зелений текст), focus, активний. На вузькому екрані (менше `lg`) згортається в кнопку з іконкою (назва «Menu», disclosure: `aria-expanded`, `aria-controls`, без `role="menu"`); відкрите меню лежить поверх контенту, сторінка під ним не прокручується, закривається Escape, вибором пункту й зміною адреси. Поля натискання не менше 44×44. `menuActions`: дії в згорнутому меню.
 - `Badge`: мітка-«пігулка» з лаймовою крапкою; єдиний вигляд для назв секцій (`as="h2"`) і ролі в hero.
 - `ReviewCard`: відгук замовника (текст, ім'я, роль), не клікабельний.
 - `Header`: липка шапка з брендом (аватар, ім'я), `Navigation` і слотом `actions` (менше `lg` вони в меню). Ховається при скролі вниз, з'являється при скролі вгору.
@@ -87,7 +87,7 @@
 
 ## Форма заявки
 
-- Секція `contact`: [ContactForm.tsx](src/components/sections/ContactForm.tsx). Серверна функція (Server Action) з перевірками, пасткою для ботів і надсиланням: [contactActions.ts](src/components/sections/contactActions.ts).
+- Форма стоїть у секції `contact` на головній і `contact-form` на `/contact`: [ContactForm.tsx](src/components/sections/ContactForm.tsx). Серверна функція (Server Action) з перевірками, пасткою для ботів і надсиланням: [contactActions.ts](src/components/sections/contactActions.ts).
 - Лист надсилається через Resend (пакет `resend`) на пошту акаунта Resend; `replyTo` — пошта відвідувача.
 - Ключ — змінна `RESEND_API_KEY`: локально в `.env.local`, для сайту в налаштуваннях Vercel. У код його не записуємо.
 - Файли `.env*` не відкриваємо й не читаємо.
@@ -98,5 +98,6 @@
 - Рішення про токени: [docs/token-decisions.md](docs/token-decisions.md)
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
+- Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
 - Спільне для всіх сторінок (навігація, футер): [docs/layout.md](docs/layout.md)
 - Storybook: `npm run storybook`, http://localhost:6006 (токени: `Foundations/Tokens`)

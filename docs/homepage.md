@@ -9,7 +9,7 @@
 - hereisramy.com — «Decisions behind my work» (картки-«аркуші» із загнутим кутом і тегами) → наш `work`; «No guesswork…» (картки, що липнуть і накладаються стосом) → наш `reviews`;
 - awmedia.marketing — сітка 6 сервісів із тонкими лініями → наш `services`; «How we work» (лічильник змінюється разом із карткою) → лічильник у `reviews`.
 
-Порядок секцій: nav → top → work → services → process → reviews → approach → contact → footer.
+Порядок секцій: nav → top → work → services → process → reviews → approach → about → contact → footer.
 
 Навігація (`nav`) і футер (`footer`) описані в [layout.md](layout.md): вони спільні для всіх сторінок.
 
@@ -68,7 +68,7 @@
 - 375: картки звичайним списком одна під одною, без липкості; лічильника немає.
 
 ## 6. Approach — `approach` (картки в ряд, без анімації стосу)
-- Зміст: Badge «Approach»; заголовок h2 «Decisions that shape every site»; 3 картки. Кнопки немає: форма одразу нижче.
+- Зміст: Badge «Approach»; заголовок h2 «Decisions that shape every site»; 3 картки. Кнопки немає: нижче коротко «About me» і форма.
 
 | № | Заголовок | Текст |
 |---|---|---|
@@ -84,8 +84,15 @@
 ## 7. Experience — прибрано
 Секцію прибрано за рішенням Тетяни: досвід не акцентуємо. Компоненти `QuoteCard` і `DisclosureRow` лишаються в системі. Текст цитати (на сторінці не показується): «I design and code interfaces that turn visitors into customers.»
 
+## Про мене коротко — `about`
+- Між Approach і заявкою. Назва (`Badge as="h2"`): «About me».
+- Текст: «I moved from content creation in Belgium to UX/UI design, and then started learning to code. Today I design websites and code them myself, from my new home in Lithuania.»
+- Посилання «More about me» → `/about`.
+- 375 і 768: одна колонка. 1024 і 1440: назва ліворуч, текст і посилання праворуч, як у заявці.
+
 ## 8. Заявка — `contact`
 Без змін (див. тексти й поведінку нижче).
+- Під формою (тільки на головній): «Other ways to get in touch are on the Contact page.», «Contact page» — посилання на `/contact`.
 - 375: заголовок, форма в одну колонку, поля й кнопка на всю ширину.
 - 768: одна колонка, ширина форми обмежена.
 - 1024 і 1440: заголовок ліворуч, форма праворуч, вирівняні по верху.

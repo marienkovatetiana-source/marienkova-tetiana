@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -8,20 +10,15 @@ export interface NavigationItem {
   id: string;
   /** Текст пункту. */
   label: string;
-  /** Адреса або якір, куди веде пункт. */
+  /** Адреса сторінки або якір (`/#work`), куди веде пункт. */
   href: string;
 }
 
 export interface NavigationProps {
   /**
-   * Пункти меню. За замовчуванням: Work, About (веде на сторінку `/about`), Contact.
+   * Пункти меню. За замовчуванням: Work, About (веде на сторінку `/about`), Contact (на `/contact`).
    */
   items?: NavigationItem[];
-  /**
-   * `id` активного пункту (поточний розділ або сторінка).
-   * Порожнє значення означає, що активного пункту немає.
-   */
-  activeId?: string;
   /**
    * Додаткові дії у згорнутому меню під пунктами (наприклад, Resume і
    * LinkedIn). Від `lg` не показуються.
@@ -32,11 +29,16 @@ export interface NavigationProps {
 const defaultItems: NavigationItem[] = [
   { id: "work", label: "Work", href: "/#work" },
   { id: "about", label: "About", href: "/about" },
-  { id: "contact", label: "Contact", href: "/#contact" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ];
 
 const focusRing =
   "outline-ink focus-visible:outline-2 focus-visible:outline-offset-2";
+
+// With `trailingSlash` the path ends in a slash; item addresses do not.
+export function currentPath(pathname: string | null) {
+  return pathname?.replace(/(.)\/$/, "$1") ?? "";
+}
 
 // Matches the Tailwind `lg` breakpoint.
 const wideScreen = "(min-width: 64rem)";
@@ -45,17 +47,25 @@ const wideScreen = "(min-width: 64rem)";
  * Навігація сайту. На широкому екрані пункти стоять у ряд. На вузькому
  * меню згортається в кнопку; відкрите меню лежить поверх контенту, не
  * зсуває сторінку, а сторінка під ним не прокручується. Закривається клавішею Escape, кліком поза меню або
- * вибором пункту.
+ * вибором пункту, а також коли змінюється адреса. Активний пункт — той,
+ * чия адреса збігається з поточною сторінкою.
  */
 export function Navigation({
   items = defaultItems,
-  activeId = "",
   menuActions,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
+  const path = currentPath(usePathname());
+
+  // A new address (also from the back button) closes the menu.
+  const [lastPath, setLastPath] = useState(path);
+  if (path !== lastPath) {
+    setLastPath(path);
+    setOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -104,32 +114,55 @@ export function Navigation({
       <button
         ref={buttonRef}
         type="button"
+        aria-label="Menu"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}
-        className={`rounded-control border border-ink-muted bg-canvas px-4 py-3 font-display text-label text-ink transition-colors hover:border-accent hover:bg-accent lg:hidden ${focusRing}`}
+        className={`group rounded-control border border-ink-muted bg-canvas p-4 text-ink transition-colors hover:border-accent hover:bg-accent lg:hidden ${focusRing}`}
       >
-        {open ? "Close" : "Menu"}
+        {/* Which icon shows follows `aria-expanded`. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          className="h-4 w-4 group-aria-expanded:hidden"
+        >
+          <path d="M2 4h12M2 8h12M2 12h12" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          className="hidden h-4 w-4 group-aria-expanded:block"
+        >
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
       </button>
 
-      <div id={listId} className={panelClasses}>
-        <ul className="flex flex-col gap-2 lg:flex-row">
+      <div className={panelClasses}>
+        <ul id={listId} className="flex flex-col gap-2 lg:flex-row">
           {items.map((item) => {
-            const active = item.id === activeId;
+            const active = item.href === path;
             return (
               <li key={item.id}>
-                <a
+                <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-control px-4 py-3 font-display text-label transition-colors lg:py-2 ${focusRing} ${
+                  className={`block rounded-control px-4 py-4 font-display text-label transition-colors lg:py-2 ${focusRing} ${
                     active
                       ? "bg-ink text-accent"
                       : "text-ink-muted hover:text-accent-deep"
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             );
           })}

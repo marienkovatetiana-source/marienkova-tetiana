@@ -3,8 +3,7 @@ import { Button } from "@/components/Button";
 import { StackCard } from "@/components/StackCard";
 import { Reveal } from "./Reveal";
 
-// TODO: point to /contacts once the page exists.
-const contactHref = "/#contact";
+const contactHref = "/contact";
 
 /** Experience and, beside it from `md`, the call to get in touch. */
 export function AboutExperienceSection() {

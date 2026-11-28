@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, userEvent, within } from "storybook/test";
 import { Navigation } from "./Navigation";
 
 const meta = {
@@ -14,15 +15,18 @@ const meta = {
   ],
   parameters: {
     layout: "padded",
+    // `usePathname` works in a story only with the App Router turned on.
+    nextjs: { appDirectory: true, navigation: { pathname: "/about" } },
     docs: {
       description: {
         component: `
-Меню сайту: Work, About, Contact. На широкому екрані пункти в ряд, на вузькому меню згортається в кнопку.
+Меню сайту: Work, About, Contact. На широкому екрані пункти в ряд, на вузькому меню згортається в кнопку з іконкою.
 
 **Параметри**
-- \`items\`: список пунктів \`{ id, label, href }\`; за замовчуванням три пункти сайту (About веде на сторінку \`/about\`).
-- \`activeId\`: \`id\` активного пункту; порожнє значення — активного немає.
+- \`items\`: список пунктів \`{ id, label, href }\`; за замовчуванням Work (\`/#work\`), About (\`/about\`), Contact (\`/contact\`).
 - \`menuActions\`: дії під пунктами у згорнутому меню; від \`lg\` не показуються.
+
+Активний пункт компонент визначає сам за поточною адресою (\`usePathname\`). На \`/\` активного пункту в меню немає: головну позначає ім'я в \`Header\`.
 
 **Варіанти й стани**
 Пункт має стани:
@@ -31,13 +35,13 @@ const meta = {
 - focus: контур \`ink\` з відступом, видно при навігації клавішею Tab.
 - активний: заливка \`ink\`, текст \`accent\`, атрибут \`aria-current="page"\`.
 
-Вузький екран (менше брейкпоінта \`lg\`): пункти сховані, видно кнопку «Menu». Відкрите меню — плашка \`canvas\` з межею \`line\` і кутами \`rounded-card\`, вона лежить поверх контенту й не зсуває сторінку; сторінка під ним не прокручується. Закривається клавішею Escape (фокус повертається на кнопку), кліком поза меню, вибором пункту або повторним натисненням кнопки. Кнопка має \`aria-expanded\` і \`aria-controls\`.
+Вузький екран (менше брейкпоінта \`lg\`): пункти сховані повністю, видно кнопку з іконкою й доступною назвою «Menu»; іконка міняється за \`aria-expanded\`. Відкрите меню — плашка \`canvas\` з межею \`line\` і кутами \`rounded-card\`, вона лежить поверх контенту й не зсуває сторінку; сторінка під ним не прокручується. Закривається клавішею Escape (фокус повертається на кнопку), кліком поза меню, вибором пункту, зміною адреси або повторним натисненням кнопки (Enter і пробіл теж працюють). Ролей \`menu\` і \`menuitem\` немає: це disclosure за W3C APG. Кнопка має \`aria-expanded\` і \`aria-controls\`.
 
 **Токени**
 - Кольори: \`ink\`, \`ink-muted\`, \`accent-deep\`, \`accent\`, \`canvas\`, \`line\`.
 - Текст: \`text-label\` з \`font-display\`.
 - Кути: \`rounded-control\` (пункти, кнопка), \`rounded-card\` (відкрите меню).
-- Відступи: пункт \`px-4 py-3\` (на широкому \`py-2\`), риска над діями \`border-line\` і \`pt-2\`, проміжок між пунктами \`gap-2\`, поле плашки \`p-3\`.
+- Відступи: кнопка \`p-4\` (поле натискання не менше 44×44), пункт \`px-4 py-4\` (на широкому \`py-2\`), риска над діями \`border-line\` і \`pt-2\`, проміжок між пунктами \`gap-2\`, поле плашки \`p-3\`.
 
 **Коли використовувати**
 Для головного меню сайту в шапці. Одне меню на сторінку. Кнопка згорнутого меню стоїть праворуч у шапці: відкрите меню вирівнюється по її правому краю.
@@ -49,7 +53,7 @@ const meta = {
 \`\`\`tsx
 import { Navigation } from "@/components/Navigation";
 
-<Navigation activeId="work" />
+<Navigation />
 \`\`\`
 
 Вузький екран дивись у Storybook через Viewport у тулбарі.
@@ -58,20 +62,32 @@ import { Navigation } from "@/components/Navigation";
     },
   },
   argTypes: {
-    activeId: {
-      control: "select",
-      options: ["", "work", "about", "contact"],
-      name: "activeId (активний пункт)",
-    },
     items: { control: false },
     menuActions: { control: false },
-  },
-  args: {
-    activeId: "work",
   },
 } satisfies Meta<typeof Navigation>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const onPage = (pathname: string) => ({
+  nextjs: { appDirectory: true, navigation: { pathname } },
+});
+const narrow = { viewport: { value: "mobile1" } };
+
 export const Playground: Story = {};
+
+export const ActiveHome: Story = { parameters: onPage("/") };
+export const ActiveAbout: Story = { parameters: onPage("/about") };
+export const ActiveContact: Story = { parameters: onPage("/contact") };
+
+export const MenuClosed: Story = { globals: narrow };
+
+export const MenuOpen: Story = {
+  globals: narrow,
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Menu" });
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+  },
+};
