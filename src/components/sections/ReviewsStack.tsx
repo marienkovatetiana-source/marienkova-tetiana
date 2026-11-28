@@ -3,25 +3,30 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
+import { ReviewCard } from "@/components/ReviewCard";
 import { StackCard } from "@/components/StackCard";
 import { StackCounter } from "@/components/StackCounter";
 import { Reveal } from "./Reveal";
 
-const decisions = [
+// TODO: replace with real client reviews before publishing.
+const reviews = [
   {
-    number: "01",
-    title: "Research before screens",
-    text: "Most companies list vacancies as a plain list of requirements. For OKVADA I designed a separate page that answers every question drivers have. It is easy to track in SEO and to promote with ads.",
+    quote:
+      "Tetiana turned a messy brief into a clear, fast website. Our services finally make sense to visitors, and the enquiries we get are far more relevant.",
+    name: "Daniel Brooks",
+    role: "Operations Manager, logistics company",
   },
   {
-    number: "02",
-    title: "Answer the main doubt",
-    text: "Clients of Plantin Beauty Studio often didn't know which service to choose. A block of answers and a WhatsApp button close that doubt.",
+    quote:
+      "Design and code came from one person, so nothing got lost between the mockup and the live site. Communication was easy and deadlines were kept.",
+    name: "Sofia Marin",
+    role: "Marketing Lead, digital agency",
   },
   {
-    number: "03",
-    title: "One person from design to code",
-    text: "I move the design into code myself, so nothing gets lost between the designer and the developer.",
+    quote:
+      "Our new site looks premium and is simple to use on a phone. Clients now book online without calling us first.",
+    name: "Irina Volkova",
+    role: "Owner, beauty studio",
   },
 ];
 
@@ -31,7 +36,7 @@ const offsets = ["md:pb-8", "md:pt-4 md:pb-4", "md:pt-6 md:pb-2", "md:pt-8"];
 // All cards have one shape from `md`, so the upper one covers the lower one.
 const cardBox = "md:flex md:aspect-cover md:flex-col";
 
-export function ApproachStack() {
+export function ReviewsStack() {
   const listRef = useRef<HTMLOListElement>(null);
   // Index of the card that is now in front.
   const [current, setCurrent] = useState(0);
@@ -39,7 +44,7 @@ export function ApproachStack() {
   useEffect(() => {
     function onScroll() {
       const cards = Array.from(
-        listRef.current?.querySelectorAll("article") ?? [],
+        listRef.current?.querySelectorAll("figure, article") ?? [],
       );
       let reached = 0;
       cards.forEach((card, index) => {
@@ -58,7 +63,7 @@ export function ApproachStack() {
     };
   }, []);
 
-  const onCallToAction = current >= decisions.length;
+  const onCallToAction = current >= reviews.length;
 
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
@@ -66,30 +71,27 @@ export function ApproachStack() {
         {/* From `lg` the heading stays beside the cards, with the counter. */}
         <div className="flex flex-col gap-6 lg:sticky lg:top-section">
           <Reveal className="flex flex-col gap-6">
-            <Badge>Approach</Badge>
-            <h2 className="font-display text-heading text-ink md:text-display">
-              Decisions that shape every site
-            </h2>
+            <Badge as="h2">Client reviews</Badge>
           </Reveal>
           <div
             className={`hidden lg:block ${onCallToAction ? "lg:invisible" : ""}`}
           >
             <StackCounter
-              current={Math.min(current + 1, decisions.length)}
-              total={decisions.length}
+              current={Math.min(current + 1, reviews.length)}
+              total={reviews.length}
             />
           </div>
         </div>
       </div>
       <ol ref={listRef} className="flex w-full flex-col gap-6 md:gap-8 lg:w-2/3">
-        {decisions.map((decision, index) => (
+        {reviews.map((review, index) => (
           <li
-            key={decision.number}
+            key={review.name}
             className={`md:sticky md:top-section ${offsets[index]}`}
           >
             <div className={cardBox}>
               <Reveal className="flex flex-1 flex-col">
-                <StackCard {...decision} />
+                <ReviewCard {...review} />
               </Reveal>
             </div>
           </li>

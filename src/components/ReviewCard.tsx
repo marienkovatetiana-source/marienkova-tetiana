@@ -1,6 +1,6 @@
 export interface ReviewCardProps {
   /**
-   * Текст відгуку: одне-два речення.
+   * Текст відгуку: кілька речень.
    */
   quote: string;
   /**

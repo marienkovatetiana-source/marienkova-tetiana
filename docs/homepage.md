@@ -6,10 +6,10 @@
 
 Референси (для звірки, якщо доступний браузер; копіювати не піксель у піксель, а переносити ідею в нашу систему — світлий фон, лайм, `rounded-card`, Badge):
 - himeshmehta.in — секція «How it works» (картки «драбинкою», розкриття тексту при наведенні) → наш `process`;
-- hereisramy.com — «Decisions behind my work» (картки-«аркуші» із загнутим кутом і тегами) → наш `work`; «No guesswork…» (картки, що липнуть і накладаються стосом) → наш `approach`;
-- awmedia.marketing — сітка 6 сервісів із тонкими лініями → наш `services`; «How we work» (лічильник змінюється разом із карткою) → лічильник у `approach`.
+- hereisramy.com — «Decisions behind my work» (картки-«аркуші» із загнутим кутом і тегами) → наш `work`; «No guesswork…» (картки, що липнуть і накладаються стосом) → наш `reviews`;
+- awmedia.marketing — сітка 6 сервісів із тонкими лініями → наш `services`; «How we work» (лічильник змінюється разом із карткою) → лічильник у `reviews`.
 
-Порядок секцій: nav → top → work → services → process → approach → reviews → contact → footer.
+Порядок секцій: nav → top → work → services → process → reviews → approach → contact → footer.
 
 ## 0. Навігація — `nav`
 - Зміст: бренд (аватар, ім'я) → `#top`; пункти Work → `#work`, About → `#process` (секція How I work), Contact → `#contact`; кнопки LinkedIn (ghost) і Resume (PDF) (soft). Липка; ховається при скролі вниз, з'являється при скролі вгору.
@@ -66,30 +66,28 @@
 - 375 і 768: картки одна під одною, без зсуву, текст видно завжди (на дотик наведення немає). На дотикових пристроях від 1024 текст теж видно завжди.
 - Текст карток завжди є в розмітці (скрінрідер читає його незалежно від наведення).
 
-## 5. Approach — `approach` (стос карток, як у hereisramy.com, + лічильник, як у awmedia.marketing)
-- Зміст: Badge «Approach»; заголовок h2 «Decisions that shape every site»; 3 картки + картка-заклик.
+## 5. Відгуки — `reviews` (стос карток, як у hereisramy.com, + лічильник, як у awmedia.marketing)
+- Зміст: Badge «Client reviews» (h2); 3 картки відгуків (заглушки, перед публікацією замінити справжніми) + картка-заклик «Looking for a UI/UX designer who codes?» з кнопкою «Contact me about a role» → `#contact` (фон `accent`, кнопка secondary).
+- 768, 1024 і 1440: картки липнуть (`position: sticky`) і при скролі накладаються стосом, кожна наступна трохи нижче попередньої (зсув кроками відступів). Остання картка на мить затримується перед тим, як стос поїде далі.
+- 1024 і 1440: Badge і лічильник «01 / 03» у лівій колонці, тримаються поруч зі стосом; лічильник перемикається, коли наступна картка доходить до середини екрана; на картці-заклику зникає.
+- 375: картки звичайним списком одна під одною, без липкості; лічильника немає.
+
+## 6. Approach — `approach` (картки в ряд, без анімації стосу)
+- Зміст: Badge «Approach»; заголовок h2 «Decisions that shape every site»; 3 картки. Кнопки немає: форма одразу нижче.
 
 | № | Заголовок | Текст |
 |---|---|---|
 | 01 | Research before screens | Most companies list vacancies as a plain list of requirements. For OKVADA I designed a separate page that answers every question drivers have. It is easy to track in SEO and to promote with ads. |
 | 02 | Answer the main doubt | Clients of Plantin Beauty Studio often didn't know which service to choose. A block of answers and a WhatsApp button close that doubt. |
 | 03 | One person from design to code | I move the design into code myself, so nothing gets lost between the designer and the developer. |
-| — | Looking for a UI/UX designer who codes? | кнопка «Contact me about a role» → `#contact` |
 
-- Картки 01–03: фон `surface`, `rounded-card`, номер великим `text-display`/`text-heading`. Картка-заклик: фон `accent`, кнопка secondary (primary зливається з фоном).
-- 1024 і 1440: Badge, заголовок і лічильник стоять у лівій колонці й тримаються поруч зі стосом; нижче 1024 заголовок над картками.
-- Лічильник перемикається, коли наступна картка доходить до середини екрана. Картка-заклик на мить затримується перед тим, як стос поїде далі.
-- 768, 1024 і 1440: картки липнуть (`position: sticky`) і при скролі накладаються одна на одну стосом, кожна наступна трохи нижче попередньої (зсув кроками відступів). На 1024 і 1440 ліворуч липкий лічильник «01 / 03», який змінюється, коли наступна картка доходить до верху; на картці-заклику лічильник зникає.
-- 375: картки звичайним списком одна під одною, без липкості; номер усередині картки, окремого лічильника немає.
-
-## 6. Experience — прибрано
-Секцію прибрано за рішенням Тетяни: досвід не акцентуємо. Компоненти `QuoteCard` і `DisclosureRow` лишаються в системі. Текст цитати (на сторінці не показується): «I design and code interfaces that turn visitors into customers.»
-
-## 7. Відгуки — `reviews`
-Як зараз (заглушки, перед публікацією замінити справжніми або прибрати; кнопка «Contact me about a role» → `#contact`, другорядна).
+- Картки: фон `surface`, `rounded-card`, номер великим `text-display`.
 - 375: одна колонка.
 - 768: дві колонки, третя картка на всю ширину.
 - 1024 і 1440: три в ряд.
+
+## 7. Experience — прибрано
+Секцію прибрано за рішенням Тетяни: досвід не акцентуємо. Компоненти `QuoteCard` і `DisclosureRow` лишаються в системі. Текст цитати (на сторінці не показується): «I design and code interfaces that turn visitors into customers.»
 
 ## 8. Заявка — `contact`
 Без змін (див. тексти й поведінку нижче).
@@ -120,7 +118,7 @@
 ## Загальне
 - Кнопки за шириною тексту, крім основних кнопок на 375 (на всю ширину).
 - Поява блоків при скролі: проявлення й невеликий підйом.
-- Ритм: сітка (services), «драбинка» (process) і стос (approach) не повинні виглядати однаково — різні фони секцій/карток із палітри.
+- Ритм: сітка (services), «драбинка» (process) і стос (reviews) не повинні виглядати однаково — різні фони секцій/карток із палітри.
 - Ширина текстових блоків обмежена комфортною довжиною рядка.
 
 ## Що додано в систему (пункти «Пізніше» ще не зроблені)

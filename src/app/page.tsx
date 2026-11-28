@@ -21,8 +21,8 @@ export default function Home() {
         <WorkSection />
         <ServicesSection />
         <ProcessSection />
-        <ApproachSection />
         <ReviewsSection />
+        <ApproachSection />
         <ContactSection />
       </main>
       <FooterSection />
