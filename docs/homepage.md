@@ -20,7 +20,7 @@
 
 ## 1. Перший екран — `top`
 Без змін.
-- Зміст: роль «UI/UX Designer & Front-end Developer» у Badge над заголовком; заголовок «I design and code websites for businesses starting from zero»; підзаголовок «From competitor research to live code, I build multi-page sites that turn a company's strengths into a clear user path.»; кнопка «Contact me about a role» → `#contact` (Resume лишається тільки в шапці); портрет (на плашці лише ім'я).
+- Зміст: роль «UI/UX Designer & Front-end Developer» у Badge над заголовком; заголовок «I design and code interfaces that turn visitors into customers»; підзаголовок «From competitor research to live code, I build each interface around a company's strengths and a clear user path.»; кнопка «Contact me about a role» → `#contact` (Resume лишається тільки в шапці); портрет (на плашці лише ім'я).
 - 375: текст, кнопка на всю ширину, портрет під кнопкою.
 - 768: портрет під текстом, кнопка за шириною тексту.
 - 1024 і 1440: текст ліворуч, портрет праворуч.
@@ -83,7 +83,7 @@
 - 375: картки звичайним списком одна під одною, без липкості; номер усередині картки, окремого лічильника немає.
 
 ## 6. Experience — прибрано
-Секцію прибрано за рішенням Тетяни: досвід не акцентуємо. Компоненти `QuoteCard` і `DisclosureRow` лишаються в системі.
+Секцію прибрано за рішенням Тетяни: досвід не акцентуємо. Компоненти `QuoteCard` і `DisclosureRow` лишаються в системі. Текст цитати (на сторінці не показується): «I design and code interfaces that turn visitors into customers.»
 
 ## 7. Відгуки — `reviews`
 Як зараз (заглушки, перед публікацією замінити справжніми або прибрати; кнопка «Contact me about a role» → `#contact`, другорядна).
