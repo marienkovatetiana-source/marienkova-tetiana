@@ -18,17 +18,24 @@ export interface PortraitCardProps {
    * Роль під іменем. Без неї на плашці лишається тільки ім'я.
    */
   role?: string;
+  /**
+   * Нахил картки. Вимикай, коли кілька фото стоять поруч.
+   * @default true
+   */
+  tilt?: boolean;
 }
 
 /**
  * Картка з портретом: фото за пропорцією `aspect-portrait`, нахил
- * `tilt-card`, плашка з іменем і роллю з ефектом матового скла.
+ * `tilt-card` (вимикається `tilt={false}`), плашка з іменем і роллю з ефектом матового скла.
  * Кути `rounded-card`. Навколо потрібен запас місця: нахилена картка
  * виступає за свою рамку.
  */
-export function PortraitCard({ image, alt, name, role }: PortraitCardProps) {
+export function PortraitCard({ image, alt, name, role, tilt = true }: PortraitCardProps) {
   return (
-    <figure className="tilt-card relative aspect-portrait w-full overflow-hidden rounded-card border border-line bg-surface">
+    <figure
+      className={`relative aspect-portrait w-full overflow-hidden rounded-card border border-line bg-surface ${tilt ? "tilt-card" : ""}`}
+    >
       <Image
         src={image}
         alt={alt}

@@ -38,7 +38,7 @@ export function FooterSection() {
             </li>
           ))}
         </ul>
-        <Button href="#top" variant="secondary">
+        <Button href="/#top" variant="secondary">
           <span aria-hidden="true">↑</span> Back to top
         </Button>
       </div>

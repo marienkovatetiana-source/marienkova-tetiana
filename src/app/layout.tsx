@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { FooterSection } from "@/components/sections/FooterSection";
+import { GridField } from "@/components/sections/GridField";
+import { NavSection } from "@/components/sections/NavSection";
 import { dmSans, inter } from "./fonts";
 import "./globals.css";
 
@@ -15,7 +18,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${dmSans.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        <div className="relative isolate">
+          <GridField />
+          <NavSection />
+          <main className="mx-auto max-w-page px-4 md:px-8">{children}</main>
+          <FooterSection />
+        </div>
+      </body>
     </html>
   );
 }
