@@ -1,6 +1,7 @@
 import { Badge } from "@/components/Badge";
 import { StepCard } from "@/components/StepCard";
 import { Reveal } from "./Reveal";
+import { ToolsMarquee } from "./ToolsMarquee";
 
 const steps = [
   {
@@ -19,17 +20,6 @@ const steps = [
     title: "Design in code",
     text: "Coding the design myself means the Figma file fully matches the live site.",
   },
-];
-
-const tools = [
-  "Figma",
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "Git & GitHub",
-  "Webflow",
-  "Framer",
-  "Claude Code",
 ];
 
 export function ProcessSection() {
@@ -57,16 +47,7 @@ export function ProcessSection() {
           </li>
         ))}
       </ol>
-      <ul className="flex flex-wrap gap-x-4 gap-y-2">
-        {tools.map((tool) => (
-          <li
-            key={tool}
-            className="whitespace-nowrap font-display text-label text-ink-muted"
-          >
-            {tool}
-          </li>
-        ))}
-      </ul>
+      <ToolsMarquee />
     </section>
   );
 }

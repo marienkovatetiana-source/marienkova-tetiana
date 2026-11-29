@@ -47,7 +47,7 @@
 - 1440: три колонки (2 ряди).
 
 ## 4. How I work — `process` (картки «драбинкою», як у himeshmehta.in)
-- Зміст: Badge «How I work»; заголовок h2 «From research to a live site»; підзаголовок «I build your website myself.»; 4 картки; під ними рядок інструментів: Figma, HTML, CSS, JavaScript, Git & GitHub, Webflow, Framer, Claude Code (як зараз).
+- Зміст: Badge «How I work»; заголовок h2 «From research to a live site»; підзаголовок «I build your website myself.»; 4 картки; під ними бігучий рядок інструментів на всіх ширинах: Figma, FigJam, Photoshop, Illustrator, Canva, HTML, CSS, JavaScript, Git & GitHub, VS Code, Storybook, Vercel, WordPress, Webflow, Framer, Claude Code. Зупиняється при наведенні й кнопкою «Pause»; при зменшеному русі це нерухомий список із перенесенням (`ToolsMarquee.tsx`).
 
 | № | Заголовок картки | Текст (розкривається) |
 |---|---|---|
@@ -56,16 +56,16 @@
 | 3 | Wireframes | Wireframes let you test the interface midway, without getting distracted by pretty pictures. |
 | 4 | Design in code | Coding the design myself means the Figma file fully matches the live site. |
 
-- Картка: номер угорі праворуч (`ink-muted`), заголовок `text-heading`; фон `canvas`, рамка `line`, `rounded-card`. Рядок інструментів — простий текст, не теги. Іконок у системі поки немає (лише стрілки) — якщо потрібні іконки, Claude питає.
+- Картка: номер угорі праворуч (`ink-muted`), заголовок `text-heading`; фон `canvas`, рамка `line`, `rounded-card`. Рядок інструментів — текст `text-heading` з лаймовими крапками, не теги. Іконок у системі поки немає (лише стрілки) — якщо потрібні іконки, Claude питає.
 - 1024 і 1440: дві колонки «драбинкою» — картки 2 і 4 зсунуті вниз відносно 1 і 3 (зсув кроком відступів/section-токеном, без значень у дужках). При наведенні й фокусі заголовок стає `accent-deep`, під ним розкривається текст.
 - 375 і 768: картки одна під одною, без зсуву, текст видно завжди (на дотик наведення немає). На дотикових пристроях від 1024 текст теж видно завжди.
 - Текст карток завжди є в розмітці (скрінрідер читає його незалежно від наведення).
 
 ## 5. Відгуки — `reviews` (стос карток, як у hereisramy.com, + лічильник, як у awmedia.marketing)
-- Зміст: Badge «Client reviews» (h2); 3 картки відгуків (справжні, погоджені з власниками: Andrius, Director of UAB Okvada; Vesta, Owner of Plantin Beauty Studio; Alexander, Founder of VISEORI; тексти — у `ReviewsStack.tsx`, не змінювати) + картка-заклик «Looking for a UI/UX designer who codes?» з текстом «Full-time roles» / «Remote worldwide, any time zone» / «Hybrid in Kaunas or Vilnius» / «Also open to short projects» і кнопкою «Let's work together» → `#contact` (фон `accent`, кнопка secondary).
+- Зміст: Badge «Client reviews» (h2); 3 картки відгуків (справжні, погоджені з власниками: Andrius, Director of UAB Okvada; Vesta, Owner of Plantin Beauty Studio; Alexander, Founder of VISEORI; тексти — у `ReviewsStack.tsx`, не змінювати; у кожній картці зверху крупна цитата дослівно з відгуку; без зірок; тільки у відгуку Alexander є посилання «View on LinkedIn» на рекомендації в профілі) + картка-заклик «Looking for a UI/UX designer who codes?» з текстом «Full-time roles» / «Remote worldwide, any time zone» / «Hybrid in Kaunas or Vilnius» / «Also open to short projects» і кнопкою «Let's work together» → `#contact` (фон `accent`, кнопка secondary).
 - 768, 1024 і 1440: картки липнуть (`position: sticky`) і при скролі накладаються стосом, кожна наступна трохи нижче попередньої (зсув кроками відступів). Остання картка на мить затримується перед тим, як стос поїде далі.
 - 1024 і 1440: Badge і лічильник «01 / 03» у лівій колонці, тримаються поруч зі стосом; лічильник перемикається, коли наступна картка доходить до середини екрана; на картці-заклику зникає.
-- 375: картки звичайним списком одна під одною, без липкості; лічильника немає.
+- 375: картки звичайним списком одна під одною, без липкості; лічильника немає. Видно цитату, ім'я й роль; повний текст відкривається кнопкою «Read full review».
 
 ## 6. Approach — `approach` (картки в ряд, без анімації стосу)
 - Зміст: Badge «Approach»; заголовок h2 «Decisions that shape every site»; 3 картки. Кнопки немає: нижче коротко «About me» і форма.
