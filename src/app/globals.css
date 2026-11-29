@@ -80,6 +80,17 @@
   --aspect-cover: 9 / 5; /* project card cover */
   --aspect-portrait: 4 / 5; /* portrait photo */
   --aspect-avatar: 1 / 1; /* avatar */
+
+  /* ---------- Motion ---------- */
+  /* Endless strip (animate-marquee): the content is doubled, so moving it by
+     half of its width loops without a jump. */
+  --animate-marquee: marquee 48s linear infinite;
+
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
 }
 
 /* Values that have no built-in Tailwind namespace: each is a static variable
@@ -115,6 +126,11 @@
     color: var(--color-accent);
     box-shadow: none;
   }
+}
+
+/* Stops a running animation where it is. */
+@utility marquee-paused {
+  animation-play-state: paused;
 }
 
 @utility tilt-card {

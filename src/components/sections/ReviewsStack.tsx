@@ -6,6 +6,7 @@ import { Button } from "@/components/Button";
 import { ReviewCard } from "@/components/ReviewCard";
 import { StackCard } from "@/components/StackCard";
 import { StackCounter } from "@/components/StackCounter";
+import { linkedinRecommendationsHref } from "./links";
 import { Reveal } from "./Reveal";
 
 // Real reviews, approved by the business owners. Keep the wording as it is.
@@ -18,6 +19,8 @@ const reviews = [
       "What surprised me most was that instead of pictures, she showed us a working site we could open and scroll through. It made it much easier to see what we'd end up with.",
     ].join("\n\n"),
     name: "Andrius",
+    highlight:
+      "We needed a site that shows people they can rely on us. Tatiana got that the first time.",
     role: "Director of UAB Okvada",
   },
   {
@@ -27,6 +30,8 @@ const reviews = [
       "Unfortunately, because of a move, I had to close the salon in Antwerp. I'm now getting a new studio ready in Germany, and this project will be really useful. The layout is beautiful and every detail is thought through, so I can rebuild it under a new name and launch it again.",
     ].join("\n\n"),
     name: "Vesta",
+    highlight:
+      "The layout is beautiful and every detail is thought through.",
     role: "Owner of Plantin Beauty Studio",
   },
   {
@@ -36,7 +41,10 @@ const reviews = [
       "Tanya works hard and comes up with ideas I wouldn't have thought of myself. You can hand her creatives, a logo or the code of a website, and she'll handle it. If a task is new to her, she learns it very quickly. I'm really happy to have design and development in one pair of hands, so we didn't have to hire two separate people.",
     ].join("\n\n"),
     name: "Alexander",
+    highlight:
+      "I'm really happy to have design and development in one pair of hands.",
     role: "Founder of VISEORI",
+    sourceHref: linkedinRecommendationsHref,
   },
 ];
 
