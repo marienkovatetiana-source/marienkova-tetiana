@@ -15,7 +15,7 @@
 
 ## 1. Перший екран — `top`
 Без змін.
-- Зміст: роль «UI/UX Designer & Front-end Developer» у Badge над заголовком; заголовок «I design and code interfaces that turn visitors into customers»; підзаголовок «From competitor research to live code, I build each interface around a company's strengths and a clear user path.»; кнопка «Let's work together» → `#contact` (Resume лишається тільки в шапці); портрет (на плашці лише ім'я).
+- Зміст: роль «UI/UX Designer & Web Developer» у Badge над заголовком; заголовок «I design and code interfaces that turn visitors into customers»; підзаголовок «From competitor research to live code, I build each interface around a company's strengths and a clear user path.»; кнопка «Let's work together» → `#contact` (Resume лишається тільки в шапці); портрет (на плашці лише ім'я).
 - 375: текст, кнопка на всю ширину, портрет під кнопкою.
 - 768: портрет під текстом, кнопка за шириною тексту.
 - 1024 і 1440: текст ліворуч, портрет праворуч.

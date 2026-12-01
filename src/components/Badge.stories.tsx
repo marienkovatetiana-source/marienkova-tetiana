@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component: `
-Бейдж: мітка-«пігулка» з лаймовою крапкою. Використовується як назва секції («Selected work») і як коротка позначка («UI/UX Designer & Front-end Developer»). Вигляд один, щоб усі назви секцій були однакові.
+Бейдж: мітка-«пігулка» з лаймовою крапкою. Використовується як назва секції («Selected work») і як коротка позначка («UI/UX Designer & Web Developer»). Вигляд один, щоб усі назви секцій були однакові.
 
 **Параметри**
 - \`children\`: текст бейджа.
@@ -34,7 +34,7 @@ const meta = {
 \`\`\`tsx
 import { Badge } from "@/components/Badge";
 
-<Badge>UI/UX Designer & Front-end Developer</Badge>
+<Badge>UI/UX Designer & Web Developer</Badge>
 <Badge as="h2">Selected work</Badge>
 \`\`\`
 `,

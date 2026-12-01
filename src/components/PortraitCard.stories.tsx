@@ -53,7 +53,7 @@ import { PortraitCard } from "@/components/PortraitCard";
   image={portrait}
   alt="Tetiana Marienkova"
   name="Tetiana Marienkova"
-  role="UI/UX Designer & Front-end Developer"
+  role="UI/UX Designer & Web Developer"
 />
 \`\`\`
 `,
@@ -69,9 +69,9 @@ import { PortraitCard } from "@/components/PortraitCard";
   },
   args: {
     image: portrait,
-    alt: "Tetiana Marienkova, UI/UX designer and front-end developer",
+    alt: "Tetiana Marienkova, UI/UX designer and web developer",
     name: "Tetiana Marienkova",
-    role: "UI/UX Designer & Front-end Developer",
+    role: "UI/UX Designer & Web Developer",
     tilt: true,
   },
 } satisfies Meta<typeof PortraitCard>;

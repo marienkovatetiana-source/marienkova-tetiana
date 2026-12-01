@@ -6,7 +6,7 @@ import { dmSans, inter } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Tetiana Marienkova — UI/UX Designer & Front-end Developer",
+  title: "Tetiana Marienkova — UI/UX Designer & Web Developer",
   description:
     "I design and build websites for companies and entrepreneurs, so their services are easy to understand, find and choose online.",
 };
