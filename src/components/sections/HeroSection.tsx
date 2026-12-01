@@ -14,7 +14,7 @@ export function HeroSection() {
           <span>
             <span className="whitespace-nowrap">UI/UX Designer</span>{" "}
             <span className="whitespace-nowrap">
-              &amp; Front-end Developer
+              &amp; Web Developer
             </span>
           </span>
         </Badge>
@@ -34,7 +34,7 @@ export function HeroSection() {
       <div className="w-full p-3 lg:w-1/3">
         <PortraitCard
           image={portrait}
-          alt="Tetiana Marienkova, UI/UX designer and front-end developer"
+          alt="Tetiana Marienkova, UI/UX designer and web developer"
           name="Tetiana Marienkova"
         />
       </div>
