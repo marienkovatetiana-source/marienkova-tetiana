@@ -12,7 +12,8 @@ const facts = [
   { term: "Platform", value: "Responsive website" },
   {
     term: "Deliverables",
-    value: "9 pages and flows, UI Kit with about 45 components, tokens, live site",
+    value:
+      "9 pages and flows, UI Kit with about 45 components, tokens, live site",
   },
 ];
 
@@ -33,7 +34,12 @@ export function CaseSidebar() {
       aria-label="Project details"
       className="flex flex-col gap-4 lg:sticky lg:top-section lg:w-1/3"
     >
-      <div className="flex flex-col gap-6 rounded-card bg-surface p-8">
+      <div className="fold-corner relative flex flex-col gap-6 rounded-card bg-surface p-8">
+        {/* A turned-down corner, like the sheets of the work cards. */}
+        <span
+          aria-hidden="true"
+          className="fold-flap absolute right-0 top-0 bg-line"
+        />
         <dl className="flex flex-col gap-4">
           {facts.map((fact) => (
             <div key={fact.term}>
