@@ -55,10 +55,13 @@ export function CaseChallenge() {
             key={problem.number}
             className={`flex flex-col md:sticky md:top-section ${offsets[index]}`}
           >
-            <StackCard
-              {...problem}
-              tone={index === problems.length - 1 ? "accent" : "surface"}
-            />
+            {/* The soft shadow lifts the pile off the flat project card. */}
+            <div className="flex flex-1 flex-col rounded-card shadow-soft">
+              <StackCard
+                {...problem}
+                tone={index === problems.length - 1 ? "accent" : "surface"}
+              />
+            </div>
           </li>
         ))}
       </ol>
