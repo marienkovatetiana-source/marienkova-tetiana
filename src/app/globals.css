@@ -80,6 +80,7 @@
   --aspect-cover: 9 / 5; /* project card cover */
   --aspect-portrait: 4 / 5; /* portrait photo */
   --aspect-avatar: 1 / 1; /* avatar */
+  --aspect-phone: 9 / 19; /* phone screen in the device scenes of the case pages */
 
   /* ---------- Motion ---------- */
   /* Endless strip (animate-marquee): the content is doubled, so moving it by

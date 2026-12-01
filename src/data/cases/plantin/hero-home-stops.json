@@ -1,0 +1,85 @@
+{
+ "note": "Section tops in px of the full-page screenshot (desktop 1440 wide, mobile 375 wide CSS px). Use top/height*100 as translateY percent of the image's own height; never scroll past the bottom (calc(-100% + windowHeight)).",
+ "desktop": {
+  "pageHeight": 8415,
+  "sections": [
+   {
+    "top": 89,
+    "title": "YOUR RITUALS. OUR EXPERTISE."
+   },
+   {
+    "top": 989,
+    "title": "WHAT WE DO BEST"
+   },
+   {
+    "top": 2269.7,
+    "title": "NOT SURE WHAT TO BOOK?"
+   },
+   {
+    "top": 2539.4,
+    "title": "WHY BOOK WITH US"
+   },
+   {
+    "top": 3327.6,
+    "title": "REAL WORK, REAL CLIENTS"
+   },
+   {
+    "top": 4371.8,
+    "title": "MEET OUR TEAM"
+   },
+   {
+    "top": 5318.0,
+    "title": "LEARN THE CRAFT. START EARNING."
+   },
+   {
+    "top": 6277.7,
+    "title": "FIND US ON PLANTINKAAI"
+   },
+   {
+    "top": 7283.9,
+    "title": "GOOD TO KNOW"
+   }
+  ]
+ },
+ "mobile": {
+  "pageHeight": 8750,
+  "sections": [
+   {
+    "top": 65,
+    "title": "YOUR RITUALS. OUR EXPERTISE."
+   },
+   {
+    "top": 816.8,
+    "title": "WHAT WE DO BEST"
+   },
+   {
+    "top": 1466.6,
+    "title": "NOT SURE WHAT TO BOOK?"
+   },
+   {
+    "top": 1798.0,
+    "title": "WHY BOOK WITH US"
+   },
+   {
+    "top": 2914.9,
+    "title": "REAL WORK, REAL CLIENTS"
+   },
+   {
+    "top": 3955.2,
+    "title": "MEET OUR TEAM"
+   },
+   {
+    "top": 4907.7,
+    "title": "LEARN THE CRAFT. START EARNING."
+   },
+   {
+    "top": 5829.4,
+    "title": "FIND US ON PLANTINKAAI"
+   },
+   {
+    "top": 7138.0,
+    "title": "GOOD TO KNOW"
+   }
+  ]
+ }
+}

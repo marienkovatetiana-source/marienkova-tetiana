@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { currentPath, Navigation } from "./Navigation";
+import type { NavigationItem } from "./Navigation";
 
 export interface HeaderProps {
   /**
@@ -31,6 +32,14 @@ export interface HeaderProps {
    * переходять у згорнуте меню.
    */
   actions?: ReactNode;
+  /**
+   * Пункти меню, якщо на сторінці вони інші, ніж за замовчуванням.
+   */
+  navItems?: NavigationItem[];
+  /**
+   * `id` активного пункту меню (див. `Navigation`).
+   */
+  navActiveId?: string;
 }
 
 /**
@@ -45,6 +54,8 @@ export function Header({
   avatar,
   brandHref = "/",
   actions,
+  navItems,
+  navActiveId,
 }: HeaderProps) {
   const [hidden, setHidden] = useState(false);
   const path = currentPath(usePathname());
@@ -83,7 +94,11 @@ export function Header({
           />
           <span>{brandName}</span>
         </Link>
-        <Navigation menuActions={actions} />
+        <Navigation
+          items={navItems}
+          activeId={navActiveId}
+          menuActions={actions}
+        />
         {actions ? (
           <div className="hidden items-center gap-2 lg:flex">{actions}</div>
         ) : null}

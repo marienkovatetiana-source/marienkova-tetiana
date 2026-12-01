@@ -1,0 +1,101 @@
+{
+ "note": "Click point = centre of the target as % of the viewport (x from left, y from top) in the frame with the same number. null = no click in that frame. Viewport: desktop 1440x900, mobile 375x812.",
+ "frames": [
+  {
+   "frame": 1,
+   "action": "Click 'Not sure which one? See below'",
+   "desktop": [
+    17.68,
+    63.2
+   ],
+   "mobile": [
+    42.81,
+    74.15
+   ]
+  },
+  {
+   "frame": 2,
+   "action": "Click row 'Gel polish / BIAB'",
+   "desktop": [
+    71.11,
+    57.12
+   ],
+   "mobile": [
+    50.0,
+    64.29
+   ]
+  },
+  {
+   "frame": 3,
+   "action": "Click tab 'Pedicure'",
+   "desktop": [
+    63.05,
+    30.84
+   ],
+   "mobile": [
+    55.45,
+    44.15
+   ]
+  },
+  {
+   "frame": 4,
+   "action": "Pedicure prices shown (scroll on)",
+   "desktop": null,
+   "mobile": null
+  },
+  {
+   "frame": 5,
+   "action": "Click 'Next photo'",
+   "desktop": [
+    19.18,
+    57.62
+   ],
+   "mobile": [
+    45.92,
+    57.99
+   ]
+  },
+  {
+   "frame": 6,
+   "action": "Next photo shown (scroll on)",
+   "desktop": null,
+   "mobile": null
+  },
+  {
+   "frame": 7,
+   "action": "Click FAQ 'When should I come back for a refill?'",
+   "desktop": [
+    65.28,
+    49.0
+   ],
+   "mobile": [
+    50.0,
+    50.21
+   ]
+  },
+  {
+   "frame": 8,
+   "action": "Answer open (scroll on)",
+   "desktop": null,
+   "mobile": null
+  },
+  {
+   "frame": 9,
+   "action": "Click 'Read the salon policy'",
+   "desktop": [
+    35.91,
+    62.47
+   ],
+   "mobile": [
+    33.14,
+    62.72
+   ]
+  },
+  {
+   "frame": 10,
+   "action": "Salon policy page",
+   "desktop": null,
+   "mobile": null
+  }
+ ]
+}
