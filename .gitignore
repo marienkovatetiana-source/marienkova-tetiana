@@ -161,3 +161,6 @@ storybook-static
 .vercel
 .env*
 public/storybook
+
+# Raw case materials (not committed)
+plantin-case/

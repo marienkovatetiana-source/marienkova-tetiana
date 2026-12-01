@@ -47,7 +47,7 @@
 - Відступи в компонентах: лише 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 (`p-4`, `gap-2`, `px-6`). Окремо вони в `@theme` не оголошені, береться стандартна шкала Tailwind.
 - Лише для сторінок, не для компонентів: `py-section` і `pb-section` (96 px між великими секціями), `max-w-page` (1200 px ширина контенту).
 - Радіуси: `rounded-control` (pill: кнопки, поля, пункти меню, аватар) і `rounded-card` (28 px: картки, портрет, шапка, плашки).
-- Пропорції: `aspect-cover` (9/5, обкладинка картки), `aspect-portrait` (4/5), `aspect-avatar` (1/1).
+- Пропорції: `aspect-cover` (9/5, обкладинка картки), `aspect-portrait` (4/5), `aspect-avatar` (1/1), `aspect-phone` (9/19, екран телефона в сценах кейсів).
 - Темний блок: `surface-night` перевертає ролі кольорів усередині (чорний фон, білий текст, сірі — суміш `ink` і `canvas`, нових кольорів немає); посилання й кнопки на ньому при hover — `accent-deep` з текстом `accent`. Стоїть на блоці послуг, середній картці Approach і футері.
 - Ефекти: `backdrop-blur-glass` (матове скло шапки й плашок), `tilt-card` (нахил картки з портретом), `shadow-soft` (м'яка тінь), `fold-corner` і `fold-flap` (загнутий кут «аркуша», розмір `--fold` 48 px), `fade-down` (елемент згасає донизу), `animate-marquee` і `marquee-paused` (нескінченний рядок і його пауза). Фон першого екрана — сіра сітка-клітинка `ink`, клітинка близько 64 px, підібрана так, щоб краї контенту й верх першого елемента лежали на лініях (`GridField.tsx` у секціях): лінії прогинаються від курсора; на дотику й при зменшеному русі нерухомі.
 
@@ -99,5 +99,6 @@
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
 - Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
+- Сторінка кейсу Plantin: [docs/case-plantin.md](docs/case-plantin.md)
 - Спільне для всіх сторінок (навігація, футер): [docs/layout.md](docs/layout.md)
 - Storybook: `npm run storybook`, http://localhost:6006 (токени: `Foundations/Tokens`)

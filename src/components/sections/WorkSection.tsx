@@ -5,8 +5,9 @@ import viseori from "@/assets/viseori-cover.jpg";
 import { Button } from "@/components/Button";
 import { WorkStack } from "./WorkStack";
 
-// TODO: point the cards and "All work" to the case pages once they exist.
+// TODO: point OKVADA, VISEORI and "All work" to the case pages once they exist.
 const works: {
+  href?: string;
   title: string;
   description: string;
   cover: StaticImageData;
@@ -28,6 +29,7 @@ const works: {
     tone: "accent",
   },
   {
+    href: "/work/plantin-beauty",
     title: "Plantin Beauty Studio",
     description: "Multi-page website for a nail studio",
     cover: plantin,

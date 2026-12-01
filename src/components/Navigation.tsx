@@ -24,6 +24,12 @@ export interface NavigationProps {
    * LinkedIn). Від `lg` не показуються.
    */
   menuActions?: ReactNode;
+  /**
+   * `id` пункту, який вважається активним, незалежно від адреси. Потрібен
+   * сторінкам, що належать до розділу, але мають іншу адресу (кейс робіт
+   * позначає Work). Без нього активний пункт визначається за адресою.
+   */
+  activeId?: string;
 }
 
 const defaultItems: NavigationItem[] = [
@@ -53,6 +59,7 @@ const wideScreen = "(min-width: 64rem)";
 export function Navigation({
   items = defaultItems,
   menuActions,
+  activeId,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
@@ -148,7 +155,8 @@ export function Navigation({
       <div className={panelClasses}>
         <ul id={listId} className="flex flex-col gap-2 lg:flex-row">
           {items.map((item) => {
-            const active = item.href === path;
+            const active =
+              activeId !== undefined ? item.id === activeId : item.href === path;
             return (
               <li key={item.id}>
                 <Link

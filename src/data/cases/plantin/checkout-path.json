@@ -1,0 +1,65 @@
+{
+ "note": "Click point = centre of the target as % of the viewport (x from left, y from top) in the frame with the same number. null = no click in that frame. Viewport: desktop 1440x900, mobile 375x812.",
+ "frames": [
+  {
+   "frame": 1,
+   "action": "Academy: click 'Buy the course \u00b7 \u20ac15'",
+   "desktop": [
+    56.45,
+    63.14
+   ],
+   "mobile": [
+    50.0,
+    62.95
+   ]
+  },
+  {
+   "frame": 2,
+   "action": "Checkout: click Full name",
+   "desktop": [
+    32.64,
+    40.83
+   ],
+   "mobile": [
+    50.0,
+    48.36
+   ]
+  },
+  {
+   "frame": 3,
+   "action": "Checkout: name and email filled",
+   "desktop": null,
+   "mobile": null
+  },
+  {
+   "frame": 4,
+   "action": "Click consent checkbox",
+   "desktop": [
+    9.03,
+    68.7
+   ],
+   "mobile": [
+    6.93,
+    66.0
+   ]
+  },
+  {
+   "frame": 5,
+   "action": "Checkbox on, click 'Pay \u20ac15'",
+   "desktop": [
+    13.37,
+    78.1
+   ],
+   "mobile": [
+    50.0,
+    77.94
+   ]
+  },
+  {
+   "frame": 6,
+   "action": "Thank-you page",
+   "desktop": null,
+   "mobile": null
+  }
+ ]
+}

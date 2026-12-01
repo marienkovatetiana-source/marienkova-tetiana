@@ -6,7 +6,9 @@ import { Badge } from "@/components/Badge";
 import { WorkCard } from "@/components/WorkCard";
 import { Reveal } from "./Reveal";
 
-type Work = Omit<ComponentProps<typeof WorkCard>, "href" | "layout">;
+type Work = Omit<ComponentProps<typeof WorkCard>, "href" | "layout"> & {
+  href?: string;
+};
 
 // How each card lies in the fan: turn in degrees, shift in pixels.
 const fan = [
@@ -99,7 +101,7 @@ export function WorkStack({ works }: { works: Work[] }) {
               // The first card lies on top of the fan.
               className={`relative ${["z-30", "z-20", "z-10"][index] ?? ""} ${alone ? "lg:col-span-2" : ""}`}
             >
-              <WorkCard {...work} href="#work" layout={alone ? "sheet-wide" : "sheet"} />
+              <WorkCard {...work} href={work.href ?? "#work"} layout={alone ? "sheet-wide" : "sheet"} />
             </li>
           );
         })}

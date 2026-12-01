@@ -25,6 +25,7 @@ const meta = {
 **Параметри**
 - \`items\`: список пунктів \`{ id, label, href }\`; за замовчуванням Work (\`/#work\`), About (\`/about\`), Contact (\`/contact\`).
 - \`menuActions\`: дії під пунктами у згорнутому меню; від \`lg\` не показуються.
+- \`activeId\`: \`id\` пункту, який активний незалежно від адреси (сторінка кейсу позначає Work).
 
 Активний пункт компонент визначає сам за поточною адресою (\`usePathname\`). На \`/\` активного пункту в меню немає: головну позначає ім'я в \`Header\`.
 
@@ -80,6 +81,11 @@ export const Playground: Story = {};
 export const ActiveHome: Story = { parameters: onPage("/") };
 export const ActiveAbout: Story = { parameters: onPage("/about") };
 export const ActiveContact: Story = { parameters: onPage("/contact") };
+// A page of a section that has its own address: the item is set by `activeId`.
+export const ActiveById: Story = {
+  args: { activeId: "work" },
+  parameters: onPage("/work/plantin-beauty"),
+};
 
 export const MenuClosed: Story = { globals: narrow };
 
