@@ -3,7 +3,7 @@
 export const processSteps = [
   {
     title: "Research",
-    text: "Simulated interviews with five roles, built on my years inside the studio. Five pain points, six design principles.",
+    text: "It began with a brief: goals, audience, services, prices and booking rules. Then interviews with five roles around the studio, a review of four competing salons in Antwerp, a check of real client reviews and the content for every page.",
     image: {
       src: "/cases/plantin/process-1-research.webp",
       width: 1400,
@@ -43,7 +43,7 @@ export const processSteps = [
   },
   {
     title: "Code",
-    text: "HTML, CSS and JavaScript with Vite, hosted on GitHub Pages. Images in WebP and JPEG in several sizes.",
+    text: "HTML, CSS and JavaScript with Vite, hosted on GitHub Pages. All photos are optimized for the web.",
     tone: "ink" as const,
     codeLabel: "Part of tokens.css",
     code: [
