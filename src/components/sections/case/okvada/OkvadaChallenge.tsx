@@ -45,7 +45,7 @@ export function CaseChallenge() {
     <article id="challenge" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
         <Badge>02 · Challenge</Badge>
-        <h2 className="font-display text-heading text-ink md:text-display">
+        <h2 className="font-display text-section text-ink md:text-display">
           Five things the site had to get right
         </h2>
       </Reveal>

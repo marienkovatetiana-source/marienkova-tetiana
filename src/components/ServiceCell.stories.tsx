@@ -16,18 +16,19 @@ const meta = {
     docs: {
       description: {
         component: `
-Клітинка сітки сервісів: мітка, назва, опис.
+Клітинка сітки сервісів: мітка, назва, опис і за потреби теги.
 
 **Параметри**
 - \`label\`: мітка (показується великими літерами).
 - \`title\`: назва.
 - \`description\`: один рядок.
+- \`tags\`: необовʼязковий список тегів (\`Tag\`) знизу клітинки.
 
 **Варіанти й стани**
 Варіант один, не клікабельна, інтерактивних станів немає.
 
 **Токени**
-- \`canvas\`, \`ink\`, \`ink-muted\`; \`text-label\`, \`text-heading\`, \`text-body\`; \`p-6\`, \`gap-3\`.
+- \`canvas\`, \`ink\`, \`ink-muted\`; \`text-label\`, \`text-heading\`, \`text-body\`; \`p-6\`, \`gap-3\`; теги: \`gap-2\`, \`pt-3\`.
 
 **Коли використовувати**
 У сітці секції «What I do»: лінії між клітинками й рамку задає сітка.
@@ -37,7 +38,7 @@ const meta = {
 
 **Як брати в код**
 \`\`\`tsx
-<ServiceCell label="Design" title="UI/UX design" description="Interfaces built around a clear user path." />
+<ServiceCell label="Design" title="UI/UX design" description="Interfaces built around a clear user path." tags={["Figma", "Photoshop"]} />
 \`\`\`
 `,
       },
@@ -47,11 +48,13 @@ const meta = {
     label: { control: "text" },
     title: { control: "text" },
     description: { control: "text" },
+    tags: { control: "object" },
   },
   args: {
     label: "Design",
     title: "UI/UX design",
     description: "Interfaces built around a clear user path.",
+    tags: ["Figma", "Photoshop"],
   },
 } satisfies Meta<typeof ServiceCell>;
 

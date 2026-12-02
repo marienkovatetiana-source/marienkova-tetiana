@@ -13,7 +13,7 @@ const facts = [
   {
     term: "Deliverables",
     value:
-      "9 pages and flows, UI Kit, tokens, live site",
+      "9 pages and flows, UI Kit, tokens, demo site",
   },
 ];
 
@@ -51,29 +51,54 @@ export function CaseSidebar() {
             </div>
           ))}
         </dl>
-        <a
-          href={liveSiteHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-flex w-fit items-center gap-2 rounded-control font-display text-button text-ink hover:text-accent-deep ${focusRing}`}
-        >
-          plantin-beauty
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 14 14"
-            fill="none"
-            className="h-4 w-4"
+        <div className="flex flex-col gap-3">
+          <a
+            href={liveSiteHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex w-fit items-center gap-2 rounded-control font-display text-button text-ink hover:text-accent-deep ${focusRing}`}
           >
-            <path
-              d="M4 10L10 4M10 4H5M10 4V9"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
+            plantin-beauty
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 14 14"
+              fill="none"
+              className="h-4 w-4"
+            >
+              <path
+                d="M4 10L10 4M10 4H5M10 4V9"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href="https://github.com/marienkovatetiana-source/plantin-beauty"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex w-fit items-center gap-2 rounded-control font-display text-button text-ink hover:text-accent-deep ${focusRing}`}
+          >
+            Source on GitHub
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 14 14"
+              fill="none"
+              className="h-4 w-4"
+            >
+              <path
+                d="M4 10L10 4M10 4H5M10 4V9"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
       </div>
       <CaseContents items={contents} />
     </aside>

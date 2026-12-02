@@ -1,30 +1,59 @@
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
+import { ServiceCell } from "@/components/ServiceCell";
 import { StackCard } from "@/components/StackCard";
 import { Reveal } from "./Reveal";
 
 const contactHref = "/contact";
+
+// Newest first.
+const experience = [
+  {
+    label: "February 2026 – now",
+    title: "UX/UI Designer, VISEORI",
+    description:
+      "Digital agency. I design interfaces and built the company's website.",
+  },
+  {
+    label: "2026 · Websites",
+    title: "OKVADA and Plantin Beauty Studio",
+    description:
+      "Websites for a transport company and a nail studio.",
+  },
+  {
+    label: "Before VISEORI · almost 4 years",
+    title: "PNS, Belgium",
+    description:
+      "Website and marketing content, and visuals for digital platforms.",
+  },
+  {
+    label: "Education",
+    title: "GoIT",
+    description: "UI/UX design. Now taking the full stack course.",
+  },
+  {
+    label: "Languages",
+    title: "English: Upper-Intermediate (B2)",
+    description: "Ukrainian and Russian are native.",
+  },
+];
 
 /** Experience and, beside it from `md`, the call to get in touch. */
 export function AboutExperienceSection() {
   return (
     <section
       id="experience"
-      className="flex scroll-mt-section flex-col gap-8 pb-section md:flex-row md:items-stretch"
+      className="flex scroll-mt-section flex-col gap-8 pb-section md:flex-row md:items-start"
     >
       <Reveal className="flex flex-col gap-6 md:w-1/2">
         <Badge as="h2">Experience</Badge>
-        <p className="font-text text-body text-ink">
-          I&apos;m a UX/UI Designer at VISEORI, a digital agency, where I&apos;ve
-          been designing interfaces since February 2026 and built the
-          company&apos;s website. I&apos;ve also built websites for OKVADA, a
-          transport company, and for Plantin Beauty Studio, a nail studio. Before
-          VISEORI I spent almost four years at PNS in Belgium, looking after
-          website and marketing content and making visuals for digital platforms.
-          I studied UI/UX design at GoIT, where I&apos;m now taking the full stack
-          course; my Ukrainian and Russian are native, and my English is
-          intermediate.
-        </p>
+        <ol className="flex flex-col divide-y divide-line overflow-hidden rounded-card border border-line">
+          {experience.map((entry) => (
+            <li key={entry.title}>
+              <ServiceCell {...entry} />
+            </li>
+          ))}
+        </ol>
       </Reveal>
       <div id="next" className="flex scroll-mt-section flex-col md:w-1/2">
         <Reveal className="flex flex-1 flex-col">

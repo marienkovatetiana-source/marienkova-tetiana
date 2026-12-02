@@ -15,7 +15,7 @@ export function OkvadaHero() {
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col items-start gap-6 lg:w-2/3">
           <Badge>Case study</Badge>
-          <h1 className="font-display text-heading text-ink md:text-display">
+          <h1 className="font-display text-hero text-ink md:text-display">
             OKVADA
           </h1>
           <p className="font-text text-body text-ink-muted md:text-lead">
@@ -32,7 +32,7 @@ export function OkvadaHero() {
             arrow
             className="w-full whitespace-nowrap md:w-auto"
           >
-            Visit live site
+            Visit online demo
           </Button>
           <Button
             href="/#work"
