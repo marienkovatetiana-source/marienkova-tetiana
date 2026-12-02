@@ -11,6 +11,13 @@ export interface Click {
   press: number;
   release: number;
   leave?: number;
+  /**
+   * The cursor is hidden until this time, then fades in beside the target.
+   * For a click after a stretch where the page changes without a click.
+   */
+  showAt?: number;
+  /** The cursor fades out at this time, after the click. */
+  hideAt?: number;
 }
 
 export interface ScrollMotion {
@@ -122,7 +129,12 @@ function cursorKeyframes(
     at(0, startX, startY, 1, 0),
     at(appearAt, startX, startY, 1, 1),
   ];
+  const fade = 1.2;
   for (const click of clicks) {
+    if (click.showAt !== undefined) {
+      frames.push(at(click.showAt, click.x + 8, click.y + 12, 1, 0));
+      frames.push(at(click.showAt + fade, click.x + 8, click.y + 12, 1, 1));
+    }
     frames.push(at(click.arrive, click.x, click.y, 1, 1));
     if (click.hold !== undefined)
       frames.push(at(click.hold, click.x, click.y, 1, 1));
@@ -130,6 +142,10 @@ function cursorKeyframes(
     frames.push(at(click.release, click.x, click.y, 1, 1));
     if (click.leave !== undefined)
       frames.push(at(click.leave, click.x, click.y, 1, 1));
+    if (click.hideAt !== undefined) {
+      frames.push(at(click.hideAt, click.x, click.y, 1, 1));
+      frames.push(at(click.hideAt + fade, click.x, click.y, 1, 0));
+    }
   }
   const end = clicks[clicks.length - 1];
   frames.push(at(hideAt, end.x, end.y, 1, 0));
