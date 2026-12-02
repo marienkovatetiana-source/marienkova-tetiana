@@ -12,7 +12,7 @@ export function CaseSolution() {
   return (
     <article id="solution" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
-        <Badge>04 · Solution</Badge>
+        <Badge>05 · Solution</Badge>
         <h2 className="font-display text-heading text-ink md:text-display">
           A site built around booking
         </h2>

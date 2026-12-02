@@ -13,7 +13,7 @@ const facts = [
   {
     term: "Deliverables",
     value:
-      "9 pages and flows, UI Kit with about 45 components, tokens, live site",
+      "9 pages and flows, UI Kit, tokens, live site",
   },
 ];
 
@@ -21,6 +21,7 @@ export const contents = [
   { id: "overview", label: "Overview" },
   { id: "challenge", label: "Challenge" },
   { id: "process", label: "Process" },
+  { id: "decisions", label: "Decisions" },
   { id: "solution", label: "Solution" },
   { id: "uikit", label: "UI Kit" },
 ];
