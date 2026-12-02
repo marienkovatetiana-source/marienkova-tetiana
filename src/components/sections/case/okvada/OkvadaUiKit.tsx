@@ -10,40 +10,39 @@ const result = [
     label: "Mobile",
     title: "99 · 100 · 100 · 100",
     description:
-      "Lighthouse on Home and Careers: performance, accessibility, best practices, SEO. The largest content paints in 2.1 s and nothing shifts.",
+      "Lighthouse on Home and Careers: performance, accessibility, best practices, SEO. The largest content paints in 2.1 s.",
   },
   {
     label: "Desktop",
     title: "100 · 97–100 · 100 · 100",
     description:
-      "The same pages. Home shows 97 for accessibility because the tool reads the service cards while they are still fading in. Once they settle, the colours pass. Measured on the live site on 2 December 2026.",
+      "Home shows 97 because the tool reads the service cards while they fade in. The largest content paints in 0.5 s.",
   },
 ];
 
 const accessibility = [
   {
-    label: "Phone first",
-    title: "Made for the small screen",
+    label: "Small screens",
+    title: "Works from 320 px",
     description:
-      "The layout starts at 375 px. Body text is 16 px, and the driver page speaks in plain words: pay, schedule, truck, visa.",
+      "Body text is 16 px, and the driver page speaks in plain words.",
   },
   {
     label: "Touch and focus",
-    title: "Easy to tap, easy to see",
+    title: "Easy to tap and see",
     description:
-      "Buttons are 48 px high. Small links and icons get a 44 px tap area without changing the layout. Every control shows a focus ring, and the menu and cookie dialogs keep focus inside and close with Escape.",
+      "Buttons are 48 px high, small links get a 44 px tap area, and every control shows a focus ring.",
   },
   {
     label: "Errors",
     title: "Said in words",
     description:
-      "A red border and a message under the field, tied to the field for screen readers. Focus moves to the first field with an error.",
+      "A red border and a message under the field, tied to it for screen readers.",
   },
   {
     label: "Motion",
     title: "Off when asked",
-    description:
-      "Reveals, overlapping sections and the stack of cards switch off for visitors who prefer reduced motion.",
+    description: "Reveals and card stacks switch off for reduced motion.",
   },
 ];
 

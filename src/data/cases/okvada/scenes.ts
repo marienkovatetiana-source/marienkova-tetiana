@@ -1,6 +1,8 @@
-import careersStops from "./careers-stops.json";
+import client from "./client-path.json";
+import driver from "./driver-path.json";
 import homeStops from "./home-stops.json";
 import type {
+  Click,
   FlowMotion,
   ScrollMotion,
 } from "@/components/sections/case/sceneMotion";
@@ -15,10 +17,7 @@ export interface SceneImage {
 }
 
 // Stops are the tops of the sections after the first one, as % of the page.
-function stops(
-  data: typeof homeStops | typeof careersStops,
-  screen: "desktop" | "mobile",
-) {
+function stops(data: typeof homeStops, screen: "desktop" | "mobile") {
   const { pageHeight, sections } = data[screen];
   return sections.slice(1).map((section) => (section.top / pageHeight) * 100);
 }
@@ -50,79 +49,104 @@ export const heroImages = {
   ],
 };
 
-// ---------- Solution 1: the driver page ----------
+// ---------- Solution: two click paths ----------
 
-export const careersMotion: ScrollMotion = {
-  type: "scroll",
-  duration: 24000,
-  stops: {
-    desktop: stops(careersStops, "desktop"),
-    mobile: stops(careersStops, "mobile"),
-  },
-};
+type Timing = Omit<Click, "x" | "y">;
 
-export const careersImages = {
-  desktop: [
-    {
-      src: `${base}/careers-desktop.webp`,
-      width: 1440,
-      height: 5804,
-      alt: "Careers page of the OKVADA website on a laptop: offer cards, visa and relocation steps, requirements, Apply in Telegram and driver questions",
-    },
-  ],
-  mobile: [
-    {
-      src: `${base}/careers-mobile.webp`,
-      width: 600,
-      height: 10525,
-      alt: "The same Careers page on a phone, scrolling in step with the laptop",
-    },
-  ],
-};
-
-// ---------- Solution 2: the contact form ----------
-
-// Frames: empty form (click Send) → errors → filled form (click Send) → thank-you.
-// Click points are the centre of the Send button as % of the viewport,
-// measured on the live page at 1440x900 and 375x812.
-export const formMotion: FlowMotion = {
-  type: "flow",
-  duration: 16000,
-  boundaries: [22, 44, 74],
-  lead: 0.5,
-  cursor: {
-    desktop: [
-      { x: 18.12, y: 91.93, arrive: 8, press: 14, release: 15, leave: 20 },
-      { x: 18.12, y: 91.93, arrive: 52, press: 67, release: 68 },
-    ],
-    mobile: [
-      { x: 50, y: 91, arrive: 8, press: 14, release: 15, leave: 20 },
-      { x: 50, y: 91, arrive: 52, press: 67, release: 68 },
-    ],
-    appearAt: 3,
-    hideAt: 72,
-  },
-};
-
-function formFrames(screen: "desktop" | "mobile"): SceneImage[] {
-  const size =
-    screen === "desktop" ? { width: 1440, height: 900 } : { width: 750, height: 1624 };
-  const alts = [
-    "Contact page: the empty lead form with the Send message button",
-    "",
-    "",
-    "",
-  ];
-  return alts.map((alt, index) => ({
-    src: `${base}/form-${screen}-0${index + 1}.webp`,
-    ...size,
-    alt: alt && screen === "mobile" ? `${alt} (mobile)` : alt,
-  }));
+// The click points come from the JSON of the path, in the order of its
+// frames that have a click. The times are percents of the loop: each click
+// happens inside its own frame, and the next frame fades in right after.
+function clicks(
+  frames: { desktop: number[] | null; mobile: number[] | null }[],
+) {
+  const length = 100 / frames.length;
+  const withClick = frames
+    .map((frame, index) => ({ frame, index }))
+    .filter(({ frame }) => frame.desktop && frame.mobile);
+  const build = (screen: "desktop" | "mobile"): Click[] =>
+    withClick.map(({ frame, index }) => {
+      const [x, y] = frame[screen] as number[];
+      const start = index * length;
+      const timing: Timing = {
+        arrive: start + length * 0.2,
+        press: start + length * 0.62,
+        release: start + length * 0.72,
+      };
+      return { x, y, ...timing };
+    });
+  return { desktop: build("desktop"), mobile: build("mobile"), length, withClick };
 }
 
-export const formImages = {
-  desktop: formFrames("desktop"),
-  mobile: formFrames("mobile"),
+function flow(
+  frames: { desktop: number[] | null; mobile: number[] | null }[],
+  duration: number,
+): FlowMotion {
+  const { desktop, mobile, length } = clicks(frames);
+  const boundaries = frames.slice(1).map((_, index) => (index + 1) * length);
+  return {
+    type: "flow",
+    duration,
+    boundaries,
+    lead: 0.5,
+    cursor: {
+      desktop,
+      mobile,
+      appearAt: Math.max(desktop[0].arrive - 6, 1),
+      hideAt: desktop[desktop.length - 1].release + length * 0.15,
+    },
+  };
+}
+
+export const driverMotion = flow(driver.frames, 18000);
+export const clientMotion = flow(client.frames, 24000);
+
+function frames(
+  name: string,
+  count: number,
+  screen: "desktop" | "mobile",
+  firstAlt: string,
+): SceneImage[] {
+  const size =
+    screen === "desktop" ? { width: 1440, height: 900 } : { width: 750, height: 1624 };
+  return Array.from({ length: count }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return {
+      src: `${base}/${name}-${screen}-${number}.webp`,
+      ...size,
+      // Only the first frame is described; the rest are the same scene.
+      alt: index === 0 ? firstAlt : "",
+    };
+  });
+}
+
+export const driverImages = {
+  desktop: frames(
+    "driver-path",
+    driver.frames.length,
+    "desktop",
+    "Home page: the Careers block with the Open positions button",
+  ),
+  mobile: frames(
+    "driver-path",
+    driver.frames.length,
+    "mobile",
+    "Home page: the Careers block with the Open positions button (mobile)",
+  ),
+};
+
+export const clientImages = {
+  desktop: frames(
+    "client-path",
+    client.frames.length,
+    "desktop",
+    "Home page: the services block with the Learn more link under Full truck load",
+  ),
+  mobile: frames(
+    "client-path",
+    client.frames.length,
+    "mobile",
+    "Home page: the services block with the Learn more link under Full truck load (mobile)",
+  ),
 };
 
 export const languageImages = {

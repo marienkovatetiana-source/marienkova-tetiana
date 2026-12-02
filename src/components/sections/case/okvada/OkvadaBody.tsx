@@ -1,6 +1,5 @@
 import { CaseChallenge } from "./OkvadaChallenge";
 import { OkvadaDecisions } from "./OkvadaDecisions";
-import { OkvadaNextSteps } from "./OkvadaNextSteps";
 import { OkvadaOverview } from "./OkvadaOverview";
 import { OkvadaProcess } from "./OkvadaProcess";
 import { OkvadaSidebar } from "./OkvadaSidebar";
@@ -22,7 +21,6 @@ export function OkvadaBody() {
         <OkvadaDecisions />
         <OkvadaSolution />
         <OkvadaUiKit />
-        <OkvadaNextSteps />
       </div>
     </section>
   );

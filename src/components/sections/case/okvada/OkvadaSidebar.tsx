@@ -24,7 +24,6 @@ export const okvadaContents = [
   { id: "decisions", label: "Decisions" },
   { id: "solution", label: "Solution" },
   { id: "uikit", label: "UI Kit" },
-  { id: "next-steps", label: "Next steps" },
 ];
 
 const focusRing =
