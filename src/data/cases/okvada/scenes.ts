@@ -63,6 +63,12 @@ function clicks(
   const withClick = frames
     .map((frame, index) => ({ frame, index }))
     .filter(({ frame }) => frame.desktop && frame.mobile);
+  // The cursor shows only around clicks. When the next frame has no click
+  // (the page scrolls or loads by itself), it fades out after the click; and
+  // when the previous frame had none, it fades in again before the next one.
+  const has = (index: number) =>
+    Boolean(frames[index]?.desktop && frames[index]?.mobile);
+  const lastClick = withClick[withClick.length - 1].index;
   const build = (screen: "desktop" | "mobile"): Click[] =>
     withClick.map(({ frame, index }) => {
       const [x, y] = frame[screen] as number[];
@@ -72,6 +78,12 @@ function clicks(
         press: start + length * 0.62,
         release: start + length * 0.72,
       };
+      if (index > 0 && !has(index - 1) && withClick[0].index !== index) {
+        timing.showAt = start + length * 0.04;
+      }
+      if (index < lastClick && !has(index + 1)) {
+        timing.hideAt = start + length * 0.8;
+      }
       return { x, y, ...timing };
     });
   return { desktop: build("desktop"), mobile: build("mobile"), length, withClick };
