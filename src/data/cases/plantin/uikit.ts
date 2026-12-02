@@ -18,11 +18,17 @@ export const plantinImages = {
     height: 200,
     alt: "Heading sample in Anonymous Pro: YOUR RITUALS. OUR EXPERTISE.",
   },
-  buttons: {
-    src: "/cases/plantin/uikit-buttons.webp",
-    width: 768,
-    height: 124,
-    alt: "Book now buttons, primary and secondary",
+  buttonStates: {
+    src: "/cases/plantin/uikit-button-states.webp",
+    width: 1120,
+    height: 400,
+    alt: "Book now buttons, primary and secondary, large and medium, in five states: default, hover, pressed, focus, disabled",
+  },
+  fieldStates: {
+    src: "/cases/plantin/uikit-field-states.webp",
+    width: 1911,
+    height: 143,
+    alt: "Text field Full name in five states: default, focus, filled, error with the text Please enter your name, disabled",
   },
   helperRow: {
     src: "/cases/plantin/uikit-helper-row.webp",

@@ -1,4 +1,5 @@
 import { CaseChallenge } from "./CaseChallenge";
+import { CaseDecisions } from "./CaseDecisions";
 import { CaseOverview } from "./CaseOverview";
 import { CaseProcess } from "./CaseProcess";
 import { CaseSidebar } from "./CaseSidebar";
@@ -17,6 +18,7 @@ export function CaseBody() {
         <CaseOverview />
         <CaseChallenge />
         <CaseProcess />
+        <CaseDecisions />
         <CaseSolution />
         <CaseUiKit />
       </div>
