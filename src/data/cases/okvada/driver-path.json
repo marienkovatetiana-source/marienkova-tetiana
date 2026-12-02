@@ -1,0 +1,58 @@
+{
+ "note": "Click point = centre of the target as % of the viewport (x from left, y from top) in the frame with the same number. null = no click in that frame. Viewport: desktop 1440x900, mobile 375x812. Frames are screenshots of the live OKVADA site (2 December 2026).",
+ "frames": [
+  {
+   "frame": 1,
+   "desktop": [
+    57.03,
+    58.91
+   ],
+   "mobile": [
+    31.26,
+    52.04
+   ]
+  },
+  {
+   "frame": 2,
+   "desktop": null,
+   "mobile": null
+  },
+  {
+   "frame": 3,
+   "desktop": null,
+   "mobile": null
+  },
+  {
+   "frame": 4,
+   "desktop": null,
+   "mobile": null
+  },
+  {
+   "frame": 5,
+   "desktop": [
+    50,
+    42.32
+   ],
+   "mobile": [
+    50,
+    42.04
+   ]
+  },
+  {
+   "frame": 6,
+   "desktop": [
+    50,
+    55.99
+   ],
+   "mobile": [
+    50,
+    59.16
+   ]
+  },
+  {
+   "frame": 7,
+   "desktop": null,
+   "mobile": null
+  }
+ ]
+}

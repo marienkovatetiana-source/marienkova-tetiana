@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Badge } from "@/components/Badge";
 import {
-  careersImages,
-  careersMotion,
-  formImages,
-  formMotion,
+  clientImages,
+  clientMotion,
+  driverImages,
+  driverMotion,
   languageImages,
 } from "@/data/cases/okvada/scenes";
 import { Reveal } from "../../Reveal";
@@ -25,21 +25,22 @@ export function OkvadaSolution() {
       </Reveal>
       <Reveal className="rounded-card bg-surface p-8">
         <DeviceScene
-          title="The driver page"
-          caption="Pay, schedule, trucks, visa help and requirements on one page, in cards. Apply in Telegram sits in the first screen and again after the requirements, and the questions from drivers close the page."
-          desktop={careersImages.desktop}
-          mobile={careersImages.mobile}
-          motion={careersMotion}
+          fit="viewport"
+          title="A driver's path"
+          caption="From the Careers block on Home to the driver page. Pay, schedule and trucks first, then the four visa and relocation steps, then Apply in Telegram with a chat preview. The questions from drivers close the page, and each answer opens in place."
+          desktop={driverImages.desktop}
+          mobile={driverImages.mobile}
+          motion={driverMotion}
         />
       </Reveal>
       <Reveal className="rounded-card bg-surface p-8">
         <DeviceScene
           fit="viewport"
-          title="Getting in touch"
-          caption="Empty fields get a red border and a message under the field. A valid form shows Sending…, then a thank-you page with the manager's name. The form is a demo: it does not send anything yet."
-          desktop={formImages.desktop}
-          mobile={formImages.mobile}
-          motion={formMotion}
+          title="A client's path"
+          caption="From the services on Home to Full truck load, the questions about insurance and payment, then Contact. Empty fields get a red border and a message under the field; a valid form leads to a thank-you page with the manager's name. The form is a demo: it does not send anything yet."
+          desktop={clientImages.desktop}
+          mobile={clientImages.mobile}
+          motion={clientMotion}
         />
       </Reveal>
       <Reveal className="flex flex-col gap-4 rounded-card bg-surface p-8">

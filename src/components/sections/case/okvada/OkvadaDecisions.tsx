@@ -7,19 +7,19 @@ const decisions = [
     label: "Decision 1",
     title: "A driver page, not a vacancy list",
     description:
-      "A list of requirements, like on HeadHunter, becomes one block of text once every benefit is written out. A page of cards answers a driver's questions one by one: pay, schedule, trucks, visa help, requirements, how to apply. A button to reach the manager is always close. The page is also easy to track in SEO and to promote with ads.",
+      "A vacancy list becomes one block of text once every benefit is written out, and drivers rarely have a CV. A page of cards answers their questions one by one, pay first. They apply by messaging a Telegram bot, and a button to the manager is always close.",
   },
   {
     label: "Decision 2",
-    title: "Trust first, not a price calculator",
+    title: "Trust first, not selling",
     description:
-      "OKVADA works mainly with regular clients, so the site presents the company instead of selling prices. I removed the quote bar, the price form and the “Get a price” buttons. The fleet, the insurance and the certificates sit near the top, and there is one contact form.",
+      "OKVADA needed trust more than new requests. So no price calculator, and Fleet became part of Services instead of a page of its own. The fleet, insurance and certificates sit near the top.",
   },
   {
     label: "Decision 3",
-    title: "One set of tokens, little motion",
+    title: "A map of lanes in motion",
     description:
-      "Every colour, size, radius and duration is a named token, and the names match Figma. Motion is a short list of effects with no parallax and no counters, and it switches off for reduced motion. The layout is made for the phone first.",
+      "The map shows the weekly lanes and a sample route with a moving truck, to show how a load travels. The real GPS link comes from the manager on request.",
   },
 ];
 
@@ -28,25 +28,24 @@ const checks = [
     label: "Interviews",
     title: "Before any design",
     description:
-      "Before drawing anything, I interviewed people on both sides of the site: the company and the drivers it wants to hire.",
+      "I interviewed people on both sides of the site before drawing anything.",
   },
   {
     label: "Usability test",
     title: "Three tasks, remotely",
     description:
-      "People did the tasks on their own phones and told me how it went: find what you need to start work, understand how a visa and relocation work, and find how to apply.",
+      "On their own phones, people looked for what they need to start work, how a visa works and how to apply.",
   },
   {
     label: "Found",
     title: "Too much text",
-    description:
-      "The visa and relocation text was long, and it got in the way of finding the answer.",
+    description: "The visa and relocation text was too long to read.",
   },
   {
     label: "Changed",
     title: "Visa became its own section",
     description:
-      "I simplified the wording and gave visa and relocation a section of its own, with short steps that catch the eye.",
+      "Shorter wording, and short steps that catch the eye.",
   },
 ];
 
