@@ -5,7 +5,7 @@ import viseori from "@/assets/viseori-cover.jpg";
 import { Button } from "@/components/Button";
 import { WorkStack } from "./WorkStack";
 
-// TODO: point OKVADA, VISEORI and "All work" to the case pages once they exist.
+// TODO: point VISEORI and "All work" to the case pages once they exist.
 const works: {
   href?: string;
   title: string;
@@ -15,6 +15,7 @@ const works: {
   tone: "surface" | "accent" | "ink";
 }[] = [
   {
+    href: "/work/okvada",
     title: "OKVADA",
     description: "Corporate website for a transport company",
     cover: okvada,

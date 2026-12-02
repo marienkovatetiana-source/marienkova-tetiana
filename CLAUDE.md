@@ -100,5 +100,6 @@
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
 - Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
 - Сторінка кейсу Plantin: [docs/case-plantin.md](docs/case-plantin.md)
+- Сторінка кейсу OKVADA: [docs/case-okvada.md](docs/case-okvada.md)
 - Спільне для всіх сторінок (навігація, футер): [docs/layout.md](docs/layout.md)
 - Storybook: `npm run storybook`, http://localhost:6006 (токени: `Foundations/Tokens`)

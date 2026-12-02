@@ -4,7 +4,6 @@ import { Button } from "@/components/Button";
 import { WorkCard } from "@/components/WorkCard";
 import { Reveal } from "../Reveal";
 
-// TODO: point the card to the OKVADA case page once it exists.
 export function CaseNext() {
   return (
     <section
@@ -27,7 +26,7 @@ export function CaseNext() {
           title="OKVADA"
           description="Corporate website for a transport company"
           cover={okvada}
-          href="/#work"
+          href="/work/okvada"
           tags={[
             "Corporate website",
             "Careers page",

@@ -1,0 +1,77 @@
+{
+ "note": "Section tops in CSS px of the full-page screenshot of the live OKVADA site (desktop 1440 wide, mobile 375 wide). Same use as the Plantin stops.",
+ "desktop": {
+  "pageHeight": 5804,
+  "sections": [
+   {
+    "top": 101,
+    "title": "Drive modern Mercedes trucks. Get paid o"
+   },
+   {
+    "top": 897,
+    "title": "Driving with Okvada"
+   },
+   {
+    "top": 1301,
+    "title": "Good work deserves good conditions."
+   },
+   {
+    "top": 2250,
+    "title": "From outside the EU? We handle the paper"
+   },
+   {
+    "top": 2819,
+    "title": "What you need to start."
+   },
+   {
+    "top": 3571,
+    "title": "Apply in one minute."
+   },
+   {
+    "top": 4187,
+    "title": "Not a driver? Let’s still talk."
+   },
+   {
+    "top": 4590,
+    "title": "Questions from drivers."
+   }
+  ]
+ },
+ "mobile": {
+  "pageHeight": 6578,
+  "sections": [
+   {
+    "top": 70,
+    "title": "Drive modern Mercedes trucks. Get paid o"
+   },
+   {
+    "top": 920,
+    "title": "Driving with Okvada"
+   },
+   {
+    "top": 1327,
+    "title": "Good work deserves good conditions."
+   },
+   {
+    "top": 2253,
+    "title": "From outside the EU? We handle the paper"
+   },
+   {
+    "top": 3175,
+    "title": "What you need to start."
+   },
+   {
+    "top": 4020,
+    "title": "Apply in one minute."
+   },
+   {
+    "top": 4863,
+    "title": "Not a driver? Let’s still talk."
+   },
+   {
+    "top": 5322,
+    "title": "Questions from drivers."
+   }
+  ]
+ }
+}
