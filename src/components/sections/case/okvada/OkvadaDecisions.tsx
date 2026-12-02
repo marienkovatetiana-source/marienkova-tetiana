@@ -54,7 +54,7 @@ export function OkvadaDecisions() {
     <article id="decisions" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
         <Badge>04 · Decisions</Badge>
-        <h2 className="font-display text-heading text-ink md:text-display">
+        <h2 className="font-display text-section text-ink md:text-display">
           What I chose, and why
         </h2>
       </Reveal>

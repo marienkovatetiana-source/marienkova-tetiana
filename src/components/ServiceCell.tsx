@@ -1,3 +1,5 @@
+import { Tag } from "./Tag";
+
 export interface ServiceCellProps {
   /** Дрібна мітка зверху; показується великими літерами. */
   label: string;
@@ -5,18 +7,35 @@ export interface ServiceCellProps {
   title: string;
   /** Один рядок опису. */
   description: string;
+  /** Теги під описом, наприклад інструменти напряму. Не клікабельні. */
+  tags?: string[];
 }
 
 /**
- * Клітинка сітки сервісів: мітка, назва, опис. Не клікабельна. Лінії між
+ * Клітинка сітки сервісів: мітка, назва, опис і за потреби теги знизу. Не клікабельна. Лінії між
  * клітинками й рамку задає сітка в секції.
  */
-export function ServiceCell({ label, title, description }: ServiceCellProps) {
+export function ServiceCell({
+  label,
+  title,
+  description,
+  tags,
+}: ServiceCellProps) {
   return (
     <div className="flex h-full flex-col gap-3 bg-canvas p-6">
       <p className="font-display text-label uppercase text-ink-muted">{label}</p>
       <h3 className="font-display text-heading text-ink">{title}</h3>
       <p className="font-text text-body text-ink-muted">{description}</p>
+      {tags ? (
+        // `mt-auto`: tags of neighbouring cells start from the bottom edge.
+        <ul className="mt-auto flex flex-wrap gap-2 pt-3">
+          {tags.map((tag) => (
+            <li key={tag} className="flex">
+              <Tag>{tag}</Tag>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }

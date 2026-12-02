@@ -9,6 +9,8 @@
 - hereisramy.com — «Decisions behind my work» (картки-«аркуші» із загнутим кутом і тегами) → наш `work`; «No guesswork…» (картки, що липнуть і накладаються стосом) → наш `reviews`;
 - awmedia.marketing — сітка 6 сервісів із тонкими лініями → наш `services`; «How we work» (лічильник змінюється разом із карткою) → лічильник у `reviews`.
 
+Оновлено 2 грудня 2026 за зауваженнями про повтори: 3 клітинки What I do, 5 кроків із Test, інструменти тегами в клітинках What I do, 2 картки Approach.
+
 Порядок секцій: nav → top → work → services → process → reviews → approach → about → contact → footer.
 
 Навігація (`nav`) і футер (`footer`) описані в [layout.md](layout.md): вони спільні для всіх сторінок.
@@ -31,32 +33,29 @@
 - 1024 і 1440: дві колонки; третя картка на всю ширину, у ній текст ліворуч, обкладинка праворуч. Коли буде 4-й проєкт — сітка 2×2.
 
 ## 3. What I do — `services` (сітка, як у awmedia.marketing)
-- Зміст: Badge «What I do»; заголовок h2 «Design and code from one person»; сітка з 6 клітинок, розділених тонкими лініями `line`, уся сітка в рамці `rounded-card`. Уся секція — чорна плашка (`surface-night`, `rounded-card`). У клітинці: дрібна мітка зверху (`text-label`, `ink-muted`, великими літерами), назва (`text-heading`), рядок опису (`ink-muted`). Клітинки не клікабельні, стрілок немає.
+- Зміст: Badge «What I do»; заголовок h2 «Design and code from one person»; сітка з 3 клітинок, розділених тонкими лініями `line`, уся сітка в рамці `rounded-card`. Уся секція — чорна плашка (`surface-night`, `rounded-card`). У клітинці: дрібна мітка зверху (`text-label`, `ink-muted`, великими літерами), назва (`text-heading`), рядок опису (`ink-muted`). Під описом теги інструментів (`Tag`), притиснуті донизу. Клітинки не клікабельні, стрілок немає.
 
-| Мітка | Назва | Опис |
-|---|---|---|
-| RESEARCH | Research and UX audit | I study the market and find what stops users on your site. |
-| UX | Wireframes and prototypes | User flows and clickable prototypes, tested before visual design. |
-| DESIGN | UI/UX design | Interfaces built around a clear user path, on every screen size. |
-| SYSTEMS | Design systems in Figma | Components and tokens that keep every page consistent. |
-| CODE | Front-end development | Responsive layouts in HTML, CSS and JavaScript. |
-| TURNKEY | Websites and landing pages | From brief to launch, design and code by one person. |
+| Мітка | Назва | Опис | Теги |
+|---|---|---|---|
+| RESEARCH | Research and UX | UX audit, user flows and clickable prototypes before visual design. | Figma · FigJam · Interviews · Wireframes · Usability testing |
+| DESIGN | UI design and design systems | Interfaces for every screen size, with components and tokens in Figma. | Figma · Photoshop · Illustrator · Storybook · Claude AI |
+| BUILD | Websites and landing pages | From brief to launch. | HTML5 · CSS3 · JavaScript · Vite · GitHub · Vercel |
 
-- 375: одна колонка.
-- 768 і 1024: дві колонки (3 ряди).
-- 1440: три колонки (2 ряди).
+- 375 і 768: одна колонка.
+- 1024 і 1440: три колонки.
 
 ## 4. How I work — `process` (картки «драбинкою», як у himeshmehta.in)
-- Зміст: Badge «How I work»; заголовок h2 «From research to a live site»; підзаголовок «I build your website myself.»; 4 картки; під ними бігучий рядок інструментів на всіх ширинах: Figma, FigJam, Photoshop, Illustrator, Canva, HTML, CSS, JavaScript, Git & GitHub, VS Code, Storybook, Vercel, WordPress, Webflow, Framer, Claude Code. Зупиняється при наведенні й кнопкою «Pause»; при зменшеному русі це нерухомий список із перенесенням (`ToolsMarquee.tsx`).
+- Зміст: Badge «How I work»; заголовок h2 «From research to a live site»; без підзаголовка; 5 карток. Інструменти перенесено в `services`.
 
 | № | Заголовок картки | Текст (розкривається) |
 |---|---|---|
-| 1 | Competitor research | I start with competitor analysis to understand the market. |
-| 2 | User flow | I map the user flow down to the details, so everything is at hand and nobody searches the site for the right button. |
-| 3 | Wireframes | Wireframes let you test the interface midway, without getting distracted by pretty pictures. |
-| 4 | Design in code | Coding the design myself means the Figma file fully matches the live site. |
+| 1 | Competitor research | I study competitors to understand the market. |
+| 2 | User flow | I map the key path, so the right button is always at hand. |
+| 3 | Wireframes | The structure comes first, without visual distractions. |
+| 4 | Test | I walk through the key tasks and fix what gets in the way before UI. |
+| 5 | Design in code | I code the design, so the site matches the Figma file. |
 
-- Картка: номер угорі праворуч (`ink-muted`), заголовок `text-heading`; фон `canvas`, рамка `line`, `rounded-card`. Рядок інструментів — текст `text-heading` з лаймовими крапками, не теги. Іконок у системі поки немає (лише стрілки) — якщо потрібні іконки, Claude питає.
+- Картка: номер угорі праворуч (`ink-muted`), заголовок `text-heading`; фон `canvas`, рамка `line`, `rounded-card`. Іконок у системі поки немає (лише стрілки) — якщо потрібні іконки, Claude питає.
 - 1024 і 1440: дві колонки «драбинкою» — картки 2 і 4 зсунуті вниз відносно 1 і 3 (зсув кроком відступів/section-токеном, без значень у дужках). При наведенні й фокусі заголовок стає `accent-deep`, під ним розкривається текст.
 - 375 і 768: картки одна під одною, без зсуву, текст видно завжди (на дотик наведення немає). На дотикових пристроях від 1024 текст теж видно завжди.
 - Текст карток завжди є в розмітці (скрінрідер читає його незалежно від наведення).
@@ -68,18 +67,16 @@
 - 375: картки звичайним списком одна під одною, без липкості; лічильника немає. Видно цитату, ім'я й роль; повний текст відкривається кнопкою «Read full review».
 
 ## 6. Approach — `approach` (картки в ряд, без анімації стосу)
-- Зміст: Badge «Approach»; заголовок h2 «Decisions that shape every site»; 3 картки. Кнопки немає: нижче коротко «About me» і форма.
+- Зміст: Badge «Approach»; заголовок h2 «Decisions that shape every site»; 2 картки. Кнопки немає: нижче коротко «About me» і форма.
 
 | № | Заголовок | Текст |
 |---|---|---|
 | 01 | Research before screens | Most companies list vacancies as a plain list of requirements. For OKVADA I designed a separate page that answers every question drivers have. It is easy to track in SEO and to promote with ads. |
 | 02 | Answer the main doubt | Clients of Plantin Beauty Studio often didn't know which service to choose. A block of answers and a WhatsApp button close that doubt. |
-| 03 | One person from design to code | I move the design into code myself, so nothing gets lost between the designer and the developer. |
 
-- Картки: фон `surface`, `rounded-card`, номер великим `text-display`; середня картка темна (`surface-night`).
+- Картки: фон `surface`, `rounded-card`, номер великим `text-display`; друга картка темна (`surface-night`).
 - 375: одна колонка.
-- 768: дві колонки, третя картка на всю ширину.
-- 1024 і 1440: три в ряд.
+- 768, 1024 і 1440: дві в ряд.
 
 ## 7. Experience — прибрано
 Секцію прибрано за рішенням Тетяни: досвід не акцентуємо. Компоненти `QuoteCard` і `DisclosureRow` лишаються в системі. Текст цитати (на сторінці не показується): «I design and code interfaces that turn visitors into customers.»

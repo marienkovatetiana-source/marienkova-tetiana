@@ -18,7 +18,7 @@ export function HeroSection() {
             </span>
           </span>
         </Badge>
-        <h1 className="font-display text-heading text-ink md:text-display">
+        <h1 className="font-display text-hero text-ink md:text-display">
           I design and code interfaces that turn visitors into customers
         </h1>
         <p className="font-display text-body text-ink-muted md:text-lead">

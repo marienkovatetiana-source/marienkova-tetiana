@@ -5,15 +5,31 @@ import {
   nailsImages,
   nailsMotion,
 } from "@/data/cases/plantin/scenes";
+import { CaseCells } from "./CaseCells";
 import { DeviceScene } from "./DeviceScene";
 import { Reveal } from "../Reveal";
+
+const results = [
+  {
+    label: "Delivered",
+    title: "What exists",
+    description:
+      "Research, UX/UI design, a UI Kit with tokens and a coded demo site. A walkthrough of the wireframes led to four changes before any UI.",
+  },
+  {
+    label: "Expected, not measured",
+    title: "What it was meant to change",
+    description:
+      "Fewer wrong bookings, routine calls and no-shows, and less marketplace commission as more clients book from the studio's site. The studio closed, so none of this was measured.",
+  },
+];
 
 export function CaseSolution() {
   return (
     <article id="solution" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
         <Badge>05 · Solution</Badge>
-        <h2 className="font-display text-heading text-ink md:text-display">
+        <h2 className="font-display text-section text-ink md:text-display">
           A site built around booking
         </h2>
         <p className="max-w-prose font-text text-body text-ink md:text-lead">
@@ -40,7 +56,8 @@ export function CaseSolution() {
           mobile={checkoutImages.mobile}
           motion={checkoutMotion}
         />
-      </Reveal>
+            </Reveal>
+      <CaseCells cells={results} columns={2} />
     </article>
   );
 }

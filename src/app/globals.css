@@ -50,6 +50,16 @@
   --text-heading--letter-spacing: -0.2px;
   --text-heading--font-weight: 600;
 
+  --text-section: 24px; /* section headings below md */
+  --text-section--line-height: 1.2;
+  --text-section--letter-spacing: -0.4px;
+  --text-section--font-weight: 600;
+
+  --text-hero: 30px; /* page title (h1) below md */
+  --text-hero--line-height: 1.15;
+  --text-hero--letter-spacing: -0.6px;
+  --text-hero--font-weight: 600;
+
   --text-display: 56px;
   --text-display--line-height: 1.1;
   --text-display--letter-spacing: -1.6px;

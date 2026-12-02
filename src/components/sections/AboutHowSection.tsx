@@ -12,8 +12,8 @@ const points = [
     text: "If I disagree, I offer another option and explain why.",
   },
   {
-    title: "New tasks are fine",
-    text: "If something is new to me, I learn it.",
+    title: "I learn what a project needs",
+    text: "I started coding after design, and I now build the sites I design.",
   },
 ];
 
@@ -22,7 +22,7 @@ export function AboutHowSection() {
     <section id="how" className="flex scroll-mt-section flex-col gap-6 pb-section">
       <Reveal className="flex flex-col gap-6">
         <Badge>Working with me</Badge>
-        <h2 className="font-display text-heading text-ink md:text-display">
+        <h2 className="font-display text-section text-ink md:text-display">
           What working with me looks like
         </h2>
       </Reveal>

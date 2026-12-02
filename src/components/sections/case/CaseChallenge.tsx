@@ -6,27 +6,27 @@ const problems = [
   {
     number: "01",
     title: "Wrong bookings",
-    text: "Clients mixed up gel polish, BIAB and a refill. Solved by “Which one do I need?” and a photo on WhatsApp.",
+    text: "Clients mixed up gel polish, BIAB and a refill. The answer: “Which one do I need?” and a photo on WhatsApp.",
   },
   {
     number: "02",
     title: "Routine calls",
-    text: "The admin answered the same questions all day. Now every line shows the price and time, with an FAQ below.",
+    text: "The admin answered the same questions all day. On the new site every line shows the price and time, with an FAQ below.",
   },
   {
     number: "03",
-    title: "Commission on regular clients",
-    text: "The studio paid a marketplace fee even for clients it already had. Every Book now button opens the studio's own booking widget.",
+    title: "Marketplace commission",
+    text: "Treatwell charges a salon commission when a new client first books through its marketplace. Bookings from the salon's own site carry none, so every Book now button there opens the Treatwell widget.",
   },
   {
     number: "04",
     title: "No-shows",
-    text: "Clients learned the cancellation rule after a missed visit. Now the rule sits next to the button.",
+    text: "Clients learned the cancellation rule after a missed visit. The new site puts the rule next to the button.",
   },
   {
     number: "05",
     title: "Courses felt too expensive",
-    text: "A €400 course had no clear outcome. The course page now shows what you will be able to do and when it pays for itself.",
+    text: "A €400 course had no clear outcome. The new course page shows what you will be able to do and when it pays for itself.",
   },
 ];
 
@@ -45,7 +45,7 @@ export function CaseChallenge() {
     <article id="challenge" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
         <Badge>02 · Challenge</Badge>
-        <h2 className="font-display text-heading text-ink md:text-display">
+        <h2 className="font-display text-section text-ink md:text-display">
           Five problems the site had to solve
         </h2>
       </Reveal>

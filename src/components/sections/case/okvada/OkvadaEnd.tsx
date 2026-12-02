@@ -9,7 +9,7 @@ export function OkvadaNight() {
   return (
     <section id="case-night" className="pb-section">
       <Reveal className="surface-night flex flex-col gap-8 rounded-card p-8 lg:flex-row lg:items-end lg:justify-between">
-        <p className="max-w-3xl font-display text-heading text-ink md:text-display">
+        <p className="max-w-3xl font-display text-section text-ink md:text-display">
           I designed and coded one site for clients and for drivers, in two
           languages.
         </p>
@@ -22,7 +22,7 @@ export function OkvadaNight() {
           arrow
           className="w-full flex-none whitespace-nowrap lg:w-auto"
         >
-          Visit live site
+          Visit online demo
         </Button>
       </Reveal>
     </section>

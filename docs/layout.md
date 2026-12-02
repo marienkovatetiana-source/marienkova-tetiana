@@ -25,3 +25,7 @@
 
 - Resume поки `#` (файл резюме буде пізніше). LinkedIn, Telegram і GitHub відкриваються в новій вкладці.
 - Адреси Email, LinkedIn, Telegram і GitHub: `src/components/sections/links.ts`.
+
+## Заголовки (2 грудня 2026)
+
+На всіх сторінках: h1 — `text-hero md:text-display` (30 → 56), заголовок секції h2 — `text-section md:text-display` (24 → 56).

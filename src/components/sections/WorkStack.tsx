@@ -84,7 +84,7 @@ export function WorkStack({ works }: { works: Work[] }) {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
         <Reveal className="flex flex-col gap-6 lg:w-1/2">
           <Badge>Selected work</Badge>
-          <h2 className="font-display text-heading text-ink md:text-display">
+          <h2 className="font-display text-section text-ink md:text-display">
             From problem to website
           </h2>
         </Reveal>

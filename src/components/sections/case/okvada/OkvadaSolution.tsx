@@ -15,7 +15,7 @@ export function OkvadaSolution() {
     <article id="solution" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
         <Badge>05 · Solution</Badge>
-        <h2 className="font-display text-heading text-ink md:text-display">
+        <h2 className="font-display text-section text-ink md:text-display">
           Two paths, two languages
         </h2>
         <p className="max-w-prose font-text text-body text-ink md:text-lead">
@@ -37,7 +37,7 @@ export function OkvadaSolution() {
         <DeviceScene
           fit="viewport"
           title="A client's path"
-          caption="From the services on Home to Full truck load, the questions about insurance and payment, then Contact. Empty fields get a red border and a message under the field; a valid form leads to a thank-you page with the manager's name. The form is a demo: it does not send anything yet."
+          caption="From the services on Home to Full truck load, the questions about insurance and payment, then Contact. Empty fields get a red border and a message under the field; a valid form leads to a thank-you page with the manager's name. "
           desktop={clientImages.desktop}
           mobile={clientImages.mobile}
           motion={clientMotion}

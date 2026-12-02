@@ -11,13 +11,12 @@ export function AboutIntroSection() {
     >
       <div className="flex flex-col items-start gap-6 lg:w-2/3">
         <Badge>About me</Badge>
-        <h1 className="font-display text-heading text-ink md:text-display">
+        <h1 className="font-display text-hero text-ink md:text-display">
           The person behind the screens
         </h1>
         <div className="flex flex-col gap-4 font-text text-body text-ink-muted">
           <p>
-            I always wanted to be one of those IT people: give me a computer and
-            something to draw, and I was happy.
+            Computers and drawing have held my attention for as long as I can remember.
           </p>
           <p>
             Creating content in Belgium made me curious about how good websites
@@ -25,8 +24,7 @@ export function AboutIntroSection() {
             alone weren&apos;t enough, and I started learning to code.
           </p>
           <p>
-            Today I design websites and code them myself, from my new home in
-            Lithuania. It&apos;s also my favourite hobby.
+            Today I design websites and code them myself, from my new home in Lithuania.
           </p>
         </div>
       </div>

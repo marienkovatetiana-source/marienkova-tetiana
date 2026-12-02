@@ -4,6 +4,8 @@
 
 Точки: 375 / 768 / 1024 / 1440 (без префікса / `md:` / `lg:` / `xl:`). Шапка, футер, фон-сітка й ширина контенту — спільні, див. [layout.md](layout.md); у навігації активний пункт About, у футері є посилання на цю сторінку. Відстань між секціями й поява блоків при скролі — як на головній.
 
+Оновлено 2 грудня 2026 за зауваженнями до портфоліо: біо, третя картка «Working with me», досвід таймлайном, англійська B2.
+
 Порядок секцій: top → life → how → experience (із закликом `next` поруч).
 
 Головний читач — рекрутер. Біо й увесь текст від першої особи, звертання «you». Без шкал і переліків навичок; без слів unique, innovative, creative, key, passion, без «not only…, but also…» і переліків із трьох прикметників.
@@ -14,9 +16,9 @@
 - Компоненти: `Badge`, h1, текст, `PortraitCard`.
 - Badge: «About me». h1: «The person behind the screens».
 - Біо (до 80 слів) трьома абзацами:
-  - «I always wanted to be one of those IT people: give me a computer and something to draw, and I was happy.»
+  - «Computers and drawing have held my attention for as long as I can remember.»
   - «Creating content in Belgium made me curious about how good websites are built. Web design hooked me, so I moved into UX/UI. Then screens alone weren't enough, and I started learning to code.»
-  - «Today I design websites and code them myself, from my new home in Lithuania. It's also my favourite hobby.»
+  - «Today I design websites and code them myself, from my new home in Lithuania.»
 - Фото: `about-hello.jpg`, підпис «Hi, it's me», alt «Tetiana smiling, with a tropical garden and the sea behind».
 - 375: текст, під ним фото. 768: те саме, фото вужче за контент. 1024 і 1440: текст ліворуч, фото праворуч.
 
@@ -42,18 +44,23 @@
 |---|---|
 | You see it working | I show you a live page you can open and scroll. |
 | I suggest, you decide | If I disagree, I offer another option and explain why. |
-| New tasks are fine | If something is new to me, I learn it. |
+| I learn what a project needs | I started coding after design, and I now build the sites I design. |
 
 - 375: одна колонка. 768: дві колонки, третя картка на всю ширину. 1024 і 1440: три в ряд.
 
 ## 4. Досвід — `experience`
-- Компоненти: `Badge as="h2"`, текст.
+- Компоненти: `Badge as="h2"`, список `ServiceCell` в одній рамці (таймлайн, новіше зверху).
 - Назва: «Experience».
-- Текст (2–4 речення, не як CV): «I'm a UX/UI Designer at VISEORI, a digital agency, where I've been designing interfaces since February 2026 and built the company's website. I've also built websites for OKVADA, a transport company, and for Plantin Beauty Studio, a nail studio. Before VISEORI I spent almost four years at PNS in Belgium, looking after website and marketing content and making visuals for digital platforms. I studied UI/UX design at GoIT, where I'm now taking the full stack course; my Ukrainian and Russian are native, and my English is intermediate.»
-- 375: одна колонка. 768, 1024 і 1440: текст ліворуч (половина ширини), праворуч заклик (розділ 5).
+- Записи (мітка · назва · опис):
+  - «February 2026 – now» · «UX/UI Designer, VISEORI» · «Digital agency. I design interfaces and built the company's website.»
+  - «2026 · Websites» · «OKVADA and Plantin Beauty Studio» · «Websites for a transport company and a nail studio.»
+  - «Before VISEORI · almost 4 years» · «PNS, Belgium» · «Website and marketing content, and visuals for digital platforms.» (посади й років ще немає)
+  - «Education» · «GoIT» · «UI/UX design. Now taking the full stack course.»
+  - «Languages» · «English: Upper-Intermediate (B2)» · «Ukrainian and Russian are native.»
+- 375: одна колонка. 768, 1024 і 1440: список ліворуч (половина ширини), праворуч заклик (розділ 5).
 
 ## 5. Заклик — `next`
 - Компоненти: `StackCard tone="accent"`, `Button variant="secondary"`.
 - Речення: «I'd love to hear about the role or project you have in mind.»
 - Кнопка: «Get in touch» → сторінка «Контакти» (`/contact`).
-- 375: під досвідом, кнопка на всю ширину. 768, 1024 і 1440: картка праворуч від досвіду на всю його висоту, кнопка за шириною тексту.
+- 375: під досвідом, кнопка на всю ширину. 768, 1024 і 1440: картка праворуч від досвіду, за висотою вмісту, кнопка за шириною тексту.

@@ -1,24 +1,27 @@
 import { Badge } from "@/components/Badge";
 import { StepCard } from "@/components/StepCard";
 import { Reveal } from "./Reveal";
-import { ToolsMarquee } from "./ToolsMarquee";
 
 const steps = [
   {
     title: "Competitor research",
-    text: "I start with competitor analysis to understand the market.",
+    text: "I study competitors to understand the market.",
   },
   {
     title: "User flow",
-    text: "I map the user flow down to the details, so everything is at hand and nobody searches the site for the right button.",
+    text: "I map the key path, so the right button is always at hand.",
   },
   {
     title: "Wireframes",
-    text: "Wireframes let you test the interface midway, without getting distracted by pretty pictures.",
+    text: "The structure comes first, without visual distractions.",
+  },
+  {
+    title: "Test",
+    text: "I walk through the key tasks and fix what gets in the way before UI.",
   },
   {
     title: "Design in code",
-    text: "Coding the design myself means the Figma file fully matches the live site.",
+    text: "I code the design, so the site matches the Figma file.",
   },
 ];
 
@@ -27,12 +30,9 @@ export function ProcessSection() {
     <section id="process" className="flex scroll-mt-section flex-col gap-6 pb-section">
       <Reveal className="flex flex-col gap-6">
         <Badge>How I work</Badge>
-        <h2 className="font-display text-heading text-ink md:text-display">
+        <h2 className="font-display text-section text-ink md:text-display">
           From research to a live site
         </h2>
-        <p className="font-text text-body text-ink-muted">
-          I build your website myself.
-        </p>
       </Reveal>
       {/* From `lg` cards 2 and 4 sit lower; the bottom padding holds the shift. */}
       <ol className="grid gap-6 lg:grid-cols-2 lg:pb-section">
@@ -47,7 +47,6 @@ export function ProcessSection() {
           </li>
         ))}
       </ol>
-      <ToolsMarquee />
     </section>
   );
 }

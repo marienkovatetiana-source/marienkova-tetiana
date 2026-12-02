@@ -68,3 +68,9 @@ Nav → Hero (Badge, H1, рядок, Visit live site + All work; ноутбук 
 - Екран телефона `aspect-phone` (9/19), кадри шляхів 9/19,5: знизу обрізається близько 2,5 %.
 - Storybook з новими історіями `StepCard` і `Navigation` та сторінкою токенів у цій сесії не запускався й візуально не перевірявся.
 - Не перевірено на реальних пристроях (Safari, touch) і з `prefers-reduced-motion` в живому браузері (лише знімок із прапорцем у headless Chrome).
+
+## Правки 2 грудня 2026 за зауваженнями до портфоліо
+- Салон закрився: сайт названо демо (Overview, кнопки, Deliverables). У кінці 05 Solution дві клітинки: «Delivered» і «Expected, not measured».
+- Комісія: картку Challenge 03 і Decision 1 переписано за умовами Treatwell Belgium (https://www.treatwell.be/en/partners/pricing/, перевірено 2 грудня 2026): 35 % лише з першого запису нового клієнта з маркетплейсу, 0 % з повторних; прямі записи без комісії; передплата онлайн — 2 %. Старе твердження про комісію за постійних клієнтів прибрано.
+- У боковій картці додано посилання «Source on GitHub» (github.com/marienkovatetiana-source/plantin-beauty); блоків про архітектуру й JavaScript не додаємо.
+- 2 грудня 2026: мобільні заголовки замінено на `text-hero` (h1, 30) і `text-section` (h2, 24); це переглядає рішення 1 грудня про `text-heading` на вузькому екрані.
