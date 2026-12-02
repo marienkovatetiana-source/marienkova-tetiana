@@ -61,7 +61,7 @@ Nav → Hero (Badge, H1, рядок, Visit live site + All work; ноутбук 
 - Рішення 2 («курс у 4 кроки») без альтернативи «замість чого»: у Figma її немає.
 
 ## Відкрите (TODO)
-- Картка OKVADA в Next project і «All work» ведуть на `/#work`, поки немає сторінки кейсу OKVADA (те саме для VISEORI на головній).
+- Картка OKVADA в Next project веде на `/work/okvada` (2 грудня 2026). «All work» ведуть на `/#work`; VISEORI на головній — теж, поки немає його сторінки.
 - Resume (PDF) у шапці й `resumeHref` лишається `#`.
 - `uikit-type.png` — PNG, бо не було webp-кодера; за бажанням замінити на webp.
 - Hero-картинки дуже високі (12856 і 16333 px) і подаються без оптимізації; за потреби стиснути.

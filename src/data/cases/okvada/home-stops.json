@@ -1,0 +1,85 @@
+{
+ "note": "Section tops in CSS px of the full-page screenshot of the live OKVADA site (desktop 1440 wide, mobile 375 wide). Same use as the Plantin stops.",
+ "desktop": {
+  "pageHeight": 8159,
+  "sections": [
+   {
+    "top": 0,
+    "title": "Road freight across Europe, on our own t"
+   },
+   {
+    "top": 1213,
+    "title": "Ten years on European lanes."
+   },
+   {
+    "top": 2081,
+    "title": "Trusted on lanes that can’t be late."
+   },
+   {
+    "top": 2990,
+    "title": "Reliable by design."
+   },
+   {
+    "top": 3974,
+    "title": "Two ways to move your cargo."
+   },
+   {
+    "top": 5215,
+    "title": "Certified, insured, documented."
+   },
+   {
+    "top": 5901,
+    "title": "Across Europe, every week."
+   },
+   {
+    "top": 6807,
+    "title": "Drive with Okvada."
+   },
+   {
+    "top": 7439,
+    "title": "Let’s worktogether."
+   }
+  ]
+ },
+ "mobile": {
+  "pageHeight": 8649,
+  "sections": [
+   {
+    "top": 0,
+    "title": "Road freight across Europe, on our own t"
+   },
+   {
+    "top": 812,
+    "title": "Ten years on European lanes."
+   },
+   {
+    "top": 1777,
+    "title": "Trusted on lanes that can’t be late."
+   },
+   {
+    "top": 2647,
+    "title": "Reliable by design."
+   },
+   {
+    "top": 3550,
+    "title": "Two ways to move your cargo."
+   },
+   {
+    "top": 4969,
+    "title": "Certified, insured, documented."
+   },
+   {
+    "top": 6108,
+    "title": "Across Europe, every week."
+   },
+   {
+    "top": 7103,
+    "title": "Drive with Okvada."
+   },
+   {
+    "top": 7734,
+    "title": "Let’s worktogether."
+   }
+  ]
+ }
+}
