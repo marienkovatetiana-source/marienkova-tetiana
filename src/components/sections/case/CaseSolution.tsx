@@ -17,10 +17,10 @@ const results = [
       "Research, UX/UI design, a UI Kit with tokens and a coded demo site. A walkthrough of the wireframes led to four changes before any UI.",
   },
   {
-    label: "Expected, not measured",
-    title: "What it was meant to change",
+    label: "Goals",
+    title: "What it is designed to change",
     description:
-      "Fewer wrong bookings, routine calls and no-shows, and less marketplace commission as more clients book from the studio's site. The studio closed, so none of this was measured.",
+      "Fewer wrong bookings, routine calls and no-shows, and less marketplace commission as more clients book from the studio's site.",
   },
 ];
 

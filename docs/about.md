@@ -53,9 +53,10 @@
 - Назва: «Experience».
 - Записи (мітка · назва · опис):
   - «February 2026 – now» · «UX/UI Designer, VISEORI» · «Digital agency. I design interfaces and built the company's website.»
-  - «2026 · Websites» · «OKVADA and Plantin Beauty Studio» · «Websites for a transport company and a nail studio.»
-  - «Before VISEORI · almost 4 years» · «PNS, Belgium» · «Website and marketing content, and visuals for digital platforms.» (посади й років ще немає)
-  - «Education» · «GoIT» · «UI/UX design. Now taking the full stack course.»
+  - «April 2022 – January 2026» · «Graphic Designer & Salon Administrator, PNS Belgium» · «Brand visuals, ad creatives, Google banners, print and social media content for the company’s businesses; client service and bookings at its beauty salon.»
+  - «Education» · «UI/UX Design» · «GoIT»
+  - «Education» · «Full Stack Development» · «GoIT» (два курси окремо; «зараз навчаюсь» не пишемо)
+  - OKVADA і Plantin у досвіді не показуємо: це проєкти, а не місця роботи (рішення Тетяни, 3 грудня 2026).
   - «Languages» · «English: Upper-Intermediate (B2)» · «Ukrainian and Russian are native.»
 - 375: одна колонка. 768, 1024 і 1440: список ліворуч (половина ширини), праворуч заклик (розділ 5).
 

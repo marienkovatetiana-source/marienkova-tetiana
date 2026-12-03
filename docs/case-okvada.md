@@ -12,7 +12,7 @@ Hero (ноутбук і телефон з Home) → ліва липка карт
   - «A driver's path» (7 кадрів, 3 кліки): Home, блок Careers → Open positions → Careers (hero, Visa & relocation, Apply in Telegram) → питання водіїв, два відкриті відповіді. Apply in Telegram не клікаємо (зовнішній сервіс).
   - «A client's path» (9 кадрів, 5 кліків): Home, послуги → Learn more під Full truck load → Services → питання про оплату й страхування → Contact us → форма: порожня → помилки → заповнена → thank-you.
 - 06 UI Kit & accessibility — 6 кольорів, шрифти, кнопка, поле, стани Lead form, блок Result (Lighthouse), Accessibility (4 клітинки).
-→ Night-блок → Next project (VISEORI, веде на `/#work`) → Contact.
+→ Night-блок → Next project (VISEORI, `/work/viseori`) → Contact.
 
 ## Рішення і факти (зі слів Тетяни, 2 грудня 2026)
 - Інтерв'ю й тест були, усно; нотатків немає. У кейсі лише факт, що вони були; кількість людей, питань і результатів не пишемо. У Figma `Interviews — SIMULATED` і `Personas` — застарілі позначки, на сайті кейсу їх не показуємо.
@@ -41,7 +41,7 @@ LCP на mobile 2,1 с, CLS 0. Home desktop: одне зауваження `colo
 - Блок «Interviews and testing» (2 грудня 2026, за відповідями Тетяни): тест віддалений, за задачами (що потрібно для роботи; віза й переїзд; як відгукнутися), знахідка — забагато тексту, знахідка конкретизована на блоці віз (текст про візу й переїзд був задовгий), зміна — спростила текст і зробила з візи окрему секцію «Visa & relocation» з короткими кроками (рішення Тетяни, 2 грудня 2026). Тест проходив у дружньому форматі з колегами-водіями; цього в кейсі не пишемо, як і кількість людей. Конкретніше (який блок, яка відповідь) за бажанням додати в `OkvadaDecisions.tsx`.
 - Підзаголовок hero: «A website for a road freight company that wins the trust of business clients and recruits drivers, in English and German» (2 грудня 2026; перша версія, про відповіді на питання водіїв, відхилена: сайт не лише про це).
 - Lighthouse Home desktop (A11y 97): зауваження `color-contrast` у секції «What we carry» (`service-row`). З'ясовано 2 грудня 2026: це не помилка кольорів. Анімація появи (`card-open`, `animation-timeline: view()` у `home.css`) стартує з `opacity: 0.4`, Lighthouse читає рядки до прокрутки. Після появи opacity 1, кольори navy, teal-text і білий на navy проходять. Виправляти нічого, у кейсі так і написано.
-- Next project (VISEORI) і «All work» ведуть на `/#work`, поки немає сторінки VISEORI.
+- Next project веде на `/work/viseori`; поки кейсу немає, ця адреса перенаправляє на `/#work`. «All work» веде на `/#work`.
 - Блок Result: одне зауваження контрасту на Home desktop не виправлене.
 - Адаптив перевірено на 375, 768 і 1024: горизонтального скролу немає. Реальні пристрої, Safari й `prefers-reduced-motion` не перевірялися.
 - Storybook не запускався (компонентів системи не змінено).

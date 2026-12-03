@@ -5,7 +5,8 @@ import viseori from "@/assets/viseori-cover.jpg";
 import { Button } from "@/components/Button";
 import { WorkStack } from "./WorkStack";
 
-// TODO: point VISEORI and "All work" to the case pages once they exist.
+// TODO: /work/viseori only redirects to the list until its case is written.
+// TODO: point "All work" to the page of all projects once it exists.
 const works: {
   href?: string;
   title: string;
@@ -23,6 +24,7 @@ const works: {
     tone: "surface",
   },
   {
+    href: "/work/viseori",
     title: "VISEORI",
     description: "Project for a digital agency",
     cover: viseori,

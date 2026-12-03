@@ -29,7 +29,6 @@ export function OkvadaNight() {
   );
 }
 
-// TODO: point the card to the VISEORI case page once it exists.
 export function OkvadaNext() {
   return (
     <section
@@ -52,7 +51,7 @@ export function OkvadaNext() {
           title="VISEORI"
           description="Project for a digital agency"
           cover={viseori}
-          href="/#work"
+          href="/work/viseori"
           tags={["Digital agency", "Lead generation"]}
         />
       </Reveal>
