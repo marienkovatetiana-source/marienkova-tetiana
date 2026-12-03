@@ -15,21 +15,20 @@ const experience = [
       "Digital agency. I design interfaces and built the company's website.",
   },
   {
-    label: "2026 · Websites",
-    title: "OKVADA and Plantin Beauty Studio",
+    label: "April 2022 – January 2026",
+    title: "Salon Administrator and Content Creator, PNS Belgium",
     description:
-      "Websites for a transport company and a nail studio.",
-  },
-  {
-    label: "Before VISEORI · almost 4 years",
-    title: "PNS, Belgium",
-    description:
-      "Website and marketing content, and visuals for digital platforms.",
+      "For the company's beauty salon: client reception and bookings, photo and video content planning and creation, social media and ad banners. For its logistics company: brand visuals, ad creatives, Google banners and print design.",
   },
   {
     label: "Education",
-    title: "GoIT",
-    description: "UI/UX design. Now taking the full stack course.",
+    title: "UI/UX Design",
+    description: "GoIT",
+  },
+  {
+    label: "Education",
+    title: "Full Stack Development",
+    description: "GoIT",
   },
   {
     label: "Languages",
