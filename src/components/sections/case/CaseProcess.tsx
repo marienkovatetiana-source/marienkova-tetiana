@@ -1,20 +1,20 @@
 import { Badge } from "@/components/Badge";
 import { StepCard } from "@/components/StepCard";
-import { processSteps } from "@/data/cases/plantin/process";
+import type { CaseStudy } from "@/data/cases/types";
 import { Reveal } from "../Reveal";
 
-export function CaseProcess() {
+export function CaseProcess({ title, steps }: CaseStudy["process"]) {
   return (
     <article id="process" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
         <Badge>03 · Process</Badge>
         <h2 className="font-display text-section text-ink md:text-display">
-          From research to live code
+          {title}
         </h2>
       </Reveal>
       {/* From `lg` cards 2 and 4 sit lower; the bottom padding holds the shift. */}
       <ol className="grid items-start gap-6 md:grid-cols-2 lg:pb-section">
-        {processSteps.map((step, index) => (
+        {steps.map((step, index) => (
           <li
             key={step.title}
             className={index % 2 ? "lg:relative lg:top-section" : ""}

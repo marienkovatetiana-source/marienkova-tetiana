@@ -1,10 +1,10 @@
-import okvada from "@/assets/okvada-cover.jpg";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { WorkCard } from "@/components/WorkCard";
+import type { CaseStudy } from "@/data/cases/types";
 import { Reveal } from "../Reveal";
 
-export function CaseNext() {
+export function CaseNext(project: CaseStudy["next"]) {
   return (
     <section
       id="case-next"
@@ -20,15 +20,7 @@ export function CaseNext() {
         </Button>
       </Reveal>
       <Reveal>
-        <WorkCard
-          layout="sheet-wide"
-          tone="accent"
-          title="OKVADA"
-          description="Corporate website for a transport company"
-          cover={okvada}
-          href="/work/okvada"
-          tags={["Corporate website", "Careers page", "SEO"]}
-        />
+        <WorkCard layout="sheet-wide" {...project} />
       </Reveal>
     </section>
   );

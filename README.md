@@ -21,7 +21,7 @@ The contact form sends mail through Resend and needs `RESEND_API_KEY`.
 
 - `src/app/` — pages
 - `src/components/` — design system components and their stories
-- `src/components/sections/` — page sections; `case/` holds the case studies
+- `src/components/sections/` — page sections; `case/` renders all case studies
 - `src/data/cases/` — texts, scenes and timing of the case studies
 - `src/app/globals.css` — design tokens
 - `public/cases/` — screens of the case studies

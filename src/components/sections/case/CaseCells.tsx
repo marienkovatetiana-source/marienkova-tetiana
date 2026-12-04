@@ -1,11 +1,6 @@
 import { ServiceCell } from "@/components/ServiceCell";
+import type { Cell } from "@/data/cases/types";
 import { Reveal } from "../Reveal";
-
-interface Cell {
-  label: string;
-  title: string;
-  description: string;
-}
 
 // Thin lines between cells: one column, then three (or two) from `xl` (the
 // text column is narrow before that).
