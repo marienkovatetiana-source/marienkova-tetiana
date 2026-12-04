@@ -27,12 +27,7 @@ export function CaseNext() {
           description="Corporate website for a transport company"
           cover={okvada}
           href="/work/okvada"
-          tags={[
-            "Corporate website",
-            "Careers page",
-            "SEO",
-            "Work in progress",
-          ]}
+          tags={["Corporate website", "Careers page", "SEO"]}
         />
       </Reveal>
     </section>

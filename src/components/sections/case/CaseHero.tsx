@@ -19,8 +19,8 @@ export function CaseHero() {
             Plantin Beauty Studio
           </h1>
           <p className="font-text text-body text-ink-muted md:text-lead">
-            A multi-page website for a beauty studio in Antwerp, built for online
-            booking.
+            A multi-page website for a beauty studio in Antwerp, built for
+            online booking.
           </p>
         </div>
         <div className="flex w-full flex-none flex-col gap-3 md:w-auto md:flex-row md:items-center">

@@ -121,8 +121,7 @@ const enabled: Record<ButtonVariant, string> = {
     "cursor-pointer border-ink-muted bg-canvas text-ink hover:border-accent hover:bg-accent",
   ghost:
     "cursor-pointer border-transparent bg-transparent text-ink-muted hover:border-accent hover:bg-accent hover:text-ink hover:shadow-soft",
-  soft:
-    "cursor-pointer border-surface bg-surface text-ink shadow-soft hover:border-accent hover:bg-accent",
+  soft: "cursor-pointer border-surface bg-surface text-ink shadow-soft hover:border-accent hover:bg-accent",
 };
 
 // Disabled: no hover change, muted text that still stays readable.
@@ -162,7 +161,9 @@ export function Button(props: ButtonProps) {
     <>
       {children}
       {arrow ? (
-        <ArrowIcon className={disabled ? arrowDisabledStyle : arrowStyle[variant]} />
+        <ArrowIcon
+          className={disabled ? arrowDisabledStyle : arrowStyle[variant]}
+        />
       ) : null}
     </>
   );

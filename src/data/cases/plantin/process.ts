@@ -1,4 +1,4 @@
-// Process steps of the Plantin case. Texts are copied from the case canvas.
+// Process steps of the Plantin case.
 // The code sample shows Plantin's own tokens: content of the case, not our tokens.
 export const processSteps = [
   {

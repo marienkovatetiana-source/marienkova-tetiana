@@ -16,7 +16,8 @@ export function AboutIntroSection() {
         </h1>
         <div className="flex flex-col gap-4 font-text text-body text-ink-muted">
           <p>
-            Computers and drawing have held my attention for as long as I can remember.
+            Computers and drawing have held my attention for as long as I can
+            remember.
           </p>
           <p>
             Creating content in Belgium made me curious about how good websites
@@ -24,7 +25,8 @@ export function AboutIntroSection() {
             alone weren&apos;t enough, and I started learning to code.
           </p>
           <p>
-            Today I design websites and code them myself, from my new home in Lithuania.
+            Today I design websites and code them myself, from my new home in
+            Lithuania.
           </p>
         </div>
       </div>

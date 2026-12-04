@@ -98,7 +98,9 @@ function frames(
   firstAlt: string,
 ): SceneImage[] {
   const size =
-    screen === "desktop" ? { width: 1440, height: 900 } : { width: 750, height: 1624 };
+    screen === "desktop"
+      ? { width: 1440, height: 900 }
+      : { width: 750, height: 1624 };
   return Array.from({ length: count }, (_, index) => {
     const number = String(index + 1).padStart(2, "0");
     return {

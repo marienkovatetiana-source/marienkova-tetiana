@@ -6,14 +6,9 @@ const services = [
   {
     label: "RESEARCH",
     title: "Research and UX",
-    description: "UX audit, user flows and clickable prototypes before visual design.",
-    tags: [
-      "Figma",
-      "FigJam",
-      "Interviews",
-      "Wireframes",
-      "Usability testing",
-    ],
+    description:
+      "UX audit, user flows and clickable prototypes before visual design.",
+    tags: ["Figma", "FigJam", "Interviews", "Wireframes", "Usability testing"],
   },
   {
     label: "DESIGN",

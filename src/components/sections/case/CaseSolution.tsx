@@ -56,7 +56,7 @@ export function CaseSolution() {
           mobile={checkoutImages.mobile}
           motion={checkoutMotion}
         />
-            </Reveal>
+      </Reveal>
       <CaseCells cells={results} columns={2} />
     </article>
   );

@@ -19,7 +19,10 @@ const points = [
 
 export function AboutHowSection() {
   return (
-    <section id="how" className="flex scroll-mt-section flex-col gap-6 pb-section">
+    <section
+      id="how"
+      className="flex scroll-mt-section flex-col gap-6 pb-section"
+    >
       <Reveal className="flex flex-col gap-6">
         <Badge>Working with me</Badge>
         <h2 className="font-display text-section text-ink md:text-display">

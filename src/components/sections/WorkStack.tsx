@@ -6,8 +6,8 @@ import { Badge } from "@/components/Badge";
 import { WorkCard } from "@/components/WorkCard";
 import { Reveal } from "./Reveal";
 
-type Work = Omit<ComponentProps<typeof WorkCard>, "href" | "layout"> & {
-  href?: string;
+type Work = Omit<ComponentProps<typeof WorkCard>, "layout"> & {
+  href: string;
 };
 
 // How each card lies in the fan: turn in degrees, shift in pixels.
@@ -68,10 +68,14 @@ export function WorkStack({
           slot!.offsetHeight / card.offsetHeight,
         );
         const dx =
-          slot!.offsetLeft + slot!.offsetWidth / 2 + x -
+          slot!.offsetLeft +
+          slot!.offsetWidth / 2 +
+          x -
           (card.offsetLeft + card.offsetWidth / 2);
         const dy =
-          slot!.offsetTop + slot!.offsetHeight / 2 + y -
+          slot!.offsetTop +
+          slot!.offsetHeight / 2 +
+          y -
           (card.offsetTop + card.offsetHeight / 2);
         card.style.transform = `translate(${dx * left}px, ${dy * left}px) rotate(${turn * left}deg) scale(${1 - (1 - scale) * left})`;
       });
@@ -105,7 +109,11 @@ export function WorkStack({
         </Reveal>
         {/* Empty room for the fan. */}
         {fanned ? (
-          <div ref={slotRef} aria-hidden="true" className="hidden lg:block lg:aspect-cover lg:w-1/2" />
+          <div
+            ref={slotRef}
+            aria-hidden="true"
+            className="hidden lg:block lg:aspect-cover lg:w-1/2"
+          />
         ) : null}
       </div>
       <ul ref={gridRef} className="grid gap-6 lg:grid-cols-2">
@@ -118,7 +126,7 @@ export function WorkStack({
               // The first card lies on top of the fan.
               className={`relative ${["z-30", "z-20", "z-10"][index] ?? ""} ${alone ? "lg:col-span-2" : ""}`}
             >
-              <WorkCard {...work} href={work.href ?? "#work"} layout={alone ? "sheet-wide" : "sheet"} />
+              <WorkCard {...work} layout={alone ? "sheet-wide" : "sheet"} />
             </li>
           );
         })}

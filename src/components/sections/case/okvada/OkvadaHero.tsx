@@ -19,8 +19,8 @@ export function OkvadaHero() {
             OKVADA
           </h1>
           <p className="font-text text-body text-ink-muted md:text-lead">
-            A website for a road freight company that wins the trust of
-            business clients and recruits drivers.
+            A website for a road freight company that wins the trust of business
+            clients and recruits drivers.
           </p>
         </div>
         <div className="flex w-full flex-none flex-col gap-3 md:w-auto md:flex-row md:items-center">

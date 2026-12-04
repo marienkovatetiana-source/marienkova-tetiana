@@ -62,7 +62,10 @@ import { WorkCard } from "@/components/WorkCard";
     title: { control: "text" },
     description: { control: "text" },
     href: { control: "text" },
-    layout: { control: "inline-radio", options: ["stacked", "wide", "sheet", "sheet-wide"] },
+    layout: {
+      control: "inline-radio",
+      options: ["stacked", "wide", "sheet", "sheet-wide"],
+    },
     tone: { control: "inline-radio", options: ["surface", "accent", "ink"] },
     tags: { control: "object" },
     coverAlt: { control: "text" },

@@ -24,7 +24,10 @@ function stops(data: typeof homeStops, screen: "desktop" | "mobile") {
 export const heroMotion: ScrollMotion = {
   type: "scroll",
   duration: 24000,
-  stops: { desktop: stops(homeStops, "desktop"), mobile: stops(homeStops, "mobile") },
+  stops: {
+    desktop: stops(homeStops, "desktop"),
+    mobile: stops(homeStops, "mobile"),
+  },
 };
 
 export const heroImages = {
@@ -58,7 +61,9 @@ function frames(
   firstAlt: string,
 ): SceneImage[] {
   const size =
-    screen === "desktop" ? { width: 1440, height: 900 } : { width: 750, height: 1624 };
+    screen === "desktop"
+      ? { width: 1440, height: 900 }
+      : { width: 750, height: 1624 };
   return Array.from({ length: count }, (_, index) => {
     const number = String(index + 1).padStart(2, "0");
     return {

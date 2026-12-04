@@ -1,5 +1,5 @@
 // Motion of the device scenes. Pure DOM code: no React, no styles.
-// All times are percents of one loop, as on the case canvas.
+// All times are percents of one loop.
 
 export interface Click {
   /** Centre of the target, % of the screen (from the JSON of the path). */
@@ -197,14 +197,11 @@ export function createAnimations(
     } else {
       images.forEach((image, index) => {
         animations.push(
-          image.animate(
-            frameKeyframes(index, images.length, motion),
-            {
-              duration: motion.duration,
-              iterations: Infinity,
-              easing: "linear",
-            },
-          ),
+          image.animate(frameKeyframes(index, images.length, motion), {
+            duration: motion.duration,
+            iterations: Infinity,
+            easing: "linear",
+          }),
         );
       });
       // A sticky header lies on a scrolling frame and fades with it.
@@ -213,7 +210,11 @@ export function createAnimations(
         .forEach((overlay) => {
           animations.push(
             overlay.animate(
-              frameKeyframes(Number(overlay.dataset.overlay), images.length, motion),
+              frameKeyframes(
+                Number(overlay.dataset.overlay),
+                images.length,
+                motion,
+              ),
               { duration: motion.duration, iterations: Infinity },
             ),
           );

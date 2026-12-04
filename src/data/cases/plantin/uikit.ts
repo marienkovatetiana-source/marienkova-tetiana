@@ -1,6 +1,6 @@
 // Plantin's own UI Kit values: content of the case, not our design tokens.
 // Colours are applied as inline styles, so they never become classes or tokens.
-// The heading font is shown as an image (public/cases/plantin/uikit-type.png),
+// The heading font is shown as an image (public/cases/plantin/uikit-type.webp),
 // so the site does not load a font for one block.
 export const plantinColors = [
   { name: "action-primary", value: "#001965" },
@@ -13,7 +13,7 @@ export const plantinColors = [
 
 export const plantinImages = {
   type: {
-    src: "/cases/plantin/uikit-type.png",
+    src: "/cases/plantin/uikit-type.webp",
     width: 760,
     height: 200,
     alt: "Heading sample in Anonymous Pro: YOUR RITUALS. OUR EXPERTISE.",

@@ -1,8 +1,5 @@
 // Timing of a click path: frames cross-fade and the cursor clicks in them.
-import type {
-  Click,
-  FlowMotion,
-} from "@/components/sections/case/sceneMotion";
+import type { Click, FlowMotion } from "@/components/sections/case/sceneMotion";
 
 export interface FlowFrame {
   /** Where the cursor goes, % of the screen; null = no cursor target. */

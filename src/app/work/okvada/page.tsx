@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { CaseContact } from "@/components/sections/case/CaseContact";
 import { OkvadaBody } from "@/components/sections/case/okvada/OkvadaBody";
-import { OkvadaNext, OkvadaNight } from "@/components/sections/case/okvada/OkvadaEnd";
+import {
+  OkvadaNext,
+  OkvadaNight,
+} from "@/components/sections/case/okvada/OkvadaEnd";
 import { OkvadaHero } from "@/components/sections/case/okvada/OkvadaHero";
 
 export const metadata: Metadata = {

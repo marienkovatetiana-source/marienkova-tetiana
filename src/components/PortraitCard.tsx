@@ -31,7 +31,13 @@ export interface PortraitCardProps {
  * Кути `rounded-card`. Навколо потрібен запас місця: нахилена картка
  * виступає за свою рамку.
  */
-export function PortraitCard({ image, alt, name, role, tilt = true }: PortraitCardProps) {
+export function PortraitCard({
+  image,
+  alt,
+  name,
+  role,
+  tilt = true,
+}: PortraitCardProps) {
   return (
     <figure
       className={`relative aspect-portrait w-full overflow-hidden rounded-card border border-line bg-surface ${tilt ? "tilt-card" : ""}`}

@@ -156,7 +156,9 @@ export function Navigation({
         <ul id={listId} className="flex flex-col gap-2 lg:flex-row">
           {items.map((item) => {
             const active =
-              activeId !== undefined ? item.id === activeId : item.href === path;
+              activeId !== undefined
+                ? item.id === activeId
+                : item.href === path;
             return (
               <li key={item.id}>
                 <Link

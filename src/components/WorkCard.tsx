@@ -109,7 +109,13 @@ export function WorkCard({
           <div
             className={`flex flex-1 flex-col gap-4 ${side ? "lg:flex-row lg:items-stretch lg:gap-8" : ""}`}
           >
-            <div className={side ? "contents lg:flex lg:w-1/2 lg:flex-col lg:gap-4" : "contents"}>
+            <div
+              className={
+                side
+                  ? "contents lg:flex lg:w-1/2 lg:flex-col lg:gap-4"
+                  : "contents"
+              }
+            >
               <h3 className="pr-8 font-display text-heading md:text-display">
                 {title}
               </h3>
@@ -125,7 +131,9 @@ export function WorkCard({
                 <span
                   aria-hidden="true"
                   className={`grid h-8 w-8 flex-none place-items-center rounded-control ${
-                    dark ? "bg-accent text-accent-deep" : "bg-accent-deep text-accent"
+                    dark
+                      ? "bg-accent text-accent-deep"
+                      : "bg-accent-deep text-accent"
                   }`}
                 >
                   <Arrow />

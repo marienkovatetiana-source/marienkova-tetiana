@@ -12,8 +12,7 @@ const facts = [
   { term: "Platform", value: "Responsive website" },
   {
     term: "Deliverables",
-    value:
-      "9 pages and flows, UI Kit, tokens, demo site",
+    value: "9 pages and flows, UI Kit, tokens, demo site",
   },
 ];
 

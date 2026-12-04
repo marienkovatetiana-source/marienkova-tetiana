@@ -133,7 +133,13 @@ export function FormField(props: FormFieldProps) {
             fill="none"
             className="mt-px h-4 w-4 flex-none"
           >
-            <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
+            <circle
+              cx="8"
+              cy="8"
+              r="7"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
             <path
               d="M8 4.5v4"
               stroke="currentColor"

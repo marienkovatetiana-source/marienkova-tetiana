@@ -13,9 +13,7 @@ export function HeroSection() {
         <Badge>
           <span>
             <span className="whitespace-nowrap">UI/UX Designer</span>{" "}
-            <span className="whitespace-nowrap">
-              &amp; Web Developer
-            </span>
+            <span className="whitespace-nowrap">&amp; Web Developer</span>
           </span>
         </Badge>
         <h1 className="font-display text-hero text-ink md:text-display">

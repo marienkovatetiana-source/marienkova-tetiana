@@ -22,7 +22,10 @@ export function CaseContents({ items }: { items: ContentsItem[] }) {
       let active: string | null = null;
       for (const item of items) {
         const element = document.getElementById(item.id);
-        if (element && element.getBoundingClientRect().top <= window.innerHeight * 0.4) {
+        if (
+          element &&
+          element.getBoundingClientRect().top <= window.innerHeight * 0.4
+        ) {
           active = item.id;
         }
       }
