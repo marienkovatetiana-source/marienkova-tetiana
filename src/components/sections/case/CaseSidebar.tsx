@@ -1,22 +1,7 @@
+import type { CaseStudy } from "@/data/cases/types";
 import { CaseContents } from "./CaseContents";
-import { liveSiteHref } from "./CaseHero";
 
-const facts = [
-  { term: "Client", value: "Plantin Beauty Studio, Antwerp" },
-  {
-    term: "Industry",
-    value: "Beauty: nails, lashes, permanent make-up, academy",
-  },
-  { term: "Year", value: "2026" },
-  { term: "Role", value: "Research, UX/UI design, front-end" },
-  { term: "Platform", value: "Responsive website" },
-  {
-    term: "Deliverables",
-    value: "9 pages and flows, UI Kit, tokens, demo site",
-  },
-];
-
-export const contents = [
+const contents = [
   { id: "overview", label: "Overview" },
   { id: "challenge", label: "Challenge" },
   { id: "process", label: "Process" },
@@ -28,7 +13,16 @@ export const contents = [
 const focusRing =
   "outline-ink focus-visible:outline-2 focus-visible:outline-offset-2";
 
-export function CaseSidebar() {
+export function CaseSidebar({
+  facts,
+  siteName,
+  siteHref,
+  sourceHref,
+}: CaseStudy["sidebar"] & { siteHref: string }) {
+  const links = [
+    { label: siteName, href: siteHref },
+    { label: "Source on GitHub", href: sourceHref },
+  ];
   return (
     <aside
       aria-label="Project details"
@@ -51,52 +45,32 @@ export function CaseSidebar() {
           ))}
         </dl>
         <div className="flex flex-col gap-3">
-          <a
-            href={liveSiteHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex w-fit items-center gap-2 rounded-control font-display text-button text-ink hover:text-accent-deep ${focusRing}`}
-          >
-            plantin-beauty
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 14 14"
-              fill="none"
-              className="h-4 w-4"
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex w-fit items-center gap-2 rounded-control font-display text-button text-ink hover:text-accent-deep ${focusRing}`}
             >
-              <path
-                d="M4 10L10 4M10 4H5M10 4V9"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-          <a
-            href="https://github.com/marienkovatetiana-source/plantin-beauty"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex w-fit items-center gap-2 rounded-control font-display text-button text-ink hover:text-accent-deep ${focusRing}`}
-          >
-            Source on GitHub
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 14 14"
-              fill="none"
-              className="h-4 w-4"
-            >
-              <path
-                d="M4 10L10 4M10 4H5M10 4V9"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+              {link.label}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 14 14"
+                fill="none"
+                className="h-4 w-4"
+              >
+                <path
+                  d="M4 10L10 4M10 4H5M10 4V9"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          ))}
         </div>
       </div>
       <CaseContents items={contents} />

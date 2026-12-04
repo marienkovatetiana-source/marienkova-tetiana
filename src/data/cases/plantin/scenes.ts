@@ -30,6 +30,25 @@ export const heroMotion: ScrollMotion = {
   stops: { desktop: stops("desktop"), mobile: stops("mobile") },
 };
 
+export const heroImages = {
+  desktop: [
+    {
+      src: "/cases/plantin/hero-home-desktop.webp",
+      width: 2200,
+      height: 12856,
+      alt: "Home page of the Plantin Beauty Studio website on a laptop, scrolling from the first screen to the footer",
+    },
+  ],
+  mobile: [
+    {
+      src: "/cases/plantin/hero-home-mobile.webp",
+      width: 700,
+      height: 16333,
+      alt: "The same home page on a phone, scrolling in step with the laptop",
+    },
+  ],
+};
+
 // ---------- Click paths ----------
 
 type Timing = Omit<Click, "x" | "y">;

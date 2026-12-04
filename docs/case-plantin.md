@@ -17,6 +17,16 @@
   3. Solution, «Buying the online course» — клік-шлях до оплати: Academy (Buy the course · €15) → checkout → ім'я й email → галочка → Pay €15 → thank-you.
 - Кадри клік-шляхів зняті з живого сайту; курсор (desktop) і дотик (mobile) натискають у реальні місця кнопок.
 
+## Файли (з 4 грудня 2026)
+Три кейси (Plantin, OKVADA, VISEORI) малює один набір секцій у `src/components/sections/case/`: `CasePage.tsx` збирає сторінку з `CaseHero`, `CaseBody` (`CaseSidebar` зі змістом `CaseContents`, `CaseOverview`, `CaseChallenge`, `CaseProcess`, `CaseDecisions`, `CaseSolution`, `CaseUiKit`), `CaseNight`, `CaseNext` і `CaseContact`. Сцени — `DeviceScene.tsx` і `sceneMotion.ts`.
+
+Тексти й дані кожного кейсу — в `src/data/cases/<кейс>/` (`plantin`, `okvada`, `viseori`):
+- `index.ts` — hero, картка проєкту, Overview, Challenge, Process (заголовок), Decisions, цитата Night-блоку, Next project;
+- `process.ts` — кроки Process; `solution.ts` — 05 Solution; `uikit.ts` — 06 UI Kit & accessibility;
+- `scenes.ts` — картинки й час сцен (поруч JSON з точками); спільний таймінг кліків — `src/data/cases/flow.ts`.
+
+Склад даних описаний у `src/data/cases/types.ts`. Необовʼязкові блоки (`decisions.checks`, `solution.results`, `solution.comparison`, `uiKit.result`) показуються, лише якщо вони є в даних. Текст міняємо в даних, вигляд — у секціях (одразу для всіх трьох кейсів).
+
 ## Структура (версія 2)
 Nav → Hero (Badge, H1, рядок, Visit live site; ноутбук і телефон з Home) → дві колонки: ліворуч липка картка (Client, Industry, Year, Role, Platform, Deliverables, посилання, зміст із підсвіткою) → праворуч:
 - 01 Overview — один абзац.
@@ -34,7 +44,7 @@ Nav → Hero (Badge, H1, рядок, Visit live site; ноутбук і теле
 - Меню на сторінках кейсів таке саме, як усюди (Work, About, Contact), Work позначений активним (3 грудня 2026; окреме меню з пʼяти пунктів прибрано).
 - Анімації сцен — Web Animations API в `DeviceScene.tsx` з даними з `src/data/cases/plantin/scenes.ts` (час і точки з JSON). Пара desktop і mobile ділить тривалість і ключові точки, пауза й відтворення кліком по екранах (кнопки не видно; для клавіатури схована кнопка з `aria-pressed`), запуск і скидання через IntersectionObserver (поріг 0,1). Швидкість: hero 24 с на коло безперервно (короткий видих на секціях, після футера без прокрутки вгору — цикл просто починається знову), Nails 24 с, Checkout 16 с. Без руху (`prefers-reduced-motion`): сцени на першому кадрі, курсора немає, поява блоків без руху.
 - На темній плашці (Night) кнопка `secondary`, бо `primary` дає білий текст на лаймі.
-- Anonymous Pro у UI Kit — картинка (`public/cases/plantin/uikit-type.png`), шрифт не підключаємо.
+- Anonymous Pro у UI Kit — картинка (`public/cases/plantin/uikit-type.webp`), шрифт не підключаємо.
 - `StepCard` отримав `image`, `code`, `codeLabel`, `tone` (для кроків Process).
 - Адаптив: 1024 і 1440 — як на холсті; 768 — одна колонка, картка з даними після hero (не липка), зміст сховано, Challenge стосом, Process у дві колонки без «драбинки», телефон менший у куті сцени; 375 — усе в одну колонку, Challenge списком, у сценах ноутбук сховано, телефон по центру (`w-1/2`). Екран телефона — токен `aspect-phone` (9/19), доданий у `@theme`.
 - Зміст зліва підсвічує розділ, чий верх дійшов до 40 % висоти вікна.
@@ -48,7 +58,7 @@ Nav → Hero (Badge, H1, рядок, Visit live site; ноутбук і теле
 
 ## Версія 3 (2 грудня 2026, за `_claude-local/prompt-plantin-case-v3.md` і головним планом)
 Що додано і чому (кейс тимчасовий, довжину не роздувала: усе зі `ServiceCell` у сітці `CaseCells.tsx`, нових компонентів і токенів немає):
-- **04 Decisions** (`CaseDecisions.tsx`): три рішення. Treatwell замість власної системи запису (дубль систем і копіювання записів; Treatwell уже популярна платформа з записом). Заявка на курс у 4 кроки (курси не йдуть через Treatwell; кроки Course → Start → Details → Sent з Figma). Помічник + FAQ + WhatsApp (різна тривалість послуг: неправильний вибір лишає порожні години в розкладі; «about an hour» / «about two and a half» — оцінка Тетяни).
+- **04 Decisions** (тексти в `src/data/cases/plantin/index.ts`): три рішення. Treatwell замість власної системи запису (дубль систем і копіювання записів; Treatwell уже популярна платформа з записом). Заявка на курс у 4 кроки (курси не йдуть через Treatwell; кроки Course → Start → Details → Sent з Figma). Помічник + FAQ + WhatsApp (різна тривалість послуг: неправильний вибір лишає порожні години в розкладі; «about an hour» / «about two and a half» — оцінка Тетяни).
 - **Checked before any UI** (в тому ж блоці): 6 задач, що заважало, що змінила. Джерело — Figma, сторінка `06b · Heuristic review`. Це проходження клікабельних мобільних wireframes за персонами, не живий тест; на сторінці написано «walkthrough», слів «simulated» немає, але й «users tested» не пишемо. Не показуємо «0 / 5», матрицю персон і оцінки (рішення з розділу «Рішення»).
 - **06 UI Kit & accessibility**: прибрано «about 45 components» (і в картці зліва), додано кнопки в 5 станах і поле форми в 5 станах (кадри з Figma: `uikit-button-states.webp`, `uikit-field-states.webp`; стару `uikit-buttons.webp` видалено), підпис про зв'язок імен токенів Figma і коду. Hover поля у Figma не намальований; текст прямо каже, що на живому сайті межа темнішає при hover (перевірено в CSS сайту). Поле на вузькому екрані (<md) гортається вбік.
 - **Accessibility** (4 клітинки, 2×2 від xl), лише перевірене за CSS/JS і репозиторієм живого сайту (`plantin-beauty`, локальна копія поруч): контраст тексту 13:1, вторинного 7:1, помилки 6,5:1; контур фокуса 2 px (білий на темному); кнопки й поля 48 px, рядки FAQ, чекбокси, посилання не менше 44 px; помилка — червона рамка й текст під полем, `aria-invalid`, текст помилки пов'язаний через `aria-describedby`; з клавіатури — skip link, `main`, Escape закриває меню, cookie-діалог і панель заявки, у панелі фокус не виходить і повертається на кнопку. Не пишемо «усі тач-зони 44×44»: пункти меню десктопа мають 44 px лише від 1320 px.
@@ -63,7 +73,6 @@ Nav → Hero (Badge, H1, рядок, Visit live site; ноутбук і теле
 ## Відкрите (TODO)
 - Картка OKVADA в Next project веде на `/work/okvada` (2 грудня 2026). «All work» ведуть на `/#work`; VISEORI на головній — теж, поки немає його сторінки.
 - Resume (PDF) у шапці й `resumeHref` лишається `#`.
-- `uikit-type.png` — PNG, бо не було webp-кодера; за бажанням замінити на webp.
 - Hero-картинки дуже високі (12856 і 16333 px) і подаються без оптимізації; за потреби стиснути.
 - Екран телефона `aspect-phone` (9/19), кадри шляхів 9/19,5: знизу обрізається близько 2,5 %.
 - Storybook з новими історіями `StepCard` і `Navigation` та сторінкою токенів у цій сесії не запускався й візуально не перевірявся.

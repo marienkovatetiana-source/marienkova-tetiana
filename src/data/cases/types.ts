@@ -1,0 +1,104 @@
+// What a case study page is made of. The sections in
+// src/components/sections/case render it; every case fills it in its own
+// folder, starting from index.ts.
+import type { StaticImageData } from "next/image";
+import type { ComponentProps } from "react";
+import type { StepCard } from "@/components/StepCard";
+import type { DeviceSceneProps } from "@/components/sections/case/DeviceScene";
+
+/** A cell of a `CaseCells` grid. */
+export interface Cell {
+  label: string;
+  title: string;
+  description: string;
+}
+
+export interface KitImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+/** A card of the UI Kit that shows one piece as an image. */
+export interface KitPiece {
+  label: string;
+  image: KitImage;
+  caption?: string;
+  /** Takes the whole row from `md`. */
+  wide?: boolean;
+  /** Set for an image wider than a phone: it scrolls sideways below `md`. */
+  scrollLabel?: string;
+  /** Rounds the corners of an image that has its own background. */
+  rounded?: boolean;
+}
+
+export interface UiKit {
+  lead: string;
+  colors: { name: string; value: string }[];
+  colorColumns: 2 | 3;
+  type: {
+    image: KitImage;
+    rounded?: boolean;
+    headingNote: string;
+    sample: string;
+    textNote: string;
+  };
+  pieces: KitPiece[];
+  /** Measured results, above the accessibility cells. */
+  result?: Cell[];
+  accessibility: Cell[];
+}
+
+export interface Solution {
+  title: string;
+  lead: string;
+  scenes: (DeviceSceneProps & { title: string })[];
+  /** Cells under the scenes. */
+  results?: Cell[];
+  /** The same screen side by side in several versions, under the scenes. */
+  comparison?: {
+    title: string;
+    figures: { caption: string; image: KitImage }[];
+    note: string;
+  };
+}
+
+export interface CaseStudy {
+  /** The demo site: the button in the hero and in the night block. */
+  demo: { label: string; href: string };
+  hero: { title: string; lead: string; scene: DeviceSceneProps };
+  /** The project card on the left. */
+  sidebar: {
+    facts: { term: string; value: string }[];
+    /** Short name of the link to the demo. */
+    siteName: string;
+    sourceHref: string;
+  };
+  overview: { title: string; text: string };
+  challenge: {
+    title: string;
+    problems: { number: string; title: string; text: string }[];
+  };
+  process: {
+    title: string;
+    steps: Omit<ComponentProps<typeof StepCard>, "number">[];
+  };
+  decisions: {
+    cells: Cell[];
+    /** A second block: how the decisions were checked. */
+    checks?: { title: string; cells: Cell[]; columns?: 2 | 3 };
+  };
+  solution: Solution;
+  uiKit: UiKit;
+  /** The statement on the dark block. */
+  statement: string;
+  next: {
+    title: string;
+    description: string;
+    cover: StaticImageData;
+    href: string;
+    tags: string[];
+    tone: "surface" | "accent" | "ink";
+  };
+}

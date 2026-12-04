@@ -1,6 +1,6 @@
 # Сторінка кейсу VISEORI — рішення
 
-Створено 4 грудня 2026 за шаблоном OKVADA ([case-okvada.md](case-okvada.md)) і головним планом (крок 2). Сторінка: `/work/viseori`, файли в `src/components/sections/case/viseori/`, дані в `src/data/cases/viseori/`, картинки в `public/cases/viseori/`. Нових компонентів системи й токенів немає. `KitCard` і `Scrolling` винесено з UI Kit OKVADA у `case/KitCard.tsx`, таймінг сцен із кліками — у `src/data/cases/flow.ts` (його бере й OKVADA). У `DeviceScene` виправлено: без анімації (і при зменшеному русі) екран телефона в кадрах-віконцях був порожній.
+Створено 4 грудня 2026 за шаблоном OKVADA ([case-okvada.md](case-okvada.md)) і головним планом (крок 2). Сторінка: `/work/viseori`, секції спільні для всіх кейсів (`src/components/sections/case/`, див. «Файли» в [case-plantin.md](case-plantin.md)), тексти й дані в `src/data/cases/viseori/`, картинки в `public/cases/viseori/`. Нових компонентів системи й токенів немає. `KitCard` і `Scrolling` винесено з UI Kit OKVADA у `case/KitCard.tsx`, таймінг сцен із кліками — у `src/data/cases/flow.ts` (його бере й OKVADA). У `DeviceScene` виправлено: без анімації (і при зменшеному русі) екран телефона в кадрах-віконцях був порожній.
 
 ## Структура
 Hero (ноутбук і телефон з Home) → ліва картка й зміст → 01 Overview → 02 Challenge (5 карток) → 03 Process (Structure, User flow, Wireframes, UI, Code) → 04 Decisions (3) → 05 Solution (2 сцени-шляхи й кадр відгуків); hero — колесо й прокрутка → 06 UI Kit & accessibility (кольори, шрифти, кнопка, стани форми, Result, Accessibility) → Night-блок → Next project (Plantin) → Contact.
@@ -43,7 +43,7 @@ Hero (ноутбук і телефон з Home) → ліва картка й з�
 
 ## Відкрите (TODO)
 - Баг на сайті VISEORI: після помилки «телефон або email» і заповнення лише email повідомлення під телефоном лишається до повторного надсилання (`src/js/form.js`). У сцені заповнено обидва поля.
-- Decisions 2 і 3 у `ViseoriDecisions.tsx` — тексти за нотатками проєкту, Тетяна їх окремо не підтверджувала.
+- Decisions 2 і 3 у `src/data/cases/viseori/index.ts` — тексти за нотатками проєкту, Тетяна їх окремо не підтверджувала.
 - Research і 5-секундний тест (Validation): фактів поки немає.
 - Опубліковано 4 грудня 2026 за рішенням Тетяни.
 - Реальні пристрої й Safari не перевірялися.

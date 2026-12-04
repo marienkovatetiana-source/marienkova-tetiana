@@ -20,7 +20,7 @@ interface SceneImage {
   header?: { src: string; width: number; height: number };
 }
 
-interface DeviceSceneProps {
+export interface DeviceSceneProps {
   /** One image for a scroll scene, the frames in order for a click path. */
   desktop: SceneImage[];
   mobile: SceneImage[];

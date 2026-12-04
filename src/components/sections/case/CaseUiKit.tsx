@@ -1,38 +1,82 @@
 import Image from "next/image";
 import { Badge } from "@/components/Badge";
-import { plantinColors, plantinImages } from "@/data/cases/plantin/uikit";
+import type { KitImage, KitPiece, UiKit } from "@/data/cases/types";
 import { Reveal } from "../Reveal";
 import { CaseCells } from "./CaseCells";
-import { KitCard } from "./KitCard";
+import { KitCard, Scrolling } from "./KitCard";
 
-const accessibility = [
-  {
-    label: "Contrast",
-    title: "WCAG AA",
-    description:
-      "Body text is 13:1 on white, secondary text 7:1, the error red 6.5:1.",
-  },
-  {
-    label: "Focus and touch",
-    title: "Easy to see and tap",
-    description:
-      "A 2 px focus outline on every interactive element, white on dark blocks. Buttons and fields are 48 px high; FAQ rows, checkboxes and links are at least 44 px.",
-  },
-  {
-    label: "Keyboard",
-    title: "Works without a mouse",
-    description:
-      "A skip link and landmarks on every page. Menus, the cookie dialog and the course application close with Escape; the application keeps focus inside and gives it back.",
-  },
-  {
-    label: "Errors",
-    title: "Said in words",
-    description:
-      "A red border and a text message under the field, so colour is not the only signal. The field is marked invalid for screen readers.",
-  },
-];
+const colorGrid = {
+  2: "grid grid-cols-2 gap-x-3 gap-y-4",
+  3: "grid grid-cols-3 gap-x-3 gap-y-4",
+};
 
-export function CaseUiKit() {
+function KitPicture({
+  image,
+  rounded = false,
+  scrolls = false,
+}: {
+  image: KitImage;
+  rounded?: boolean;
+  scrolls?: boolean;
+}) {
+  // Whole class names only: Tailwind does not see one glued to a variable.
+  const className = [
+    "h-auto",
+    scrolls ? "w-max max-w-none" : "w-full",
+    rounded ? "rounded-card" : "",
+    scrolls ? "md:w-full md:max-w-full" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return (
+    <Image
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      alt={image.alt}
+      className={className}
+    />
+  );
+}
+
+function PieceCard({
+  label,
+  image,
+  caption,
+  wide,
+  scrollLabel,
+  rounded,
+}: KitPiece) {
+  const picture = (
+    <KitPicture
+      image={image}
+      rounded={rounded}
+      scrolls={Boolean(scrollLabel)}
+    />
+  );
+  return (
+    <KitCard label={label} wide={wide}>
+      {scrollLabel ? (
+        <Scrolling label={scrollLabel}>{picture}</Scrolling>
+      ) : (
+        picture
+      )}
+      {caption ? (
+        <p className="font-text text-caption text-ink-muted">{caption}</p>
+      ) : null}
+    </KitCard>
+  );
+}
+
+export function CaseUiKit({
+  lead,
+  colors,
+  colorColumns,
+  type,
+  pieces,
+  result,
+  accessibility,
+}: UiKit) {
   return (
     <article id="uikit" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
@@ -41,14 +85,13 @@ export function CaseUiKit() {
           The key pieces
         </h2>
         <p className="max-w-prose font-text text-body text-ink md:text-lead">
-          The working pieces with their states. Token names are the same in
-          Figma and in the code.
+          {lead}
         </p>
       </Reveal>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <KitCard label="Colour">
-          <ul className="grid grid-cols-3 gap-x-3 gap-y-4">
-            {plantinColors.map((color) => (
+          <ul className={colorGrid[colorColumns]}>
+            {colors.map((color) => (
               <li key={color.name} className="flex flex-col gap-2">
                 <span
                   aria-hidden="true"
@@ -64,69 +107,30 @@ export function CaseUiKit() {
         </KitCard>
         <KitCard label="Type">
           <div className="flex flex-col gap-2">
-            <Image
-              src={plantinImages.type.src}
-              width={plantinImages.type.width}
-              height={plantinImages.type.height}
-              alt={plantinImages.type.alt}
-              className="h-auto w-full"
-            />
+            <KitPicture image={type.image} rounded={type.rounded} />
             <p className="font-text text-caption text-ink-muted">
-              Anonymous Pro · headings
+              {type.headingNote}
             </p>
           </div>
           <div className="flex flex-col gap-2">
-            <p className="font-text text-body text-ink">
-              Manicure, gel polish, BIAB and gel extensions that last.
-            </p>
+            <p className="font-text text-body text-ink">{type.sample}</p>
             <p className="font-text text-caption text-ink-muted">
-              Inter · text
+              {type.textNote}
             </p>
           </div>
         </KitCard>
-        <KitCard label="Buttons: primary and secondary">
-          <Image
-            src={plantinImages.buttonStates.src}
-            width={plantinImages.buttonStates.width}
-            height={plantinImages.buttonStates.height}
-            alt={plantinImages.buttonStates.alt}
-            className="h-auto w-full"
-          />
-          <p className="font-text text-caption text-ink-muted">
-            Default, hover, pressed, focus, disabled. Large and medium.
-          </p>
-        </KitCard>
-        <KitCard label="Helper row: default and hover">
-          <Image
-            src={plantinImages.helperRow.src}
-            width={plantinImages.helperRow.width}
-            height={plantinImages.helperRow.height}
-            alt={plantinImages.helperRow.alt}
-            className="h-auto w-full"
-          />
-        </KitCard>
-        <KitCard label="Text field" wide>
-          {/* Five fields side by side: scrolls sideways on a phone. */}
-          <div
-            tabIndex={0}
-            role="region"
-            aria-label="Text field states, scrolls sideways"
-            className="overflow-x-auto outline-ink focus-visible:outline-2 focus-visible:outline-offset-2 md:overflow-visible"
-          >
-            <Image
-              src={plantinImages.fieldStates.src}
-              width={plantinImages.fieldStates.width}
-              height={plantinImages.fieldStates.height}
-              alt={plantinImages.fieldStates.alt}
-              className="h-auto w-max max-w-none md:w-full md:max-w-full"
-            />
-          </div>
-          <p className="font-text text-caption text-ink-muted">
-            Default, focus, filled, error, disabled. On the demo site the border
-            also darkens on hover.
-          </p>
-        </KitCard>
+        {pieces.map((piece) => (
+          <PieceCard key={piece.label} {...piece} />
+        ))}
       </div>
+      {result ? (
+        <>
+          <Reveal className="flex flex-col gap-4">
+            <h3 className="font-display text-heading text-ink">Result</h3>
+          </Reveal>
+          <CaseCells cells={result} columns={2} />
+        </>
+      ) : null}
       <Reveal className="flex flex-col gap-4">
         <h3 className="font-display text-heading text-ink">Accessibility</h3>
       </Reveal>
