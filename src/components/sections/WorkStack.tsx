@@ -22,7 +22,18 @@ const fan = [
  * heading and spread into the grid while the page is scrolled. Narrower, with
  * reduced motion or without JavaScript the grid is just there.
  */
-export function WorkStack({ works }: { works: Work[] }) {
+export function WorkStack({
+  works,
+  label = "Selected work",
+  headingAs: Heading = "h2",
+  fan: fanned = true,
+}: {
+  works: Work[];
+  label?: string;
+  headingAs?: "h1" | "h2";
+  /** Off where the cards are the first screen: they stand in the grid at once. */
+  fan?: boolean;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
@@ -83,13 +94,19 @@ export function WorkStack({ works }: { works: Work[] }) {
     <div ref={rootRef} className="relative flex flex-col gap-6 lg:gap-8">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
         <Reveal className="flex flex-col gap-6 lg:w-1/2">
-          <Badge>Selected work</Badge>
-          <h2 className="font-display text-section text-ink md:text-display">
+          <Badge>{label}</Badge>
+          <Heading
+            className={`font-display text-ink md:text-display ${
+              Heading === "h1" ? "text-hero" : "text-section"
+            }`}
+          >
             From problem to website
-          </h2>
+          </Heading>
         </Reveal>
         {/* Empty room for the fan. */}
-        <div ref={slotRef} aria-hidden="true" className="hidden lg:block lg:aspect-cover lg:w-1/2" />
+        {fanned ? (
+          <div ref={slotRef} aria-hidden="true" className="hidden lg:block lg:aspect-cover lg:w-1/2" />
+        ) : null}
       </div>
       <ul ref={gridRef} className="grid gap-6 lg:grid-cols-2">
         {works.map((work, index) => {

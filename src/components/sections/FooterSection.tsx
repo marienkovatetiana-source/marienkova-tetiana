@@ -2,7 +2,7 @@ import { Button } from "@/components/Button";
 
 // The same places as in the header menu. Ways to get in touch are on /contact.
 const pages = [
-  { label: "Work", href: "/#work" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

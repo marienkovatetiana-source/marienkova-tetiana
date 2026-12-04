@@ -18,7 +18,7 @@
 - Кадри клік-шляхів зняті з живого сайту; курсор (desktop) і дотик (mobile) натискають у реальні місця кнопок.
 
 ## Структура (версія 2)
-Nav → Hero (Badge, H1, рядок, Visit live site + All work; ноутбук і телефон з Home) → дві колонки: ліворуч липка картка (Client, Industry, Year, Role, Platform, Deliverables, посилання, зміст із підсвіткою) → праворуч:
+Nav → Hero (Badge, H1, рядок, Visit live site; ноутбук і телефон з Home) → дві колонки: ліворуч липка картка (Client, Industry, Year, Role, Platform, Deliverables, посилання, зміст із підсвіткою) → праворуч:
 - 01 Overview — один абзац.
 - 02 Challenge — 5 карток, що липнуть і накладаються стосом (як approach на головній); остання лаймова.
 - 03 Process — 5 карток «драбинкою» з фреймами з Figma; на hover заголовок стає accent-deep і розкривається текст; остання (Code) — Night block з tokens.css.

@@ -23,7 +23,7 @@
 - 1024 і 1440: текст ліворуч, портрет праворуч.
 
 ## 2. Обрані роботи — `work` (картки-«аркуші», як у hereisramy.com)
-- Зміст: Badge «Selected work»; заголовок h2 «From problem to website»; три картки; кнопка «All work» → `#work`.
+- Зміст: Badge «Selected work»; заголовок h2 «From problem to website»; три картки; кнопка «All work» → `/work`.
   - OKVADA — «Corporate website for a transport company»; теги: Corporate website · Careers page · SEO.
   - VISEORI — «Project for a digital agency»; теги: Digital agency · Lead generation.
   - Plantin Beauty Studio — «Multi-page website for a nail studio»; теги: Online booking · FAQ.
@@ -130,8 +130,8 @@
 Кожен новий компонент системи — з історією в Storybook і рядком у CLAUDE.md. Секції — у `src/components/sections/`, без історій.
 
 ## Посилання на ще не створене
-- OKVADA і Plantin ведуть на свої кейси; VISEORI — на `/work/viseori`, яка до появи кейсу перенаправляє на `/#work`.
-- «All work» веде на `#work` (3 актуальні кейси). Коли буде сторінка всіх робіт (близько 5 кейсів), кнопка вестиме туди (рішення Тетяни, 3 грудня 2026).
+- OKVADA, VISEORI і Plantin ведуть на свої кейси.
+- «All work» веде на сторінку всіх проєктів `/work` ([layout.md](layout.md)); сторінку створено 4 грудня 2026.
 - Email (він же `mailto:` у збої форми), LinkedIn і Telegram підставлені: `src/components/sections/links.ts`.
 
 ## Відкриті питання

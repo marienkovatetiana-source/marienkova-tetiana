@@ -1,9 +1,9 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { Badge } from "@/components/Badge";
 import { okvadaColors, okvadaImages } from "@/data/cases/okvada/uikit";
 import { Reveal } from "../../Reveal";
 import { CaseCells } from "../CaseCells";
+import { KitCard, Scrolling } from "../KitCard";
 
 const result = [
   {
@@ -45,45 +45,6 @@ const accessibility = [
     description: "Reveals and card stacks switch off for reduced motion.",
   },
 ];
-
-function KitCard({
-  label,
-  children,
-  wide = false,
-}: {
-  label: string;
-  children: ReactNode;
-  wide?: boolean;
-}) {
-  return (
-    <Reveal className={`h-full ${wide ? "md:col-span-2" : ""}`}>
-      <div className="flex h-full flex-col gap-4 rounded-card border border-line p-6">
-        <p className="font-display text-label text-ink-muted">{label}</p>
-        {children}
-      </div>
-    </Reveal>
-  );
-}
-
-// Images that are wider than a phone scroll sideways below `md`.
-function Scrolling({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      tabIndex={0}
-      role="region"
-      aria-label={label}
-      className="overflow-x-auto outline-ink focus-visible:outline-2 focus-visible:outline-offset-2 md:overflow-visible"
-    >
-      {children}
-    </div>
-  );
-}
 
 export function OkvadaUiKit() {
   const { type, buttonStates, fieldStates, formStates } = okvadaImages;
