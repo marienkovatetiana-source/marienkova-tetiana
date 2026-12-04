@@ -51,6 +51,7 @@
 ## 4. Досвід — `experience`
 - Компоненти: `Badge as="h2"`, список `ServiceCell` в одній рамці (таймлайн, новіше зверху).
 - Назва: «Experience».
+- Під списком кнопка `Button variant="secondary"` «Download resume (PDF)»: завантажує `public/Tetiana_Marienkova_UI_UX_Designer.pdf` (резюме під ATS, з телефоном; згода Тетяни, 4 грудня 2026). 375 — на всю ширину, від `md` — за шириною тексту.
 - Записи (мітка · назва · опис):
   - «February 2026 – now» · «UX/UI Designer, VISEORI» · «Digital agency. I design interfaces and built the company's website.»
   - «April 2022 – January 2026» · «Graphic Designer & Salon Administrator, PNS Belgium» · «Brand visuals, ad creatives, Google banners, print and social media content for the company’s businesses; client service and bookings at its beauty salon.»

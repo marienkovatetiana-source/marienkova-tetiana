@@ -80,7 +80,7 @@ export const Playground: Story = {
           <Button href="#" variant="secondary">
             LinkedIn
           </Button>
-          <Button href="#">Resume (PDF)</Button>
+          <Button href="#">Resume</Button>
         </>
       }
     />

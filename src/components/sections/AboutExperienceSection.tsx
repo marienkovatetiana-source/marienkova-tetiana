@@ -2,6 +2,7 @@ import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { ServiceCell } from "@/components/ServiceCell";
 import { StackCard } from "@/components/StackCard";
+import { resumeFileHref } from "./links";
 import { Reveal } from "./Reveal";
 
 const contactHref = "/contact";
@@ -53,6 +54,14 @@ export function AboutExperienceSection() {
             </li>
           ))}
         </ol>
+        <Button
+          href={resumeFileHref}
+          download
+          variant="secondary"
+          className="w-full md:w-auto md:self-start"
+        >
+          Download resume (PDF)
+        </Button>
       </Reveal>
       <div id="next" className="flex scroll-mt-section flex-col md:w-1/2">
         <Reveal className="flex flex-1 flex-col">
