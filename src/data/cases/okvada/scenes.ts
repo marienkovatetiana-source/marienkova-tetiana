@@ -1,11 +1,8 @@
 import client from "./client-path.json";
 import driver from "./driver-path.json";
 import homeStops from "./home-stops.json";
-import type {
-  Click,
-  FlowMotion,
-  ScrollMotion,
-} from "@/components/sections/case/sceneMotion";
+import type { ScrollMotion } from "@/components/sections/case/sceneMotion";
+import { flow } from "../flow";
 
 const base = "/cases/okvada";
 
@@ -50,64 +47,6 @@ export const heroImages = {
 };
 
 // ---------- Solution: two click paths ----------
-
-type Timing = Omit<Click, "x" | "y">;
-
-// The click points come from the JSON of the path, in the order of its
-// frames that have a click. The times are percents of the loop: each click
-// happens inside its own frame, and the next frame fades in right after.
-function clicks(
-  frames: { desktop: number[] | null; mobile: number[] | null }[],
-) {
-  const length = 100 / frames.length;
-  const withClick = frames
-    .map((frame, index) => ({ frame, index }))
-    .filter(({ frame }) => frame.desktop && frame.mobile);
-  // The cursor shows only around clicks. When the next frame has no click
-  // (the page scrolls or loads by itself), it fades out after the click; and
-  // when the previous frame had none, it fades in again before the next one.
-  const has = (index: number) =>
-    Boolean(frames[index]?.desktop && frames[index]?.mobile);
-  const lastClick = withClick[withClick.length - 1].index;
-  const build = (screen: "desktop" | "mobile"): Click[] =>
-    withClick.map(({ frame, index }) => {
-      const [x, y] = frame[screen] as number[];
-      const start = index * length;
-      const timing: Timing = {
-        arrive: start + length * 0.2,
-        press: start + length * 0.62,
-        release: start + length * 0.72,
-      };
-      if (index > 0 && !has(index - 1) && withClick[0].index !== index) {
-        timing.showAt = start + length * 0.04;
-      }
-      if (index < lastClick && !has(index + 1)) {
-        timing.hideAt = start + length * 0.8;
-      }
-      return { x, y, ...timing };
-    });
-  return { desktop: build("desktop"), mobile: build("mobile"), length, withClick };
-}
-
-function flow(
-  frames: { desktop: number[] | null; mobile: number[] | null }[],
-  duration: number,
-): FlowMotion {
-  const { desktop, mobile, length } = clicks(frames);
-  const boundaries = frames.slice(1).map((_, index) => (index + 1) * length);
-  return {
-    type: "flow",
-    duration,
-    boundaries,
-    lead: 0.5,
-    cursor: {
-      desktop,
-      mobile,
-      appearAt: Math.max(desktop[0].arrive - 6, 1),
-      hideAt: desktop[desktop.length - 1].release + length * 0.15,
-    },
-  };
-}
 
 export const driverMotion = flow(driver.frames, 18000);
 export const clientMotion = flow(client.frames, 24000);

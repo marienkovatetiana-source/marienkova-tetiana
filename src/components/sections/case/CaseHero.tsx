@@ -34,14 +34,6 @@ export function CaseHero() {
           >
             Visit demo site
           </Button>
-          <Button
-            href="/#work"
-            variant="ghost"
-            size="lg"
-            className="w-full whitespace-nowrap md:w-auto"
-          >
-            All work
-          </Button>
         </div>
       </div>
       <DeviceScene

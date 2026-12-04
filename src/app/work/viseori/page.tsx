@@ -1,7 +1,21 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { CaseContact } from "@/components/sections/case/CaseContact";
+import { ViseoriBody } from "@/components/sections/case/viseori/ViseoriBody";
+import { ViseoriNext, ViseoriNight } from "@/components/sections/case/viseori/ViseoriEnd";
+import { ViseoriHero } from "@/components/sections/case/viseori/ViseoriHero";
 
-// TODO: replace this with the VISEORI case page. The cards already link here,
-// so they start working as soon as the page exists. Until then: the work list.
+export const metadata: Metadata = {
+  title: "VISEORI — case study | Tetiana Marienkova",
+};
+
 export default function ViseoriCase() {
-  redirect("/#work");
+  return (
+    <>
+      <ViseoriHero />
+      <ViseoriBody />
+      <ViseoriNight />
+      <ViseoriNext />
+      <CaseContact />
+    </>
+  );
 }

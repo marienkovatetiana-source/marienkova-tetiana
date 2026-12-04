@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createAnimations } from "./sceneMotion";
 import type { SceneMotion } from "./sceneMotion";
 
@@ -10,6 +10,8 @@ interface SceneImage {
   width: number;
   height: number;
   alt: string;
+  /** A sticky header kept on top of a frame that scrolls. */
+  header?: { src: string; width: number; height: number };
 }
 
 interface DeviceSceneProps {
@@ -42,8 +44,8 @@ function Frames({
   return (
     <>
       {images.map((image, index) => (
+        <Fragment key={image.src}>
         <Image
-          key={image.src}
           src={image.src}
           width={image.width}
           height={image.height}
@@ -51,13 +53,29 @@ function Frames({
           aria-hidden={image.alt ? undefined : true}
           unoptimized
           priority={priority && index === 0}
-          // The first frame sets the size; the others lie on top, hidden.
+          // The first frame sets the size and shows when nothing moves; the
+          // others lie on top, hidden.
           className={
             index === 0 && !fill
               ? "block h-auto w-full"
-              : "absolute inset-0 block h-full w-full object-cover object-top opacity-0"
+              : `absolute inset-0 block h-full w-full object-cover object-top ${
+                  index === 0 ? "" : "opacity-0"
+                }`
           }
         />
+        {image.header ? (
+          <Image
+            src={image.header.src}
+            width={image.header.width}
+            height={image.header.height}
+            alt=""
+            aria-hidden="true"
+            unoptimized
+            data-overlay={index}
+            className="absolute inset-x-0 top-0 block h-auto w-full opacity-0"
+          />
+        ) : null}
+        </Fragment>
       ))}
     </>
   );

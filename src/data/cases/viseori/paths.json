@@ -1,0 +1,432 @@
+{
+ "note": "Frames of each journey. Point = centre of the target, % of the viewport (desktop 1440x900, mobile 375x812); null = no cursor target. hover: the cursor only rests (desktop; a phone has no hover). onHover: a click on a target already hovered. scroll: a tall piece of the page that scrolls under its sticky header (sizes in px). Shot from the live English site, 4 December 2026.",
+ "paths": {
+  "services-path": [
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.6
+   },
+   {
+    "desktop": [
+     72.49,
+     40.4
+    ],
+    "mobile": [
+     50,
+     85.66
+    ],
+    "weight": 1,
+    "onHover": true
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 1.4,
+    "scroll": true,
+    "size": {
+     "desktop": [
+      1440,
+      1440
+     ],
+     "mobile": [
+      750,
+      4674
+     ]
+    },
+    "header": {
+     "desktop": [
+      1440,
+      73
+     ],
+     "mobile": [
+      750,
+      130
+     ]
+    }
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.5
+   },
+   {
+    "desktop": [
+     69.11,
+     41.52
+    ],
+    "mobile": [
+     50,
+     70.45
+    ],
+    "weight": 1,
+    "onHover": true
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 1.2
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 1.8,
+    "scroll": true,
+    "size": {
+     "desktop": [
+      1440,
+      1982
+     ],
+     "mobile": [
+      750,
+      5976
+     ]
+    },
+    "header": {
+     "desktop": [
+      1440,
+      73
+     ],
+     "mobile": [
+      750,
+      130
+     ]
+    }
+   },
+   {
+    "desktop": [
+     50,
+     62.02
+    ],
+    "mobile": [
+     50,
+     60.06
+    ],
+    "weight": 1,
+    "onHover": true
+   },
+   {
+    "desktop": [
+     72.92,
+     25.29
+    ],
+    "mobile": [
+     50,
+     16.23
+    ],
+    "weight": 1,
+    "onHover": true
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.4
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.7
+   },
+   {
+    "desktop": [
+     62.01,
+     84.95
+    ],
+    "mobile": [
+     50,
+     84.95
+    ],
+    "weight": 1,
+    "onHover": true
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 1.4
+   }
+  ],
+  "hero-path": [
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.6
+   },
+   {
+    "desktop": [
+     60.45,
+     52.16
+    ],
+    "mobile": null,
+    "weight": 0.45,
+    "hover": true
+   },
+   {
+    "desktop": [
+     78.22,
+     34.03
+    ],
+    "mobile": null,
+    "weight": 0.45,
+    "hover": true
+   },
+   {
+    "desktop": [
+     72.32,
+     52.2
+    ],
+    "mobile": null,
+    "weight": 0.45,
+    "hover": true
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 11,
+    "scroll": true,
+    "size": {
+     "desktop": [
+      1440,
+      7660
+     ],
+     "mobile": [
+      581,
+      16000
+     ]
+    },
+    "header": {
+     "desktop": [
+      1440,
+      73
+     ],
+     "mobile": [
+      600,
+      104
+     ]
+    },
+    "stops": {
+     "desktop": [
+      0.10029154518950437,
+      0.20393586005830905,
+      0.2708454810495627,
+      0.43746355685131194,
+      0.6119533527696793,
+      0.6960641399416909,
+      0.7986880466472304,
+      0.9065597667638484
+     ],
+     "mobile": [
+      0.09058465414086281,
+      0.22305027815681747,
+      0.2690248766663168,
+      0.42174871418074944,
+      0.5724782197963683,
+      0.6618032958958748,
+      0.7701270074525034,
+      0.8854833630733704
+     ]
+    }
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.3
+   }
+  ],
+  "cases-path": [
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.6
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.9,
+    "scroll": true,
+    "size": {
+     "desktop": [
+      1440,
+      1021
+     ],
+     "mobile": [
+      750,
+      1844
+     ]
+    },
+    "header": {
+     "desktop": [
+      1440,
+      73
+     ],
+     "mobile": [
+      750,
+      130
+     ]
+    }
+   },
+   {
+    "desktop": [
+     22.58,
+     29.95
+    ],
+    "mobile": [
+     45.63,
+     35.05
+    ],
+    "weight": 1,
+    "onHover": true
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.5
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.9,
+    "scroll": true,
+    "size": {
+     "desktop": [
+      1440,
+      941
+     ],
+     "mobile": [
+      750,
+      2762
+     ]
+    },
+    "header": {
+     "desktop": [
+      1440,
+      73
+     ],
+     "mobile": [
+      750,
+      130
+     ]
+    }
+   },
+   {
+    "desktop": [
+     50,
+     75.02
+    ],
+    "mobile": [
+     50,
+     75
+    ],
+    "weight": 1,
+    "onHover": true
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.4
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 2.4,
+    "scroll": true,
+    "size": {
+     "desktop": [
+      1440,
+      1939
+     ],
+     "mobile": [
+      750,
+      4382
+     ]
+    },
+    "header": {
+     "desktop": [
+      1440,
+      73
+     ],
+     "mobile": [
+      750,
+      130
+     ]
+    }
+   },
+   {
+    "desktop": [
+     50,
+     64.98
+    ],
+    "mobile": [
+     50,
+     65.05
+    ],
+    "weight": 1,
+    "onHover": true
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.6
+   },
+   {
+    "desktop": [
+     53.99,
+     4
+    ],
+    "mobile": [
+     89.87,
+     3.94
+    ],
+    "weight": 0.5,
+    "hover": true
+   },
+   {
+    "desktop": [
+     53.99,
+     4
+    ],
+    "mobile": [
+     50,
+     36.47
+    ],
+    "weight": 0.8,
+    "onHover": true
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.5
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 2.2,
+    "scroll": true,
+    "size": {
+     "desktop": [
+      1440,
+      2653
+     ],
+     "mobile": [
+      750,
+      6188
+     ]
+    },
+    "header": {
+     "desktop": [
+      1440,
+      73
+     ],
+     "mobile": [
+      750,
+      130
+     ]
+    }
+   },
+   {
+    "desktop": null,
+    "mobile": null,
+    "weight": 0.6
+   }
+  ]
+ }
+}

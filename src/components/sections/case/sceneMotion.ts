@@ -11,6 +11,8 @@ export interface Click {
   press: number;
   release: number;
   leave?: number;
+  /** The cursor only rests on the target, without pressing. */
+  hover?: boolean;
   /**
    * The cursor is hidden until this time, then fades in beside the target.
    * For a click after a stretch where the page changes without a click.
@@ -35,6 +37,16 @@ export interface FlowMotion {
   boundaries: number[];
   /** The cross-fade starts this many percents before a boundary. */
   lead: number;
+  /** Length of the fade at each boundary, % of the loop. 1 if not given. */
+  fades?: number[];
+  /** Frames that are tall pieces of a page and scroll between two times. */
+  scrolls?: {
+    index: number;
+    from: number;
+    to: number;
+    /** Short breaths on the way, as parts (0–1) of the distance. */
+    stops?: { desktop: number[]; mobile: number[] };
+  }[];
   cursor: {
     desktop: Click[];
     mobile: Click[];
@@ -79,11 +91,12 @@ function scrollKeyframes(
   return frames;
 }
 
+// A frame fades in on top of the one before, which stays opaque under it until
+// the fade is over: the screen never shows through, so nothing blinks.
 function frameKeyframes(
   index: number,
   count: number,
-  boundaries: number[],
-  lead: number,
+  { boundaries, lead, fades }: FlowMotion,
 ): Keyframe[] {
   const points: [number, number][] = [];
   const first = index === 0;
@@ -91,11 +104,11 @@ function frameKeyframes(
   points.push([0, first ? 1 : 0]);
   if (!first) {
     const start = boundaries[index - 1] - lead;
-    points.push([start, 0], [start + 1, 1]);
+    points.push([start, 0], [start + (fades?.[index - 1] ?? 1), 1]);
   }
   if (!last) {
-    const start = boundaries[index] - lead;
-    points.push([start, 1], [start + 1, 0]);
+    const end = boundaries[index] - lead + (fades?.[index] ?? 1);
+    points.push([end, 1], [end + 0.01, 0]);
   }
   points.push([100, last ? 1 : 0]);
   return points.map(([time, opacity]) => ({ offset: time / 100, opacity }));
@@ -127,7 +140,7 @@ function cursorKeyframes(
   const startY = first.y + 12;
   const frames: Keyframe[] = [
     at(0, startX, startY, 1, 0),
-    at(appearAt, startX, startY, 1, 1),
+    at(appearAt, startX, startY, 1, first.showAt === undefined ? 1 : 0),
   ];
   const fade = 1.2;
   for (const click of clicks) {
@@ -138,7 +151,7 @@ function cursorKeyframes(
     frames.push(at(click.arrive, click.x, click.y, 1, 1));
     if (click.hold !== undefined)
       frames.push(at(click.hold, click.x, click.y, 1, 1));
-    frames.push(at(click.press, click.x, click.y, 0.75, 1));
+    frames.push(at(click.press, click.x, click.y, click.hover ? 1 : 0.75, 1));
     frames.push(at(click.release, click.x, click.y, 1, 1));
     if (click.leave !== undefined)
       frames.push(at(click.leave, click.x, click.y, 1, 1));
@@ -168,7 +181,9 @@ export function createAnimations(
   for (const name of screens) {
     const screen = figure.querySelector<HTMLElement>(`[data-screen="${name}"]`);
     if (!screen) continue;
-    const images = Array.from(screen.querySelectorAll<HTMLElement>("img"));
+    const images = Array.from(
+      screen.querySelectorAll<HTMLElement>("img:not([data-overlay])"),
+    );
 
     if (motion.type === "scroll") {
       const image = images[0];
@@ -183,12 +198,7 @@ export function createAnimations(
       images.forEach((image, index) => {
         animations.push(
           image.animate(
-            frameKeyframes(
-              index,
-              images.length,
-              motion.boundaries,
-              motion.lead,
-            ),
+            frameKeyframes(index, images.length, motion),
             {
               duration: motion.duration,
               iterations: Infinity,
@@ -197,8 +207,43 @@ export function createAnimations(
           ),
         );
       });
+      // A sticky header lies on a scrolling frame and fades with it.
+      screen
+        .querySelectorAll<HTMLElement>("img[data-overlay]")
+        .forEach((overlay) => {
+          animations.push(
+            overlay.animate(
+              frameKeyframes(Number(overlay.dataset.overlay), images.length, motion),
+              { duration: motion.duration, iterations: Infinity },
+            ),
+          );
+        });
+      for (const scroll of motion.scrolls ?? []) {
+        const image = images[scroll.index];
+        if (!image) continue;
+        const targets = [...(scroll.stops?.[name] ?? []), 1];
+        const step = (scroll.to - scroll.from) / targets.length;
+        const breath = targets.length > 1 ? step * 0.2 : 0;
+        const at = (time: number, part: number): Keyframe => ({
+          offset: time / 100,
+          objectPosition: `50% ${part * 100}%`,
+          easing: "ease-in-out",
+        });
+        const keyframes = [at(0, 0), at(scroll.from, 0)];
+        targets.forEach((part, order) => {
+          const arrive = scroll.from + step * (order + 1);
+          keyframes.push(at(arrive - breath, part), at(arrive, part));
+        });
+        keyframes.push(at(100, 1));
+        animations.push(
+          image.animate(keyframes, {
+            duration: motion.duration,
+            iterations: Infinity,
+          }),
+        );
+      }
       const cursor = screen.querySelector<HTMLElement>("[data-cursor]");
-      if (cursor) {
+      if (cursor && motion.cursor[name].length) {
         animations.push(
           cursor.animate(
             cursorKeyframes(

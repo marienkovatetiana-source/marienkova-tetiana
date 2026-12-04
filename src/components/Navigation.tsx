@@ -10,13 +10,13 @@ export interface NavigationItem {
   id: string;
   /** Текст пункту. */
   label: string;
-  /** Адреса сторінки або якір (`/#work`), куди веде пункт. */
+  /** Адреса сторінки або якір (`/#contact`), куди веде пункт. */
   href: string;
 }
 
 export interface NavigationProps {
   /**
-   * Пункти меню. За замовчуванням: Work, About (веде на сторінку `/about`), Contact (на `/contact`).
+   * Пункти меню. За замовчуванням: Work (веде на сторінку `/work`), About (на `/about`), Contact (на `/contact`).
    */
   items?: NavigationItem[];
   /**
@@ -33,7 +33,7 @@ export interface NavigationProps {
 }
 
 const defaultItems: NavigationItem[] = [
-  { id: "work", label: "Work", href: "/#work" },
+  { id: "work", label: "Work", href: "/work" },
   { id: "about", label: "About", href: "/about" },
   { id: "contact", label: "Contact", href: "/contact" },
 ];

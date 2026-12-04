@@ -40,7 +40,7 @@ export function OkvadaNext() {
         <div id="case-next-title">
           <Badge as="h2">Next project</Badge>
         </div>
-        <Button href="/#work" variant="secondary" className="w-full md:w-auto">
+        <Button href="/work" variant="secondary" className="w-full md:w-auto">
           All work
         </Button>
       </Reveal>
