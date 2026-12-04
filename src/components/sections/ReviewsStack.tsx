@@ -9,7 +9,7 @@ import { StackCounter } from "@/components/StackCounter";
 import { linkedinRecommendationsHref } from "./links";
 import { Reveal } from "./Reveal";
 
-// Real reviews, approved by the business owners. Keep the wording as it is.
+// Real reviews, approved by the business owners and quoted as written.
 const reviews = [
   {
     quote: [
@@ -30,8 +30,7 @@ const reviews = [
       "Unfortunately, because of a move, I had to close the salon in Antwerp. I'm now getting a new studio ready in Germany, and this project will be really useful. The layout is beautiful and every detail is thought through, so I can rebuild it under a new name and launch it again.",
     ].join("\n\n"),
     name: "Vesta",
-    highlight:
-      "The layout is beautiful and every detail is thought through.",
+    highlight: "The layout is beautiful and every detail is thought through.",
     role: "Owner of Plantin Beauty Studio",
   },
   {
@@ -129,7 +128,10 @@ export function ReviewsStack() {
           </div>
         </div>
       </div>
-      <ol ref={listRef} className="flex w-full flex-col gap-6 md:gap-8 lg:w-2/3">
+      <ol
+        ref={listRef}
+        className="flex w-full flex-col gap-6 md:gap-8 lg:w-2/3"
+      >
         {reviews.map((review, index) => (
           <li
             key={review.name}
@@ -164,7 +166,12 @@ export function ReviewsStack() {
                 </p>
                 {/* `Button` has its own wrapper, so the position is set here. */}
                 <div className="mt-auto flex w-full flex-col md:w-auto">
-                  <Button href="#contact" variant="secondary" arrow className="w-full md:w-auto">
+                  <Button
+                    href="#contact"
+                    variant="secondary"
+                    arrow
+                    className="w-full md:w-auto"
+                  >
                     Let&apos;s work together
                   </Button>
                 </div>

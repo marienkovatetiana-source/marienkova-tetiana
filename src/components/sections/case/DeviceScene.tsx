@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { createAnimations } from "./sceneMotion";
 import type { SceneMotion } from "./sceneMotion";
 
@@ -45,36 +51,36 @@ function Frames({
     <>
       {images.map((image, index) => (
         <Fragment key={image.src}>
-        <Image
-          src={image.src}
-          width={image.width}
-          height={image.height}
-          alt={image.alt}
-          aria-hidden={image.alt ? undefined : true}
-          unoptimized
-          priority={priority && index === 0}
-          // The first frame sets the size and shows when nothing moves; the
-          // others lie on top, hidden.
-          className={
-            index === 0 && !fill
-              ? "block h-auto w-full"
-              : `absolute inset-0 block h-full w-full object-cover object-top ${
-                  index === 0 ? "" : "opacity-0"
-                }`
-          }
-        />
-        {image.header ? (
           <Image
-            src={image.header.src}
-            width={image.header.width}
-            height={image.header.height}
-            alt=""
-            aria-hidden="true"
+            src={image.src}
+            width={image.width}
+            height={image.height}
+            alt={image.alt}
+            aria-hidden={image.alt ? undefined : true}
             unoptimized
-            data-overlay={index}
-            className="absolute inset-x-0 top-0 block h-auto w-full opacity-0"
+            priority={priority && index === 0}
+            // The first frame sets the size and shows when nothing moves; the
+            // others lie on top, hidden.
+            className={
+              index === 0 && !fill
+                ? "block h-auto w-full"
+                : `absolute inset-0 block h-full w-full object-cover object-top ${
+                    index === 0 ? "" : "opacity-0"
+                  }`
+            }
           />
-        ) : null}
+          {image.header ? (
+            <Image
+              src={image.header.src}
+              width={image.header.width}
+              height={image.header.height}
+              alt=""
+              aria-hidden="true"
+              unoptimized
+              data-overlay={index}
+              className="absolute inset-x-0 top-0 block h-auto w-full opacity-0"
+            />
+          ) : null}
         </Fragment>
       ))}
     </>

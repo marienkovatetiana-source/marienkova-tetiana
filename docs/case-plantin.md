@@ -25,7 +25,7 @@ Nav → Hero (Badge, H1, рядок, Visit live site; ноутбук і теле
 - 04 Decisions — 3 рішення «що обрала і чому» + «Checked before any UI» (див. «Версія 3»).
 - 05 Solution — сцени «Choosing a treatment» і «Buying the online course».
 - 06 UI Kit & accessibility — 6 кольорів, 2 шрифти (Anonymous Pro + Inter), кнопки primary/secondary у 5 станах, поле форми у 5 станах, рядок-підказка default/hover, коротка Accessibility.
-→ Night block з цитатою → Next project (OKVADA, Work in progress) + All work → Contact → Footer.
+→ Night block з цитатою → Next project (OKVADA) + All work → Contact → Footer.
 Поява блоків при скролі — CSS scroll-driven animation (працює в Chrome; в Safari блоки просто видно).
 
 ## Рішення по ходу роботи

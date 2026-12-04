@@ -56,7 +56,9 @@ export function DisclosureRow({
             if (!disabled) setOpen((value) => !value);
           }}
           className={`group flex w-full items-center gap-4 py-4 text-left outline-ink focus-visible:outline-2 focus-visible:outline-offset-2 ${
-            disabled ? "cursor-not-allowed text-ink-muted" : "cursor-pointer text-ink"
+            disabled
+              ? "cursor-not-allowed text-ink-muted"
+              : "cursor-pointer text-ink"
           }`}
         >
           <span
@@ -67,7 +69,9 @@ export function DisclosureRow({
             {title}
           </span>
           {meta ? (
-            <span className="font-text text-caption text-ink-muted">{meta}</span>
+            <span className="font-text text-caption text-ink-muted">
+              {meta}
+            </span>
           ) : null}
           <span
             aria-hidden="true"

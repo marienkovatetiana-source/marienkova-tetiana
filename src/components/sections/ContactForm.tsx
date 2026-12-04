@@ -40,7 +40,10 @@ async function send(
 }
 
 export function ContactForm() {
-  const [state, formAction, pending] = useActionState(send, initialContactState);
+  const [state, formAction, pending] = useActionState(
+    send,
+    initialContactState,
+  );
   // Controlled fields: React 19 resets uncontrolled ones after every action.
   const [values, setValues] = useState(state.values);
   const summaryRef = useRef<HTMLDivElement>(null);

@@ -23,7 +23,9 @@ export function ServiceCell({
 }: ServiceCellProps) {
   return (
     <div className="flex h-full flex-col gap-3 bg-canvas p-6">
-      <p className="font-display text-label uppercase text-ink-muted">{label}</p>
+      <p className="font-display text-label uppercase text-ink-muted">
+        {label}
+      </p>
       <h3 className="font-display text-heading text-ink">{title}</h3>
       <p className="font-text text-body text-ink-muted">{description}</p>
       {tags ? (

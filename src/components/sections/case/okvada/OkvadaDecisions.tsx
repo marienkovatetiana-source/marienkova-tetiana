@@ -44,8 +44,7 @@ const checks = [
   {
     label: "Changed",
     title: "Visa became its own section",
-    description:
-      "Shorter wording, and short steps that catch the eye.",
+    description: "Shorter wording, and short steps that catch the eye.",
   },
 ];
 

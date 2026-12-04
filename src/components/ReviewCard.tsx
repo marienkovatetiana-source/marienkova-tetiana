@@ -46,7 +46,11 @@ export function ReviewCard({
 
   function toggle() {
     // After closing a long text the top of the card can be above the screen.
-    if (open && cardRef.current && cardRef.current.getBoundingClientRect().top < 0) {
+    if (
+      open &&
+      cardRef.current &&
+      cardRef.current.getBoundingClientRect().top < 0
+    ) {
       requestAnimationFrame(() => cardRef.current?.scrollIntoView());
     }
     setOpen(!open);

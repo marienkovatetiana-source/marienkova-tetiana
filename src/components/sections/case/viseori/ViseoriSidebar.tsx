@@ -11,10 +11,13 @@ const facts = [
   { term: "Role", value: "UX/UI design, front-end" },
   { term: "Platform", value: "Responsive website" },
   { term: "Languages", value: "English, Russian; Ukrainian in progress" },
-  { term: "Deliverables", value: "Multi-page website, UI Kit, tokens, online demo" },
+  {
+    term: "Deliverables",
+    value: "Multi-page website, UI Kit, tokens, online demo",
+  },
 ];
 
-export const viseoriContents = [
+const viseoriContents = [
   { id: "overview", label: "Overview" },
   { id: "challenge", label: "Challenge" },
   { id: "process", label: "Process" },

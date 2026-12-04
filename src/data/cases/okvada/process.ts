@@ -1,5 +1,4 @@
-// Process steps of the OKVADA case. Texts are mine; images are frames from the
-// Figma file, copied to public/cases/okvada. The code sample shows OKVADA's own
+// Process steps of the OKVADA case. Images are frames from the Figma file, copied to public/cases/okvada. The code sample shows OKVADA's own
 // tokens: content of the case, not our tokens.
 export const processSteps = [
   {

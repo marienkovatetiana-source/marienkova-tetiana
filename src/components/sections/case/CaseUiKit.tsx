@@ -1,9 +1,9 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { Badge } from "@/components/Badge";
 import { plantinColors, plantinImages } from "@/data/cases/plantin/uikit";
 import { Reveal } from "../Reveal";
 import { CaseCells } from "./CaseCells";
+import { KitCard } from "./KitCard";
 
 const accessibility = [
   {
@@ -31,25 +31,6 @@ const accessibility = [
       "A red border and a text message under the field, so colour is not the only signal. The field is marked invalid for screen readers.",
   },
 ];
-
-function KitCard({
-  label,
-  children,
-  wide = false,
-}: {
-  label: string;
-  children: ReactNode;
-  wide?: boolean;
-}) {
-  return (
-    <Reveal className={`h-full ${wide ? "md:col-span-2" : ""}`}>
-      <div className="flex h-full flex-col gap-4 rounded-card border border-line p-6">
-        <p className="font-display text-label text-ink-muted">{label}</p>
-        {children}
-      </div>
-    </Reveal>
-  );
-}
 
 export function CaseUiKit() {
   return (
@@ -141,8 +122,8 @@ export function CaseUiKit() {
             />
           </div>
           <p className="font-text text-caption text-ink-muted">
-            Default, focus, filled, error, disabled. On the demo site the
-            border also darkens on hover.
+            Default, focus, filled, error, disabled. On the demo site the border
+            also darkens on hover.
           </p>
         </KitCard>
       </div>

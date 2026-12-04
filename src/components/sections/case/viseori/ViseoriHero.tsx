@@ -18,8 +18,8 @@ export function ViseoriHero() {
             VISEORI
           </h1>
           <p className="font-text text-body text-ink-muted md:text-lead">
-            A website for a digital agency that brings six service areas,
-            their prices and case studies into one clear structure.
+            A website for a digital agency that brings six service areas, their
+            prices and case studies into one clear structure.
           </p>
         </div>
         <div className="flex w-full flex-none flex-col gap-3 md:w-auto md:flex-row md:items-center">

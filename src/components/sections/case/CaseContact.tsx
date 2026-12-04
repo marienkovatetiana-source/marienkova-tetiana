@@ -13,7 +13,10 @@ export function CaseContact() {
             I&apos;ll reply within 24 hours.
           </p>
         </div>
-        <Button href="/#contact" className="w-full flex-none whitespace-nowrap lg:w-auto">
+        <Button
+          href="/#contact"
+          className="w-full flex-none whitespace-nowrap lg:w-auto"
+        >
           Contact me about a role
         </Button>
       </Reveal>

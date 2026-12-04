@@ -17,7 +17,7 @@ const facts = [
   },
 ];
 
-export const okvadaContents = [
+const okvadaContents = [
   { id: "overview", label: "Overview" },
   { id: "challenge", label: "Challenge" },
   { id: "process", label: "Process" },

@@ -75,7 +75,11 @@ export const scenes = [
     title: "From a service to a request",
     caption:
       "On Services a visitor picks Google Ads, opens an offer to see what is included and goes on to the packages. Choose Business leads to the form; a filled request ends on a thank-you page. The demo sends nothing.",
-    ...path("services-path", "Services page: directions and their offers", 21000),
+    ...path(
+      "services-path",
+      "Services page: directions and their offers",
+      21000,
+    ),
   },
   {
     title: "Case studies, then the team",

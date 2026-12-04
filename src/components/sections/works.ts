@@ -4,7 +4,7 @@ import okvada from "@/assets/okvada-cover.jpg";
 import plantin from "@/assets/plantin-cover.jpg";
 import viseori from "@/assets/viseori-cover.jpg";
 export const works: {
-  href?: string;
+  href: string;
   title: string;
   description: string;
   cover: StaticImageData;

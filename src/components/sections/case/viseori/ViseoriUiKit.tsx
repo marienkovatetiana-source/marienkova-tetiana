@@ -60,7 +60,8 @@ export function ViseoriUiKit() {
           The key pieces
         </h2>
         <p className="max-w-prose font-text text-body text-ink md:text-lead">
-          Eight colour tokens, two typefaces, buttons and the request form with their states.
+          Eight colour tokens, two typefaces, buttons and the request form with
+          their states.
         </p>
       </Reveal>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

@@ -58,7 +58,8 @@ const meta = {
   args: {
     title: "Web and UI/UX design",
     meta: "1 year",
-    children: "Multi-page websites from scratch for companies that had no site.",
+    children:
+      "Multi-page websites from scratch for companies that had no site.",
     defaultOpen: false,
     disabled: false,
     disabledReason: "Details are coming soon.",

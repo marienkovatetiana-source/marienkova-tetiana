@@ -5,7 +5,12 @@ import { works } from "./works";
 export function AllWorkSection() {
   return (
     <section id="all-work" className="py-8 md:py-section">
-      <WorkStack works={works} label="All projects" headingAs="h1" fan={false} />
+      <WorkStack
+        works={works}
+        label="All projects"
+        headingAs="h1"
+        fan={false}
+      />
     </section>
   );
 }

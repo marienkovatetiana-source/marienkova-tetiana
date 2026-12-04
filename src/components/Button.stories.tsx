@@ -58,12 +58,18 @@ import { Button } from "@/components/Button";
     },
   },
   argTypes: {
-    variant: { control: "select", options: ["primary", "secondary", "ghost", "soft"] },
+    variant: {
+      control: "select",
+      options: ["primary", "secondary", "ghost", "soft"],
+    },
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
     arrow: { control: "boolean" },
-    href: { control: "text", description: "Порожнє значення: кнопка; з адресою: посилання." },
+    href: {
+      control: "text",
+      description: "Порожнє значення: кнопка; з адресою: посилання.",
+    },
   },
   args: {
     children: "View work",

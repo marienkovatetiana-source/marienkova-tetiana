@@ -36,7 +36,10 @@ export function GridField() {
       const ratio = window.devicePixelRatio;
       const width = canvas!.clientWidth;
       const height = canvas!.clientHeight;
-      if (canvas!.width !== width * ratio || canvas!.height !== height * ratio) {
+      if (
+        canvas!.width !== width * ratio ||
+        canvas!.height !== height * ratio
+      ) {
         canvas!.width = width * ratio;
         canvas!.height = height * ratio;
       }
@@ -68,7 +71,8 @@ export function GridField() {
       const style = getComputedStyle(page);
       const box = canvas!.getBoundingClientRect();
       const left =
-        page.getBoundingClientRect().left - box.left +
+        page.getBoundingClientRect().left -
+        box.left +
         parseFloat(style.paddingLeft);
       const inner =
         page.clientWidth -

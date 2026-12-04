@@ -25,7 +25,10 @@ const photos = [
 
 export function AboutLifeSection() {
   return (
-    <section id="life" className="flex scroll-mt-section flex-col gap-6 pb-section">
+    <section
+      id="life"
+      className="flex scroll-mt-section flex-col gap-6 pb-section"
+    >
       <Reveal className="flex flex-col gap-6">
         <Badge as="h2">Beyond the screen</Badge>
       </Reveal>
