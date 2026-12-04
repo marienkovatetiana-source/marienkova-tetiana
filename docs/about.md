@@ -6,7 +6,7 @@
 
 Оновлено 2 грудня 2026 за зауваженнями до портфоліо: біо, третя картка «Working with me», досвід таймлайном, англійська B2.
 
-Порядок секцій: top → life → how → experience (із закликом `next` поруч).
+Порядок секцій: top → life → how → experience (із закликом `next` унизу).
 
 Головний читач — рекрутер. Біо й увесь текст від першої особи, звертання «you». Без шкал і переліків навичок; без слів unique, innovative, creative, key, passion, без «not only…, but also…» і переліків із трьох прикметників.
 
@@ -49,20 +49,25 @@
 - 375: одна колонка. 768: дві колонки, третя картка на всю ширину. 1024 і 1440: три в ряд.
 
 ## 4. Досвід — `experience`
-- Компоненти: `Badge as="h2"`, список `ServiceCell` в одній рамці (таймлайн, новіше зверху).
-- Назва: «Experience».
-- Під списком кнопка `Button variant="secondary"` «Download resume (PDF)»: завантажує `public/Tetiana_Marienkova_UI_UX_Designer.pdf` (резюме під ATS, з телефоном; згода Тетяни, 4 грудня 2026). 375 — на всю ширину, від `md` — за шириною тексту.
-- Записи (мітка · назва · опис):
-  - «February 2026 – now» · «UX/UI Designer, VISEORI» · «Digital agency. I design interfaces and built the company's website.»
-  - «April 2022 – January 2026» · «Salon Administrator and Content Creator, PNS Belgium» · «For the company's beauty salon: client reception and bookings, photo and video content planning and creation, social media and ad banners. For its logistics company: brand visuals, ad creatives, Google banners and print design.» (PNS Belgium має салон краси й логістичну компанію; адміністрування й соцмережі — лише для салону, для логістики — лише креативи; сайтів там не робила)
-  - «Education» · «UI/UX Design» · «GoIT»
-  - «Education» · «Full Stack Development» · «GoIT» (два курси окремо; «зараз навчаюсь» не пишемо)
-  - OKVADA і Plantin у досвіді не показуємо: це проєкти, а не місця роботи (рішення Тетяни, 3 грудня 2026).
+Переписано 4 грудня 2026 (прохання Тетяни): дуже стисла версія резюме, щоб рекрутер захотів відкрити PDF. Тексти — чернетка, ще не затверджені.
+- Компоненти: `Badge`, h2, `Button size="lg" arrow`, дві сітки `ServiceCell` у рамках.
+- Badge: «Experience». h2: «My resume in short».
+- Кнопка «Download resume (PDF)» стоїть угорі секції (сюди веде Resume у шапці): завантажує `public/Tetiana_Marienkova_UI_UX_Designer.pdf` (резюме під ATS, з телефоном; згода Тетяни, 4 грудня 2026). 375 — під заголовком на всю ширину; від `md` — праворуч від заголовка.
+- Блок навичок стоїть на темній плашці (`surface-night`, `rounded-card`), як послуги на головній, щоб сторінка не була суцільно світлою (4 грудня 2026).
+- Навички (мітка · назва · опис · теги):
+  - «UX» · «From research to prototype» · «I find out what people need before I draw screens.» · User Interviews, Usability Testing, User Flows, Prototyping
+  - «UI» · «Design systems» · «Consistent interfaces for every screen size.» · Figma, UI Kits, Design Tokens, WCAG AA
+  - «Front-end» · «Design I can build» · «I code my designs and work closely with developers.» · HTML, CSS, JavaScript, AI-assisted Design
+- Досвід і освіта (мітка · назва · опис):
+  - «February 2026 – now» · «UX/UI Designer, VISEORI» · «Main designer at a digital agency: websites for clients, ad creatives and handoff to developers.» (фрази про власний сайт VISEORI немає: він ще не дороблений)
+  - «April 2022 – January 2026» · «Salon Administrator and Content Creator, PNS Belgium» · «Client service and bookings at a beauty salon; content and ad creatives for the salon and a logistics company.» (адміністрування — лише для салону, для логістики — лише креативи; сайтів там не робила)
+  - «Education · GoIT» · «UX/UI Engineering with AI» · «2026–2027. Also Full Stack Development (2026–2027) and UI/UX Design (2026).»
   - «Languages» · «English: Upper-Intermediate (B2)» · «Ukrainian and Russian are native.»
-- 375: одна колонка. 768, 1024 і 1440: список ліворуч (половина ширини), праворуч заклик (розділ 5).
+  - OKVADA і Plantin у досвіді не показуємо: це проєкти, а не місця роботи (рішення Тетяни, 3 грудня 2026).
+- 375: усе в одну колонку. 768: навички в одну колонку, досвід і освіта у дві. 1024 і 1440: навички в три, досвід у дві.
 
 ## 5. Заклик — `next`
 - Компоненти: `StackCard tone="accent"`, `Button variant="secondary"`.
 - Речення: «I'd love to hear about the role or project you have in mind.»
 - Кнопка: «Get in touch» → сторінка «Контакти» (`/contact`).
-- 375: під досвідом, кнопка на всю ширину. 768, 1024 і 1440: картка праворуч від досвіду, за висотою вмісту, кнопка за шириною тексту.
+- Стоїть під досвідом на всю ширину. 375: кнопка на всю ширину; від `md` — за шириною тексту.

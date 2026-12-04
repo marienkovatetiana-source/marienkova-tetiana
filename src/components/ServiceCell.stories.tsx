@@ -38,7 +38,7 @@ const meta = {
 
 **Як брати в код**
 \`\`\`tsx
-<ServiceCell label="Design" title="UI/UX design" description="Interfaces built around a clear user path." tags={["Figma", "Photoshop"]} />
+<ServiceCell label="Design" title="UI/UX design" description="Interfaces built around a clear user path." tags={["Figma", "Storybook"]} />
 \`\`\`
 `,
       },
@@ -54,7 +54,7 @@ const meta = {
     label: "Design",
     title: "UI/UX design",
     description: "Interfaces built around a clear user path.",
-    tags: ["Figma", "Photoshop"],
+    tags: ["Figma", "Storybook"],
   },
 } satisfies Meta<typeof ServiceCell>;
 

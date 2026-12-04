@@ -15,7 +15,14 @@ const services = [
     title: "UI design and design systems",
     description:
       "Interfaces for every screen size, with components and tokens in Figma.",
-    tags: ["Figma", "Photoshop", "Illustrator", "Storybook", "Claude AI"],
+    tags: [
+      "Figma",
+      "Auto Layout",
+      "UI Kits",
+      "Design Tokens",
+      "Storybook",
+      "Claude AI",
+    ],
   },
   {
     label: "BUILD",

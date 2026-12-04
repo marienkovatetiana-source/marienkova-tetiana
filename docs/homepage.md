@@ -38,7 +38,7 @@
 | Мітка | Назва | Опис | Теги |
 |---|---|---|---|
 | RESEARCH | Research and UX | UX audit, user flows and clickable prototypes before visual design. | Figma · FigJam · Interviews · Wireframes · Usability testing |
-| DESIGN | UI design and design systems | Interfaces for every screen size, with components and tokens in Figma. | Figma · Photoshop · Illustrator · Storybook · Claude AI |
+| DESIGN | UI design and design systems | Interfaces for every screen size, with components and tokens in Figma. | Figma · Auto Layout · UI Kits · Design Tokens · Storybook · Claude AI |
 | BUILD | Websites and landing pages | From brief to launch. | HTML5 · CSS3 · JavaScript · Vite · GitHub · Vercel |
 
 - 375 і 768: одна колонка.
