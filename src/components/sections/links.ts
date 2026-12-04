@@ -1,5 +1,8 @@
-// TODO: replace "#" with the real resume (PDF) once it is ready.
-export const resumeHref = "#";
+// The header "Resume" button leads to the experience on the About page.
+
+// The resume for applicant tracking systems, offered in that section.
+export const resumeFileHref = "/Tetiana_Marienkova_UI_UX_Designer.pdf";
+export const experienceHref = "/about#experience";
 
 export const contactEmail = "marienkovatetiana@gmail.com";
 export const emailHref = `mailto:${contactEmail}`;

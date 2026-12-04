@@ -1,7 +1,7 @@
 # portfolio-system
 
 Portfolio website of Tetiana Marienkova, built on its own design system.
-Live: https://marienkova-tetiana.vercel.app
+Live: https://www.bytetiana.com
 
 Next.js (App Router), TypeScript, Tailwind CSS v4, Storybook.
 

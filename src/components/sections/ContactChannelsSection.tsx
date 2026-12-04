@@ -5,7 +5,6 @@ import {
   emailHref,
   githubHref,
   linkedinHref,
-  resumeHref,
   telegramHref,
 } from "./links";
 import { Reveal } from "./Reveal";
@@ -45,11 +44,6 @@ export function ContactChannelsSection() {
               </Button>
             </li>
           ))}
-          <li>
-            <Button href={resumeHref} variant="ghost">
-              Resume (PDF)
-            </Button>
-          </li>
         </ul>
       </Reveal>
     </section>

@@ -5,7 +5,7 @@ import avatar from "@/assets/avatar.jpg";
 import { Button } from "@/components/Button";
 import { Header } from "@/components/Header";
 import { currentPath } from "@/components/Navigation";
-import { resumeHref } from "./links";
+import { experienceHref } from "./links";
 
 export function NavSection() {
   // The menu is the same everywhere; on a case page Work stays the current section.
@@ -18,8 +18,8 @@ export function NavSection() {
       avatar={avatar}
       navActiveId={onCasePage ? "work" : undefined}
       actions={
-        <Button href={resumeHref} variant="soft">
-          Resume (PDF)
+        <Button href={experienceHref} variant="soft">
+          Resume
         </Button>
       }
     />
