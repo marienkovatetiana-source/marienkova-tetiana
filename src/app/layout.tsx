@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { GridField } from "@/components/sections/GridField";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "Tetiana Marienkova" },
   title: "Tetiana Marienkova — UI/UX Designer & Web Developer",
   description:
-    "I design and build websites for companies and entrepreneurs, so their services are easy to understand, find and choose online.",
+    "UI/UX designer and web developer in Lithuania. I design and code websites with a clear user path, from research to live front-end.",
 };
 
 export default function RootLayout({
@@ -28,6 +29,7 @@ export default function RootLayout({
           <main className="mx-auto max-w-page px-4 md:px-8">{children}</main>
           <FooterSection />
         </div>
+        <Analytics />
       </body>
     </html>
   );
