@@ -13,7 +13,9 @@ export interface WorkCardProps {
    */
   description: string;
   /**
-   * Обкладинка. Імпортуй картинку з теки `assets`, не з `public`.
+   * Обкладинка. Картинка дизайну: імпорт з теки `assets`. Обкладинка кейсу з
+   * адмінки: об'єкт `{ src, width, height }` з реальними розмірами файла в
+   * `public/images/work/`.
    */
   cover: StaticImageData;
   /**
@@ -22,6 +24,14 @@ export interface WorkCardProps {
    * @default ""
    */
   coverAlt?: string;
+  /**
+   * Роль у проєкті. Показується внизу картки разом із роком.
+   */
+  role?: string;
+  /**
+   * Рік проєкту. Показується внизу картки разом із роллю.
+   */
+  year?: number;
   /**
    * Куди веде картка (сторінка кейсу).
    */
@@ -83,7 +93,10 @@ export function WorkCard({
   layout = "stacked",
   tone = "surface",
   tags = [],
+  role,
+  year,
 }: WorkCardProps) {
+  const meta = [role, year].filter(Boolean).join(" · ");
   if (layout === "sheet" || layout === "sheet-wide") {
     const side = layout === "sheet-wide";
     const dark = tone === "ink";
@@ -116,7 +129,7 @@ export function WorkCard({
                   : "contents"
               }
             >
-              <h3 className="pr-8 font-display text-heading md:text-display">
+              <h3 className="pr-8 font-display text-heading md:text-section">
                 {title}
               </h3>
               <p className={`font-text text-body ${muted}`}>{description}</p>
@@ -139,6 +152,11 @@ export function WorkCard({
                   <Arrow />
                 </span>
               </div>
+              {meta ? (
+                <p className={`order-last font-text text-label ${muted}`}>
+                  {meta}
+                </p>
+              ) : null}
             </div>
             {/* The side cover stays clear of the folded corner. */}
             <div className={side ? "lg:w-1/2 lg:pt-6" : ""}>
@@ -195,6 +213,9 @@ export function WorkCard({
           {title}
         </h3>
         <p className="font-text text-body text-ink-muted">{description}</p>
+        {meta ? (
+          <p className="font-text text-label text-ink-muted">{meta}</p>
+        ) : null}
       </div>
     </Link>
   );

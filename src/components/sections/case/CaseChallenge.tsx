@@ -13,13 +13,13 @@ const offsets = [
   "md:pt-8",
 ];
 
-export function CaseChallenge({ title, problems }: CaseStudy["challenge"]) {
+export function CaseChallenge({ problems }: CaseStudy["challenge"]) {
   return (
     <article id="challenge" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
         <Badge>02 · Challenge</Badge>
         <h2 className="font-display text-section text-ink md:text-display">
-          {title}
+          What the site had to get right
         </h2>
       </Reveal>
       <ol className="flex flex-col gap-6 md:gap-0">

@@ -24,10 +24,11 @@
 
 ## 2. Обрані роботи — `work` (картки-«аркуші», як у hereisramy.com)
 - Зміст: Badge «Selected work»; заголовок h2 «From problem to website»; три картки; кнопка «All work» → `/work`.
-  - OKVADA — «Corporate website for a transport company»; теги: Corporate website · Careers page · SEO.
-  - VISEORI — «Project for a digital agency»; теги: Digital agency · Lead generation.
-  - Plantin Beauty Studio — «Multi-page website for a nail studio»; теги: Online booking · FAQ.
-- Картка: великий заголовок (назва кейсу), рядок опису, теги-пігулки внизу, загнутий кут угорі праворуч (як аркуш паперу). Фон карток по черзі з палітри: `surface`, `accent`, `ink` (на `ink` текст `canvas`, теги з контуром). Нових кольорів не вводити. Картки з обкладинками (рішення Тетяни).
+  - Дані карток беруться із записів Keystatic (`src/content/work/`), перші три за полем «Порядок»; читає `src/lib/work.ts` (14 грудня 2026).
+  - «Website design and build for a freight company» (OKVADA) — «Wins client trust and recruits drivers on one site»; теги: Logistics · Responsive · SEO.
+  - «Website design and build for a digital agency» (VISEORI) — «Six services, prices and cases in one clear structure»; теги: Digital agency · Responsive.
+  - «Website design and build for a beauty studio» (Plantin Beauty Studio) — «Clients choose a treatment, see the price and book online»; теги: Beauty · Responsive.
+- Картка: назва кейсу (на `md` `text-section`), рядок опису, обкладинка, теги-пігулки внизу, під ними роль і рік дрібним сірим рядком («UX/UI designer, front-end developer · 2026»), загнутий кут угорі праворуч (як аркуш паперу). Та сама повна картка на головній і на `/work`. Фон карток по черзі з палітри: `surface`, `accent`, `ink`; рахується за місцем у списку, не полем (на `ink` текст `canvas`, теги з контуром). Нових кольорів не вводити. Обкладинки: OKVADA — перший екран демо-сайту (шапка обрізана), VISEORI — перший екран головної, Plantin — блок «What we do best» (рішення Тетяни, 14 грудня 2026).
 - Наведення: стрілка повертається на 45° (як зараз у WorkCard), картка трохи піднімається. Поява при скролі (від 1024, як «Decisions behind my work» у hereisramy.com): картки лежать веером праворуч від заголовка й під час прокрутки розлітаються в сітку. При фокусі з клавіатури, зменшеному русі й без JavaScript сітка стоїть одразу.
 - 375 і 768: картки одна під одною.
 - 1024 і 1440: дві колонки; третя картка на всю ширину, у ній текст ліворуч, обкладинка праворуч. Коли буде 4-й проєкт — сітка 2×2.
@@ -119,7 +120,7 @@
 - Ширина текстових блоків обмежена комфортною довжиною рядка.
 
 ## Що додано в систему (пункти «Пізніше» ще не зроблені)
-- WorkCard: варіант «аркуш» (загнутий кут, фон із палітри, теги).
+- WorkCard: варіант «аркуш» (загнутий кут, фон із палітри, теги, внизу роль і рік).
 - Тег-пігулка без лаймової крапки (теги в кейсах).
 - Клітинка сітки сервісів (мітка, назва, опис).
 - Картка кроку (номер, заголовок, текст, що розкривається при наведенні/фокусі від `lg`).

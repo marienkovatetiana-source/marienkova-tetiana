@@ -1,8 +1,10 @@
+import { cardProps, getWorks } from "@/lib/work";
 import { WorkStack } from "./WorkStack";
-import { works } from "./works";
 
 // The page of all projects: the home page's work section as a page of its own.
-export function AllWorkSection() {
+// The cases come from the Keystatic admin; drafts are not in the list.
+export async function AllWorkSection() {
+  const works = (await getWorks()).map(cardProps);
   return (
     <section id="all-work" className="py-8 md:py-section">
       <WorkStack

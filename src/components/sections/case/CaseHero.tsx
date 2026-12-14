@@ -33,7 +33,7 @@ export function CaseHero({
             arrow
             className="w-full whitespace-nowrap md:w-auto"
           >
-            {demo.label}
+            Visit online demo
           </Button>
         </div>
       </div>

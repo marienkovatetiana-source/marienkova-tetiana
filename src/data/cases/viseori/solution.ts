@@ -1,9 +1,6 @@
-// 05 Solution of the case.
-import type { Solution } from "../types";
+// The screens of the Solution scenes, in order. Their titles and captions are
+// written in the Keystatic admin (src/content/work/viseori.mdoc).
+import type { SceneFrames } from "../types";
 import { scenes } from "./scenes";
 
-export const solution: Solution = {
-  title: "Choose a service, then check the work",
-  lead: "The main path on desktop and mobile, step by step.",
-  scenes,
-};
+export const solutionFrames: SceneFrames[] = scenes;

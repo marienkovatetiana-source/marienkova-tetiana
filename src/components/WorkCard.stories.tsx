@@ -15,7 +15,8 @@ const meta = {
 **Параметри**
 - \`title\`: назва роботи.
 - \`description\`: короткий опис, тип проєкту одним рядком.
-- \`cover\`: обкладинка; картинку імпортують з теки \`assets\`, не з \`public\`.
+- \`cover\`: обкладинка. Картинка дизайну: імпорт з теки \`assets\`. Обкладинка кейсу з адмінки: об'єкт \`{ src, width, height }\` з реальними розмірами файла в \`public/images/work/\`.
+- \`role\` і \`year\`: роль і рік; показуються одним рядком внизу картки, під тегами (\`UX/UI designer · 2026\`), необов'язкові.
 - \`coverAlt\`: alt-текст обкладинки; за замовчуванням порожній, бо назва вже є в тексті посилання.
 - \`href\`: адреса сторінки кейсу.
 - \`layout\`: \`stacked\` (за замовчуванням), \`wide\`, \`sheet\` або \`sheet-wide\`.
@@ -30,7 +31,7 @@ const meta = {
 
 **Токени**
 - Кольори: \`surface\`, \`line\`, \`ink\`, \`ink-muted\`; іконка: \`accent\` (скло), \`accent-deep\`, \`canvas\` (межа).
-- Текст: назва \`text-heading\` з \`font-display\`; опис \`text-body\` з \`font-text\`.
+- Текст: назва \`text-heading\` (в «аркуші» від \`md\` \`text-section\`) з \`font-display\`; роль і рік \`text-label\` з \`font-text\`; опис \`text-body\` з \`font-text\`.
 - Ефекти: \`backdrop-blur-glass\` (скло іконки).
 - Кути: \`rounded-card\` (картка й обкладинка), \`rounded-control\` (іконка).
 - Пропорція обкладинки: \`aspect-cover\`.
@@ -61,6 +62,8 @@ import { WorkCard } from "@/components/WorkCard";
   argTypes: {
     title: { control: "text" },
     description: { control: "text" },
+    role: { control: "text" },
+    year: { control: "number" },
     href: { control: "text" },
     layout: {
       control: "inline-radio",
@@ -74,6 +77,8 @@ import { WorkCard } from "@/components/WorkCard";
   args: {
     title: "OKVADA",
     description: "Corporate website for a transport company",
+    role: "UX/UI designer, front-end developer",
+    year: 2026,
     cover,
     coverAlt: "",
     href: "#",

@@ -1,7 +1,6 @@
 // What a case study page is made of. The sections in
 // src/components/sections/case render it; every case fills it in its own
 // folder, starting from index.ts.
-import type { StaticImageData } from "next/image";
 import type { ComponentProps } from "react";
 import type { StepCard } from "@/components/StepCard";
 import type { DeviceSceneProps } from "@/components/sections/case/DeviceScene";
@@ -66,7 +65,7 @@ export interface Solution {
 
 export interface CaseStudy {
   /** The demo site: the button in the hero and in the night block. */
-  demo: { label: string; href: string };
+  demo: { href: string };
   hero: { title: string; lead: string; scene: DeviceSceneProps };
   /** The project card on the left. */
   sidebar: {
@@ -77,11 +76,9 @@ export interface CaseStudy {
   };
   overview: { title: string; text: string };
   challenge: {
-    title: string;
     problems: { number: string; title: string; text: string }[];
   };
   process: {
-    title: string;
     steps: Omit<ComponentProps<typeof StepCard>, "number">[];
   };
   decisions: {
@@ -93,12 +90,13 @@ export interface CaseStudy {
   uiKit: UiKit;
   /** The statement on the dark block. */
   statement: string;
-  next: {
-    title: string;
-    description: string;
-    cover: StaticImageData;
-    href: string;
-    tags: string[];
-    tone: "surface" | "accent" | "ink";
-  };
 }
+
+/** A case whose text blocks come from the admin entry. */
+export type CaseFromAdmin = Omit<
+  CaseStudy,
+  "overview" | "challenge" | "process" | "decisions" | "solution" | "uiKit"
+>;
+
+/** What the page brings to a Solution from the admin: the screens, in order. */
+export type SceneFrames = Omit<DeviceSceneProps, "caption" | "title">;
