@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   // Needed so that /storybook redirects to /storybook/ (Storybook uses
   // relative asset paths that only work with the trailing slash).
   trailingSlash: true,
+  // The Keystatic admin in GitHub mode moves from localhost to 127.0.0.1 (the
+  // sign-in with GitHub does not accept localhost). Only affects `npm run dev`.
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   // The old Vercel address sends visitors to the domain. Preview deployments
