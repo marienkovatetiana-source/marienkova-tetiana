@@ -24,7 +24,7 @@
 
 ## 2. Обрані роботи — `work` (картки-«аркуші», як у hereisramy.com)
 - Зміст: Badge «Selected work»; заголовок h2 «From problem to website»; три картки; кнопка «All work» → `/work`.
-  - Дані карток беруться із записів Keystatic (`src/content/work/`), перші три за полем «Порядок»; читає `src/lib/work.ts` (14 грудня 2026).
+  - Дані карток беруться із записів Keystatic (`src/content/work/`), перші три за полем «Порядок»; читає `src/lib/work.ts` (14 грудня 2026). Назву, опис, теги, роль, рік, обкладинку й порядок міняють в адмінці за адресою `/keystatic/` (адреса вводиться вручну, кнопки на сайті немає); зміна потрапляє на сайт після збірки Vercel, приблизно за хвилину.
   - «Website design and build for a freight company» (OKVADA) — «Wins client trust and recruits drivers on one site»; теги: Logistics · Responsive · SEO.
   - «Website design and build for a digital agency» (VISEORI) — «Six services, prices and cases in one clear structure»; теги: Digital agency · Responsive.
   - «Website design and build for a beauty studio» (Plantin Beauty Studio) — «Clients choose a treatment, see the price and book online»; теги: Beauty · Responsive.

@@ -104,18 +104,3 @@ export const clientImages = {
     "Home page: the services block with the Learn more link under Full truck load (mobile)",
   ),
 };
-
-export const languageImages = {
-  en: {
-    src: `${base}/careers-en.webp`,
-    width: 1440,
-    height: 900,
-    alt: "Careers page in English: Drive modern Mercedes trucks. Get paid on time.",
-  },
-  de: {
-    src: `${base}/careers-de.webp`,
-    width: 1440,
-    height: 900,
-    alt: "The same page in German: Moderne Mercedes-Lkw. Pünktlich bezahlt.",
-  },
-};
