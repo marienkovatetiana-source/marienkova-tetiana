@@ -6,16 +6,17 @@ import { CaseCells } from "./CaseCells";
 import { DeviceScene } from "./DeviceScene";
 
 export function CaseSolution({
+  number,
   title,
   lead,
   scenes,
   results,
   comparison,
-}: Solution) {
+}: Solution & { number: string }) {
   return (
     <article id="solution" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
-        <Badge>05 · Solution</Badge>
+        <Badge>{`${number} · Solution`}</Badge>
         <h2 className="font-display text-section text-ink md:text-display">
           {title}
         </h2>

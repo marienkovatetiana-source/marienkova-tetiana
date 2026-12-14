@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CasePage } from "@/components/sections/case/CasePage";
 import { WorkEntry } from "@/components/sections/WorkEntry";
 import { codeCases } from "@/data/cases/registry";
+import type { CaseRender } from "@/data/cases/types";
 import { getAdminSections, withScenes } from "@/lib/caseSections";
 import { getWork, getWorks, workMetadata } from "@/lib/work";
 
@@ -49,13 +50,13 @@ export default async function WorkPage({
   if (!work) notFound();
   const code = codeCases[slug];
   if (code) {
-    const sections = await getAdminSections(slug, preview);
-    const study = {
+    const { solution, ...sections } = await getAdminSections(slug, preview);
+    const study: CaseRender = {
       ...code.study,
       ...sections,
-      solution: withScenes(sections.solution, code.frames),
+      ...(solution ? { solution: withScenes(solution, code.frames) } : {}),
     };
-    return <CasePage study={study} slug={slug} />;
+    return <CasePage study={study} slug={slug} preview={preview} />;
   }
   const others = (await getWorks()).filter((other) => other.slug !== slug);
   return <WorkEntry work={work} others={others} preview={preview} />;

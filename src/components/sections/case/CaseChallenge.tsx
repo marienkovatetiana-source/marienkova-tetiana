@@ -13,11 +13,14 @@ const offsets = [
   "md:pt-8",
 ];
 
-export function CaseChallenge({ problems }: CaseStudy["challenge"]) {
+export function CaseChallenge({
+  number,
+  problems,
+}: CaseStudy["challenge"] & { number: string }) {
   return (
     <article id="challenge" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
-        <Badge>02 · Challenge</Badge>
+        <Badge>{`${number} · Challenge`}</Badge>
         <h2 className="font-display text-section text-ink md:text-display">
           What the site had to get right
         </h2>

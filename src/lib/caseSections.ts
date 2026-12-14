@@ -1,7 +1,7 @@
 // Turns the blocks written in the admin into what the case sections draw.
 import { cacheTag } from "next/cache";
 import type {
-  CaseStudy,
+  CaseSections,
   KitImage,
   SceneFrames,
   Solution,
@@ -13,10 +13,10 @@ export type AdminSolution = Omit<Solution, "scenes"> & {
   scenes: { title: string; caption: string }[];
 };
 
-export type AdminSections = Pick<
-  CaseStudy,
-  "overview" | "challenge" | "process" | "decisions" | "uiKit"
-> & { solution: AdminSolution };
+/** The sections of a case as the admin holds them: Solution has no screens yet. */
+export type AdminSections = Omit<CaseSections, "solution"> & {
+  solution?: AdminSolution;
+};
 
 async function kitImage(
   slug: string,
@@ -24,84 +24,82 @@ async function kitImage(
   alt: string,
 ): Promise<KitImage> {
   const size = await readImage(image);
-  if (!size) throw new Error(`The picture ${image} of "${slug}" is unreadable.`);
+  if (!size)
+    throw new Error(`The picture ${image} of "${slug}" is unreadable.`);
   if (!alt) throw new Error(`The picture ${image} of "${slug}" has no alt.`);
   return { ...size, alt };
 }
 
-/** Sections of one case that are written in its Keystatic entry. */
+/**
+ * Sections of one case that are written in its Keystatic entry, with their
+ * order. A block the admin text does not have is left out.
+ */
 export async function getAdminSections(
   slug: string,
   preview = false,
 ): Promise<AdminSections> {
   "use cache";
   cacheTag("work");
-  const blocks = await getCaseBlocks(slug, preview);
-  const steps = await Promise.all(
-    blocks.process.steps.map(async (step) => {
-      const image = step.image ? await readImage(step.image) : null;
-      if (step.image && !image)
-        throw new Error(`The picture ${step.image} of "${slug}" is unreadable.`);
-      if (image && !step.imageAlt)
-        throw new Error(`The picture ${step.image} of "${slug}" has no alt.`);
-      return {
-        title: step.title,
-        text: step.text,
-        ...(image ? { image: { ...image, alt: step.imageAlt ?? "" } } : {}),
-        ...(step.dark ? { tone: "ink" as const } : {}),
-        ...(step.code ? { code: step.code, codeLabel: step.codeLabel } : {}),
-      };
-    }),
-  );
-  const { decisions, solution, uikit } = blocks;
-  const checks = decisions.checks ?? [];
-  const kit = uikit;
-  const uiKit: CaseStudy["uiKit"] = {
-    lead: kit.lead,
-    colors: kit.colors,
-    colorColumns: kit.colorColumns === "2" ? 2 : 3,
-    type: {
-      image: await kitImage(slug, kit.type.image, kit.type.imageAlt),
-      ...(kit.type.rounded ? { rounded: true } : {}),
-      headingNote: kit.type.headingNote,
-      sample: kit.type.sample,
-      textNote: kit.type.textNote,
-    },
-    pieces: await Promise.all(
-      kit.pieces.map(async (piece) => ({
-        label: piece.label,
-        image: await kitImage(slug, piece.image, piece.imageAlt),
-        ...(piece.caption ? { caption: piece.caption } : {}),
-        ...(piece.wide ? { wide: true } : {}),
-        ...(piece.scrollLabel ? { scrollLabel: piece.scrollLabel } : {}),
-        ...(piece.rounded ? { rounded: true } : {}),
-      })),
-    ),
-    ...(kit.result?.length ? { result: kit.result } : {}),
-    accessibility: kit.accessibility,
-  };
-  return {
-    overview: blocks.overview,
-    challenge: {
+  const { blocks, segments } = await getCaseBlocks(slug, preview);
+  const sections: AdminSections = { segments };
+
+  if (blocks.overview) sections.overview = blocks.overview;
+
+  if (blocks.challenge) {
+    sections.challenge = {
       problems: blocks.challenge.problems.map((problem, index) => ({
         ...problem,
         number: String(index + 1).padStart(2, "0"),
       })),
-    },
-    process: { steps },
-    decisions: {
-      cells: decisions.cells,
-      ...(checks.length && decisions.checksTitle
+    };
+  }
+
+  if (blocks.process) {
+    sections.process = {
+      steps: await Promise.all(
+        blocks.process.steps.map(async (step) => {
+          const image = step.image ? await readImage(step.image) : null;
+          if (step.image && !image)
+            throw new Error(
+              `The picture ${step.image} of "${slug}" is unreadable.`,
+            );
+          if (image && !step.imageAlt)
+            throw new Error(
+              `The picture ${step.image} of "${slug}" has no alt.`,
+            );
+          return {
+            title: step.title,
+            text: step.text,
+            ...(image ? { image: { ...image, alt: step.imageAlt ?? "" } } : {}),
+            ...(step.dark ? { tone: "ink" as const } : {}),
+            ...(step.code
+              ? { code: step.code, codeLabel: step.codeLabel }
+              : {}),
+          };
+        }),
+      ),
+    };
+  }
+
+  if (blocks.decisions) {
+    const { cells, checksTitle, checks = [], checksColumns } = blocks.decisions;
+    sections.decisions = {
+      cells,
+      ...(checks.length && checksTitle
         ? {
             checks: {
-              title: decisions.checksTitle,
+              title: checksTitle,
               cells: checks,
-              ...(decisions.checksColumns === "2" ? { columns: 2 as const } : {}),
+              ...(checksColumns === "2" ? { columns: 2 as const } : {}),
             },
           }
         : {}),
-    },
-    solution: {
+    };
+  }
+
+  if (blocks.solution) {
+    const solution = blocks.solution;
+    sections.solution = {
       title: solution.title,
       lead: solution.lead,
       scenes: solution.scenes,
@@ -120,9 +118,38 @@ export async function getAdminSections(
             },
           }
         : {}),
-    },
-    uiKit,
-  };
+    };
+  }
+
+  if (blocks.uikit) {
+    const kit = blocks.uikit;
+    sections.uiKit = {
+      lead: kit.lead,
+      colors: kit.colors,
+      colorColumns: kit.colorColumns === "2" ? 2 : 3,
+      type: {
+        image: await kitImage(slug, kit.type.image, kit.type.imageAlt),
+        ...(kit.type.rounded ? { rounded: true } : {}),
+        headingNote: kit.type.headingNote,
+        sample: kit.type.sample,
+        textNote: kit.type.textNote,
+      },
+      pieces: await Promise.all(
+        kit.pieces.map(async (piece) => ({
+          label: piece.label,
+          image: await kitImage(slug, piece.image, piece.imageAlt),
+          ...(piece.caption ? { caption: piece.caption } : {}),
+          ...(piece.wide ? { wide: true } : {}),
+          ...(piece.scrollLabel ? { scrollLabel: piece.scrollLabel } : {}),
+          ...(piece.rounded ? { rounded: true } : {}),
+        })),
+      ),
+      ...(kit.result?.length ? { result: kit.result } : {}),
+      accessibility: kit.accessibility,
+    };
+  }
+
+  return sections;
 }
 
 /** Puts the screens of the code in front of the words of the admin, in order. */

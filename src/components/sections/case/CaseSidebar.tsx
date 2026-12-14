@@ -1,15 +1,6 @@
 import type { CaseStudy } from "@/data/cases/types";
 import { CaseContents } from "./CaseContents";
 
-const contents = [
-  { id: "overview", label: "Overview" },
-  { id: "challenge", label: "Challenge" },
-  { id: "process", label: "Process" },
-  { id: "decisions", label: "Decisions" },
-  { id: "solution", label: "Solution" },
-  { id: "uikit", label: "UI Kit" },
-];
-
 const focusRing =
   "outline-ink focus-visible:outline-2 focus-visible:outline-offset-2";
 
@@ -18,7 +9,12 @@ export function CaseSidebar({
   siteName,
   siteHref,
   sourceHref,
-}: CaseStudy["sidebar"] & { siteHref: string }) {
+  contents,
+}: CaseStudy["sidebar"] & {
+  siteHref: string;
+  /** The blocks of the page in their order, for the list of sections. */
+  contents: { id: string; label: string }[];
+}) {
   const links = [
     { label: siteName, href: siteHref },
     { label: "Source on GitHub", href: sourceHref },

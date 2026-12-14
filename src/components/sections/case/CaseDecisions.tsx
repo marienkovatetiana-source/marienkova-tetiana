@@ -3,11 +3,15 @@ import type { CaseStudy } from "@/data/cases/types";
 import { Reveal } from "../Reveal";
 import { CaseCells } from "./CaseCells";
 
-export function CaseDecisions({ cells, checks }: CaseStudy["decisions"]) {
+export function CaseDecisions({
+  number,
+  cells,
+  checks,
+}: CaseStudy["decisions"] & { number: string }) {
   return (
     <article id="decisions" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
-        <Badge>04 · Decisions</Badge>
+        <Badge>{`${number} · Decisions`}</Badge>
         <h2 className="font-display text-section text-ink md:text-display">
           What I chose, and why
         </h2>

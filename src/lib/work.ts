@@ -1,11 +1,13 @@
 // Reads the cases written in the Keystatic admin (src/content/work/*.mdoc).
 // Only published cases (draft off) are returned, sorted by the Order field.
 import { createReader } from "@keystatic/core/reader";
+import type { Node as MarkdocNode } from "@markdoc/markdoc";
 import type { Metadata } from "next";
 import { cacheTag } from "next/cache";
 import path from "node:path";
 import sharp from "sharp";
 import config from "../../keystatic.config";
+import type { CaseSegment, SectionName } from "@/data/cases/types";
 import { pageMetadata } from "./seo";
 
 const reader = createReader(process.cwd(), config);
@@ -128,9 +130,9 @@ interface BlockPicture {
 
 /** The ready blocks of a case page, filled in the admin. */
 export interface CaseBlocks {
-  overview: { title: string; text: string };
-  challenge: { problems: { title: string; text: string }[] };
-  process: {
+  overview?: { title: string; text: string };
+  challenge?: { problems: { title: string; text: string }[] };
+  process?: {
     steps: {
       title: string;
       text: string;
@@ -141,13 +143,13 @@ export interface CaseBlocks {
       code?: string;
     }[];
   };
-  decisions: {
+  decisions?: {
     cells: BlockCell[];
     checksTitle?: string;
     checks?: BlockCell[];
     checksColumns?: "2" | "3";
   };
-  solution: {
+  solution?: {
     title: string;
     lead: string;
     scenes: { title: string; caption: string }[];
@@ -156,7 +158,7 @@ export interface CaseBlocks {
     comparison?: (BlockPicture & { caption: string })[];
     comparisonNote?: string;
   };
-  uikit: {
+  uikit?: {
     lead: string;
     colors: { name: string; value: string }[];
     colorColumns: "2" | "3";
@@ -178,33 +180,60 @@ export interface CaseBlocks {
   };
 }
 
+const sectionNames: SectionName[] = [
+  "overview",
+  "challenge",
+  "process",
+  "decisions",
+  "solution",
+  "uikit",
+];
+
+/** A paragraph with nothing in it: the editor leaves one at the end. */
+function isEmpty(node: MarkdocNode): boolean {
+  return (
+    node.type === "paragraph" &&
+    node.children.every(
+      (inline) => inline.type === "inline" && inline.children.length === 0,
+    )
+  );
+}
+
 /**
- * The blocks (overview, challenge, process, decisions, solution, uikit) of the case text, by name. A page
- * that needs a block the admin does not have stops the build: better than a hole.
+ * The text of a case in the order of the admin: the ready blocks (overview,
+ * challenge, process, decisions, solution, uikit) with their data, and the free
+ * text and pictures that stand between them. A block that is not in the text is
+ * not on the page; a block put in twice counts once, the first.
  */
 export async function getCaseBlocks(
   slug: string,
   preview = false,
-): Promise<CaseBlocks> {
+): Promise<{ blocks: CaseBlocks; segments: CaseSegment[] }> {
   "use cache";
   cacheTag("work");
   const content = await getCaseContent(slug, preview);
-  const found: Record<string, unknown> = {};
-  for (const child of content?.children ?? []) {
-    if (child.type === "tag" && child.tag) found[child.tag] = child.attributes;
-  }
-  for (const name of [
-    "overview",
-    "challenge",
-    "process",
-    "decisions",
-    "solution",
-    "uikit",
-  ]) {
-    if (!found[name])
-      throw new Error(`The case "${slug}" has no "${name}" block in the admin.`);
-  }
-  return found as unknown as CaseBlocks;
+  const children = content?.children ?? [];
+  const blocks: Record<string, unknown> = {};
+  const segments: CaseSegment[] = [];
+  let from = 0;
+  const flush = (to: number) => {
+    const part = children.slice(from, to);
+    if (part.some((node) => !isEmpty(node)))
+      segments.push({ kind: "text", from, to });
+  };
+  children.forEach((child, index) => {
+    const name = child.tag as SectionName | undefined;
+    if (child.type !== "tag" || !name || !sectionNames.includes(name)) return;
+    flush(index);
+    from = index + 1;
+    if (name in blocks) return;
+    blocks[name] = child.attributes;
+    segments.push({ kind: "block", name });
+  });
+  flush(children.length);
+  if (!Object.keys(blocks).length)
+    throw new Error(`The case "${slug}" has no ready block in the admin.`);
+  return { blocks: blocks as CaseBlocks, segments };
 }
 
 /** Title, description and link preview of a case from its Keystatic entry. */

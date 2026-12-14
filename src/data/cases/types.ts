@@ -100,3 +100,30 @@ export type CaseFromAdmin = Omit<
 
 /** What the page brings to a Solution from the admin: the screens, in order. */
 export type SceneFrames = Omit<DeviceSceneProps, "caption" | "title">;
+
+/** The blocks the admin can put into a case text. */
+export type SectionName =
+  "overview" | "challenge" | "process" | "decisions" | "solution" | "uikit";
+
+/**
+ * A case text in the order of the admin: a ready block, or the free text and
+ * pictures between blocks (`from` and `to` are places in the text, `to` not
+ * included).
+ */
+export type CaseSegment =
+  | { kind: "block"; name: SectionName }
+  | { kind: "text"; from: number; to: number };
+
+/** The parts of a case page that come from the admin; a missing block is skipped. */
+export interface CaseSections {
+  segments: CaseSegment[];
+  overview?: CaseStudy["overview"];
+  challenge?: CaseStudy["challenge"];
+  process?: CaseStudy["process"];
+  decisions?: CaseStudy["decisions"];
+  solution?: Solution;
+  uiKit?: UiKit;
+}
+
+/** Everything one case page is drawn from. */
+export type CaseRender = CaseFromAdmin & CaseSections;
