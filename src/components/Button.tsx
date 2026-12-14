@@ -65,7 +65,7 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-control border font-display text-button " +
-  "transition-colors outline-ink focus-visible:outline-2 focus-visible:outline-offset-2";
+  "transition duration-200 ease-out outline-ink focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const sizes: Record<ButtonSize, string> = {
   md: "px-6 py-3",
@@ -94,12 +94,12 @@ function ArrowIcon({ className }: { className: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`grid h-8 w-8 flex-none place-items-center rounded-control transition-colors ${className}`}
+      className={`grid h-8 w-8 flex-none place-items-center rounded-control transition-colors duration-200 ease-out ${className}`}
     >
       <svg
         viewBox="0 0 14 14"
         fill="none"
-        className="h-4 w-4 transition-transform group-hover:rotate-45 group-focus-visible:rotate-45"
+        className="h-4 w-4 transition-transform duration-200 ease-out group-hover:rotate-45 group-focus-visible:rotate-45"
       >
         <path
           d="M4 10L10 4M10 4H5M10 4V9"
@@ -113,15 +113,15 @@ function ArrowIcon({ className }: { className: string }) {
   );
 }
 
-// Working states: default + hover.
+// Working states: default + hover + pressed (a short squeeze).
 const enabled: Record<ButtonVariant, string> = {
   primary:
-    "cursor-pointer border-accent bg-accent text-ink hover:border-accent-deep hover:bg-accent-deep hover:text-accent",
+    "cursor-pointer border-accent bg-accent text-ink hover:border-accent-deep hover:bg-accent-deep hover:text-accent active:scale-95 motion-reduce:active:scale-100",
   secondary:
-    "cursor-pointer border-ink-muted bg-canvas text-ink hover:border-accent hover:bg-accent",
+    "cursor-pointer border-ink-muted bg-canvas text-ink hover:border-accent hover:bg-accent active:scale-95 motion-reduce:active:scale-100",
   ghost:
-    "cursor-pointer border-transparent bg-transparent text-ink-muted hover:border-accent hover:bg-accent hover:text-ink hover:shadow-soft",
-  soft: "cursor-pointer border-surface bg-surface text-ink shadow-soft hover:border-accent hover:bg-accent",
+    "cursor-pointer border-transparent bg-transparent text-ink-muted hover:border-accent hover:bg-accent hover:text-ink hover:shadow-soft active:scale-95 motion-reduce:active:scale-100",
+  soft: "cursor-pointer border-surface bg-surface text-ink shadow-soft hover:border-accent hover:bg-accent active:scale-95 motion-reduce:active:scale-100",
 };
 
 // Disabled: no hover change, muted text that still stays readable.

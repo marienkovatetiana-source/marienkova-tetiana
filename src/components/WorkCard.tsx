@@ -66,7 +66,7 @@ function Arrow() {
     <svg
       viewBox="0 0 14 14"
       fill="none"
-      className="h-4 w-4 transition-transform group-hover:rotate-45 group-focus-visible:rotate-45"
+      className="h-4 w-4 transition-transform duration-200 ease-out group-hover:rotate-45 group-focus-visible:rotate-45"
     >
       <path
         d="M4 10L10 4M10 4H5M10 4V9"
@@ -112,7 +112,7 @@ export function WorkCard({
       >
         {/* The fold clips its element, so the focus outline stays on the link. */}
         <div
-          className={`fold-corner relative flex flex-1 flex-col gap-4 rounded-card p-6 transition-transform group-hover:-translate-y-2 group-focus-visible:-translate-y-2 motion-reduce:transition-none ${sheetTones[tone]}`}
+          className={`fold-corner relative flex flex-1 flex-col gap-4 rounded-card p-6 transition-transform duration-200 ease-out group-hover:-translate-y-2 group-focus-visible:-translate-y-2 group-active:translate-y-0 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-focus-visible:translate-y-0 ${sheetTones[tone]}`}
         >
           <span
             aria-hidden="true"
@@ -181,7 +181,7 @@ export function WorkCard({
   return (
     <Link
       href={href}
-      className={`group flex flex-col gap-4 rounded-card border border-line bg-surface p-3 outline-ink transition-colors hover:border-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 ${
+      className={`group flex flex-col gap-4 rounded-card border border-line bg-surface p-3 outline-ink transition-colors duration-200 ease-out hover:border-ink-muted active:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 ${
         wide ? "lg:flex-row lg:items-center lg:gap-6" : ""
       }`}
     >
@@ -203,7 +203,7 @@ export function WorkCard({
         />
         <span
           aria-hidden="true"
-          className="absolute bottom-3 left-3 grid h-8 w-8 place-items-center rounded-control border border-canvas/50 bg-accent/75 text-accent-deep backdrop-blur-glass transition-colors group-hover:bg-accent-deep/85 group-hover:text-accent group-focus-visible:bg-accent-deep/85 group-focus-visible:text-accent"
+          className="absolute bottom-3 left-3 grid h-8 w-8 place-items-center rounded-control border border-canvas/50 bg-accent/75 text-accent-deep backdrop-blur-glass transition-colors duration-200 ease-out group-hover:bg-accent-deep/85 group-hover:text-accent group-focus-visible:bg-accent-deep/85 group-focus-visible:text-accent"
         >
           <Arrow />
         </span>
