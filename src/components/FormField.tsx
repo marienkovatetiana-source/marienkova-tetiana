@@ -82,9 +82,11 @@ export function FormField(props: FormFieldProps) {
     className: [
       "w-full border bg-canvas px-4 py-3 font-text text-body text-ink",
       multiline ? "resize-y rounded-card" : "rounded-control",
-      "placeholder:text-ink-muted transition-colors outline-ink",
+      "placeholder:text-ink-muted transition-colors duration-200 ease-out outline-ink",
       "focus-visible:outline-2 focus-visible:outline-offset-2",
-      error ? "border-danger" : "border-ink-muted hover:border-ink",
+      error
+        ? "border-danger"
+        : "border-ink-muted hover:border-ink focus:border-ink active:border-ink",
       "disabled:cursor-not-allowed disabled:border-ink-muted disabled:bg-surface disabled:text-ink-muted disabled:hover:border-ink-muted",
       className,
     ]

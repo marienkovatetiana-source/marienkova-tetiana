@@ -182,6 +182,26 @@
     sans-serif;
 }
 
+/* First-screen entrance (HeroIntro): hidden before the first paint so the
+   screen does not flash; the script reveals it (with reduced motion as a
+   plain fade). Without JavaScript the noscript rule in HeroIntro shows it. */
+[data-intro],
+[data-intro-word] {
+  visibility: hidden;
+}
+
+/* Page change: the old page fades out while the new one fades in. It stays
+   with reduced motion too: a fade does not move anything. */
+::view-transition-group(.page-fade) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-out;
+}
+::view-transition-old(.page-fade),
+::view-transition-new(.page-fade) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-out;
+}
+
 @layer base {
   body {
     background-color: var(--color-canvas);

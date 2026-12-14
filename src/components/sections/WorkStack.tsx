@@ -94,6 +94,24 @@ export function WorkStack({
     };
   }, []);
 
+  const grid = (
+    <ul ref={gridRef} className="grid gap-6 lg:grid-cols-2">
+      {works.map((work, index) => {
+        // A last card without a pair takes the whole row.
+        const alone = index === works.length - 1 && works.length % 2 === 1;
+        return (
+          <li
+            key={work.title}
+            // The first card lies on top of the fan.
+            className={`relative ${["z-30", "z-20", "z-10"][index] ?? ""} ${alone ? "lg:col-span-2" : ""}`}
+          >
+            <WorkCard {...work} layout={alone ? "sheet-wide" : "sheet"} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   return (
     <div ref={rootRef} className="relative flex flex-col gap-6 lg:gap-8">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
@@ -116,21 +134,9 @@ export function WorkStack({
           />
         ) : null}
       </div>
-      <ul ref={gridRef} className="grid gap-6 lg:grid-cols-2">
-        {works.map((work, index) => {
-          // A last card without a pair takes the whole row.
-          const alone = index === works.length - 1 && works.length % 2 === 1;
-          return (
-            <li
-              key={work.title}
-              // The first card lies on top of the fan.
-              className={`relative ${["z-30", "z-20", "z-10"][index] ?? ""} ${alone ? "lg:col-span-2" : ""}`}
-            >
-              <WorkCard {...work} layout={alone ? "sheet-wide" : "sheet"} />
-            </li>
-          );
-        })}
-      </ul>
+      {/* The home page fan has its own scroll motion; the plain grid of /work
+          brings its cards out one by one. */}
+      {fanned ? grid : <Reveal>{grid}</Reveal>}
     </div>
   );
 }

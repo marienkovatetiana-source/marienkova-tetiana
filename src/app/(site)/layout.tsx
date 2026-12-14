@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { ScrollPhotos } from "@/components/motion/ScrollPhotos";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { GridField } from "@/components/sections/GridField";
 import { NavSection } from "@/components/sections/NavSection";
@@ -42,6 +43,7 @@ export default function RootLayout({
           <main className="mx-auto max-w-page px-4 md:px-8">{children}</main>
           <FooterSection />
         </div>
+        <ScrollPhotos />
         <Suspense>
           <PreviewBanner />
         </Suspense>
