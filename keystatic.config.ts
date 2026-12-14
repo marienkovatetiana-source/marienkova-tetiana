@@ -1,6 +1,9 @@
-// The admin panel (open /keystatic while `npm run dev` runs). Local mode: it
-// reads and writes files in this project. Entries are saved in src/content/work/,
+// The admin panel (open /keystatic). Entries are saved in src/content/work/,
 // pictures in public/images/work/.
+// Storage: on `npm run dev` the admin works on the files of this project (local
+// mode). On the deployed site (a production build, including Vercel previews) it
+// signs in with GitHub and commits to the repository. To set up the GitHub App
+// once, run `NEXT_PUBLIC_KEYSTATIC_STORAGE=github npm run dev`.
 import { collection, config, fields } from "@keystatic/core";
 import { block } from "@keystatic/core/content-components";
 
@@ -300,7 +303,11 @@ const caseBlocks = {
 };
 
 export default config({
-  storage: { kind: "local" },
+  storage:
+    process.env.NODE_ENV === "production" ||
+    process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === "github"
+      ? { kind: "github", repo: "marienkovatetiana-source/marienkova-tetiana" }
+      : { kind: "local" },
   ui: { brand: { name: "Portfolio" } },
   collections: {
     work: collection({
