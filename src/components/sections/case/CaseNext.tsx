@@ -1,10 +1,13 @@
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { WorkCard } from "@/components/WorkCard";
-import type { CaseStudy } from "@/data/cases/types";
+import { cardProps, getNextWork } from "@/lib/work";
 import { Reveal } from "../Reveal";
 
-export function CaseNext(project: CaseStudy["next"]) {
+/** The next case in the list (by the Order field in the admin). */
+export async function CaseNext({ slug }: { slug: string }) {
+  const next = await getNextWork(slug);
+  if (!next) return null;
   return (
     <section
       id="case-next"
@@ -20,7 +23,7 @@ export function CaseNext(project: CaseStudy["next"]) {
         </Button>
       </Reveal>
       <Reveal>
-        <WorkCard layout="sheet-wide" {...project} />
+        <WorkCard layout="sheet-wide" {...cardProps(next)} />
       </Reveal>
     </section>
   );

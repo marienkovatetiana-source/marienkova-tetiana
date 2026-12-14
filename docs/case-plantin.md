@@ -20,12 +20,14 @@
 ## Файли (з 4 грудня 2026)
 Три кейси (Plantin, OKVADA, VISEORI) малює один набір секцій у `src/components/sections/case/`: `CasePage.tsx` збирає сторінку з `CaseHero`, `CaseBody` (`CaseSidebar` зі змістом `CaseContents`, `CaseOverview`, `CaseChallenge`, `CaseProcess`, `CaseDecisions`, `CaseSolution`, `CaseUiKit`), `CaseNight`, `CaseNext` і `CaseContact`. Сцени — `DeviceScene.tsx` і `sceneMotion.ts`.
 
-Тексти й дані кожного кейсу — в `src/data/cases/<кейс>/` (`plantin`, `okvada`, `viseori`):
-- `index.ts` — hero, картка проєкту, Overview, Challenge, Process (заголовок), Decisions, цитата Night-блоку, Next project;
-- `process.ts` — кроки Process; `solution.ts` — 05 Solution; `uikit.ts` — 06 UI Kit & accessibility;
+Слова кожного кейсу (Overview, Challenge, Process, Decisions, Solution, UI Kit) пишуться в адмінці Keystatic: готові блоки в тексті запису `src/content/work/<кейс>.mdoc`, схема блоків — `caseBlocks` у `keystatic.config.ts`. Сторінка читає їх через `src/lib/caseSections.ts`; картинки блоків лежать у `public/images/work/<кейс>/`.
+
+У коді, в `src/data/cases/<кейс>/` (`plantin`, `okvada`, `viseori`), лишилися:
+- `index.ts` — hero, картка проєкту, цитата Night-блоку;
+- `solution.ts` — екрани сцен Solution за порядком (підписи сцен зіставляються з адмінкою за порядком, кількість має збігатися);
 - `scenes.ts` — картинки й час сцен (поруч JSON з точками); спільний таймінг кліків — `src/data/cases/flow.ts`.
 
-Склад даних описаний у `src/data/cases/types.ts`. Необовʼязкові блоки (`decisions.checks`, `solution.results`, `solution.comparison`, `uiKit.result`) показуються, лише якщо вони є в даних. Текст міняємо в даних, вигляд — у секціях (одразу для всіх трьох кейсів).
+Реєстр `src/data/cases/registry.ts` каже, які адреси мають повну сторінку кейсу; усі вони малюються файлом `src/app/(site)/work/[slug]/page.tsx`. Склад даних описаний у `src/data/cases/types.ts`. Необовʼязкові блоки (`checks`, `results`, comparison, `result` у UI Kit) показуються, лише якщо вони заповнені в адмінці. Слова міняємо в адмінці, вигляд — у секціях (одразу для всіх трьох кейсів).
 
 ## Структура (версія 2)
 Nav → Hero (Badge, H1, рядок, Visit live site; ноутбук і телефон з Home) → дві колонки: ліворуч липка картка (Client, Industry, Year, Role, Platform, Deliverables, посилання, зміст із підсвіткою) → праворуч:

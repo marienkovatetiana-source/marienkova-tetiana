@@ -1,9 +1,10 @@
 import { Button } from "@/components/Button";
+import { cardProps, getWorks } from "@/lib/work";
 import { WorkStack } from "./WorkStack";
-import { works } from "./works";
 
-// TODO: from the fourth project on, the home page shows only the selected three.
-export function WorkSection() {
+// The cases come from the Keystatic admin; the home page shows the first three.
+export async function WorkSection() {
+  const works = (await getWorks()).slice(0, 3).map(cardProps);
   return (
     <section
       id="work"

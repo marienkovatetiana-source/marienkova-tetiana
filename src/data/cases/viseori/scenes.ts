@@ -70,11 +70,10 @@ export const heroMotion = flow(paths["hero-path"], 24500);
 
 // ---------- Solution ----------
 
+// The titles and captions of the scenes are written in the Keystatic admin
+// (src/content/work/viseori.mdoc), in this order.
 export const scenes = [
   {
-    title: "From a service to a request",
-    caption:
-      "On Services a visitor picks Google Ads, opens an offer to see what is included and goes on to the packages. Choose Business leads to the form; a filled request ends on a thank-you page. The demo sends nothing.",
     ...path(
       "services-path",
       "Services page: directions and their offers",
@@ -82,15 +81,9 @@ export const scenes = [
     ),
   },
   {
-    title: "Case studies, then the team",
-    caption:
-      "Filter the cases by service, open one and read down to Next case study. Every case shares one template and names the niche, not the company. From the menu the visitor goes on to About.",
     ...path("cases-path", "Case studies page: filters and case cards", 24000),
   },
   {
-    title: "Reviews without company names",
-    caption:
-      "Each quote comes with a first name, a role and a result. The company stays private, and a new client can see theirs will too.",
     fit: "clip" as const,
     desktop: [
       {
