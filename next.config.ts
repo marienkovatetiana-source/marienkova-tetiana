@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   // The Keystatic admin in GitHub mode moves from localhost to 127.0.0.1 (the
   // sign-in with GitHub does not accept localhost). Only affects `npm run dev`.
   allowedDevOrigins: ["127.0.0.1"],
+  // The cases are read from src/content/work at run time too (a page that is
+  // drawn again, the preview of a draft). The reader builds its paths while it
+  // runs, so Next does not see the files and would leave them out of the
+  // deployed function: every case would then be "not found" there.
+  outputFileTracingIncludes: {
+    "/*": ["./src/content/work/**/*"],
+    "/**": ["./src/content/work/**/*"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // The old Vercel address sends visitors to the domain. Preview deployments
