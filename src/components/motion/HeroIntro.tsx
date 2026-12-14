@@ -7,7 +7,8 @@ import { gsap, useGSAP } from "@/lib/gsap";
 /**
  * First-screen entrance: label, heading by words, text, buttons, then the
  * photo opens from top to bottom. Marked elements: `data-intro="label"`,
- * `"text"`, `"actions"`, `"photo"`; words come from IntroWords.
+ * `"text"`, `"actions"`, `"photo"`, `"card"`; words come from IntroWords.
+ * Any part may be missing: each page marks only what its first screen has.
  * The elements are hidden in CSS (globals.css) before the first paint, so the
  * screen does not flash. With reduced motion or without JavaScript they are
  * simply visible. The whole entrance takes about 1.4 s.
@@ -30,26 +31,52 @@ export function HeroIntro({
       mm.add("(prefers-reduced-motion: reduce)", () => run(true));
 
       function run(reduce: boolean) {
-        const part = (name: string) => `[data-intro="${name}"]`;
-        const shown = { visibility: "visible" };
+        const scope = root.current;
+        if (!scope) return;
+        // Only the parts this page has: pages differ (no photo, no buttons).
+        const part = (name: string) =>
+          gsap.utils.toArray<HTMLElement>(`[data-intro="${name}"]`, scope);
+        const words = gsap.utils.toArray<HTMLElement>(
+          "[data-intro-word]",
+          scope,
+        );
+        // Cards already on screen come out here; the ones below are brought
+        // in by Reveal when they are scrolled to.
+        const cards = part("card").filter(
+          (card) => card.getBoundingClientRect().top < window.innerHeight,
+        );
         // Reduced motion: the same order, but only a fade (no shifts, no curtain).
         const rise = reduce
           ? { autoAlpha: 0, duration: 0.5, ease: "power2.out" }
           : { autoAlpha: 0, y: 16, duration: 0.5, ease: "power2.out" };
 
         // Never leave anything hidden if a part is missing.
-        gsap.set("[data-intro], [data-intro-word]", shown);
+        gsap.set(scope.querySelectorAll("[data-intro], [data-intro-word]"), {
+          visibility: "visible",
+        });
 
-        const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-        tl.from(part("label"), rise, 0)
-          .from(
-            "[data-intro-word]",
+        const tl = gsap.timeline({
+          defaults: { ease: "power2.out" },
+          onComplete: () =>
+            gsap.set(
+              scope.querySelectorAll("[data-intro], [data-intro-word]"),
+              {
+                clearProps: "opacity,transform",
+              },
+            ),
+        });
+        if (part("label").length) tl.from(part("label"), rise, 0);
+        if (words.length)
+          tl.from(
+            words,
             { ...rise, ...(reduce ? {} : { y: 24 }), stagger: 0.04 },
             0.1,
-          )
-          .from(part("text"), rise, 0.55)
-          .from(part("actions"), rise, 0.75)
-          .add(
+          );
+        if (part("text").length) tl.from(part("text"), rise, 0.55);
+        if (part("actions").length) tl.from(part("actions"), rise, 0.75);
+        if (cards.length) tl.from(cards, { ...rise, stagger: 0.12 }, 0.5);
+        if (part("photo").length)
+          tl.add(
             reduce
               ? gsap.from(part("photo"), { autoAlpha: 0, duration: 0.9 })
               : gsap.fromTo(

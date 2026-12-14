@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { ComponentProps } from "react";
 import { Badge } from "@/components/Badge";
+import { IntroWords } from "@/components/motion/IntroWords";
 import { WorkCard } from "@/components/WorkCard";
 import { Reveal } from "./Reveal";
 
@@ -102,6 +103,8 @@ export function WorkStack({
         return (
           <li
             key={work.title}
+            // On /work the cards on the first screen come in with the page.
+            data-intro={fanned ? undefined : "card"}
             // The first card lies on top of the fan.
             className={`relative ${["z-30", "z-20", "z-10"][index] ?? ""} ${alone ? "lg:col-span-2" : ""}`}
           >
@@ -116,13 +119,23 @@ export function WorkStack({
     <div ref={rootRef} className="relative flex flex-col gap-6 lg:gap-8">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
         <Reveal className="flex flex-col gap-6 lg:w-1/2">
-          <Badge>{label}</Badge>
+          {fanned ? (
+            <Badge>{label}</Badge>
+          ) : (
+            <div data-intro="label">
+              <Badge>{label}</Badge>
+            </div>
+          )}
           <Heading
             className={`font-display text-ink md:text-display ${
               Heading === "h1" ? "text-hero" : "text-section"
             }`}
           >
-            From problem to website
+            {fanned ? (
+              "From problem to website"
+            ) : (
+              <IntroWords>From problem to website</IntroWords>
+            )}
           </Heading>
         </Reveal>
         {/* Empty room for the fan. */}

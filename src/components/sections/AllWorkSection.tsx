@@ -1,3 +1,4 @@
+import { HeroIntro } from "@/components/motion/HeroIntro";
 import { cardProps, getWorks } from "@/lib/work";
 import { WorkStack } from "./WorkStack";
 
@@ -6,13 +7,13 @@ import { WorkStack } from "./WorkStack";
 export async function AllWorkSection() {
   const works = (await getWorks()).map(cardProps);
   return (
-    <section id="all-work" className="py-8 md:py-section">
+    <HeroIntro id="all-work" className="py-8 md:py-section">
       <WorkStack
         works={works}
         label="All projects"
         headingAs="h1"
         fan={false}
       />
-    </section>
+    </HeroIntro>
   );
 }
