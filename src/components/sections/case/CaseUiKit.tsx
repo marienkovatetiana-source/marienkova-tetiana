@@ -69,6 +69,7 @@ function PieceCard({
 }
 
 export function CaseUiKit({
+  number,
   lead,
   colors,
   colorColumns,
@@ -76,11 +77,11 @@ export function CaseUiKit({
   pieces,
   result,
   accessibility,
-}: UiKit) {
+}: UiKit & { number: string }) {
   return (
     <article id="uikit" className="flex scroll-mt-section flex-col gap-6">
       <Reveal className="flex flex-col gap-4">
-        <Badge>06 · UI Kit & accessibility</Badge>
+        <Badge>{`${number} · UI Kit & accessibility`}</Badge>
         <h2 className="font-display text-section text-ink md:text-display">
           The key pieces
         </h2>

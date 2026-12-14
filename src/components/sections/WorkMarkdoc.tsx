@@ -119,3 +119,30 @@ export async function WorkText({
   const content = await getCaseContent(slug, preview);
   return content ? <WorkMarkdoc content={content} /> : null;
 }
+
+/**
+ * A part of the case text that stands between the ready blocks of a full case
+ * page: the paragraphs and pictures from place `from` up to `to` (not included).
+ */
+export async function WorkTextPart({
+  slug,
+  from,
+  to,
+  preview = false,
+}: {
+  slug: string;
+  from: number;
+  to: number;
+  preview?: boolean;
+}) {
+  "use cache";
+  cacheTag("work");
+  const content = await getCaseContent(slug, preview);
+  if (!content) return null;
+  const part = new Markdoc.Ast.Node(
+    "document",
+    {},
+    content.children.slice(from, to),
+  );
+  return <WorkMarkdoc content={part} />;
+}
