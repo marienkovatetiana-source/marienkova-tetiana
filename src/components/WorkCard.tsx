@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { StaticImageData } from "next/image";
+import laptopFrame from "@/assets/laptop-frame.webp";
 import { Tag } from "./Tag";
 
 export interface WorkCardProps {
@@ -53,7 +54,26 @@ export interface WorkCardProps {
    * Теги внизу «аркуша». Діє з `layout="sheet"` і `"sheet-wide"`.
    */
   tags?: string[];
+  /**
+   * Показати обкладинку на екрані ноутбука. Обкладинка — звичайний скріншот
+   * сайту (приблизно 16:10), рамка ноутбука нерухома й лежить поверх.
+   * Картка не малює сіру підкладку: екран на ширину вмісту картки, основання
+   * (клавіатура) доходить до країв картки. Скріншот усередині екрана дрейфує
+   * при скролі, як звичайна обкладинка. Діє з `layout="sheet"` і
+   * `"sheet-wide"`.
+   * @default false
+   */
+  mockup?: boolean;
 }
+
+// Where the screen lies in laptop-frame.webp, in percent of the picture. The
+// frame is one fixed file in assets; change these numbers with the file.
+const laptopScreen = {
+  left: "7.086%",
+  top: "3.953%",
+  width: "85.829%",
+  height: "85.349%",
+};
 
 const sheetTones = {
   surface: "bg-surface text-ink",
@@ -95,15 +115,16 @@ export function WorkCard({
   tags = [],
   role,
   year,
+  mockup = false,
 }: WorkCardProps) {
   const meta = [role, year].filter(Boolean).join(" · ");
   if (layout === "sheet" || layout === "sheet-wide") {
     const side = layout === "sheet-wide";
     const dark = tone === "ink";
     const muted = dark
-      ? "text-canvas"
+      ? "text-canvas/70"
       : tone === "accent"
-        ? "text-ink"
+        ? "text-ink/70"
         : "text-ink-muted";
     return (
       <Link
@@ -160,15 +181,41 @@ export function WorkCard({
             </div>
             {/* The side cover stays clear of the folded corner. */}
             <div className={side ? "lg:w-1/2 lg:pt-6" : ""}>
-              <div className="relative aspect-cover overflow-hidden rounded-card bg-line">
-                <Image
-                  src={cover}
-                  alt={coverAlt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover object-top"
-                />
-              </div>
+              {mockup ? (
+                /* The laptop has no plate: the screen is as wide as the card
+                   content, the base bleeds over the card padding to its edges.
+                   The frame stands still, the screenshot drifts inside it. */
+                <div className="relative -mx-6 mb-2">
+                  <Image
+                    src={laptopFrame}
+                    alt=""
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="pointer-events-none relative z-10 h-auto w-full"
+                  />
+                  <div
+                    className="laptop-screen absolute overflow-hidden bg-line"
+                    style={laptopScreen}
+                  >
+                    <Image
+                      src={cover}
+                      alt={coverAlt}
+                      fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="relative aspect-cover overflow-hidden rounded-card bg-line">
+                  <Image
+                    src={cover}
+                    alt={coverAlt}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -47,11 +47,13 @@ function setup() {
 
 function run(reduce: boolean) {
   const photos = document.querySelectorAll<HTMLElement>(
-    "main .aspect-cover > img, main img.h-auto.w-full.rounded-card",
+    "main .aspect-cover > img, main .laptop-screen > img, main img.h-auto.w-full.rounded-card",
   );
   photos.forEach((img) => {
     if (img.closest(".tilt-card")) return;
-    const cover = img.parentElement?.classList.contains("aspect-cover");
+    const cover =
+      img.parentElement?.classList.contains("aspect-cover") ||
+      img.parentElement?.classList.contains("laptop-screen");
     const holder = cover ? img.parentElement! : img;
 
     if (holder.getBoundingClientRect().top >= window.innerHeight) {
