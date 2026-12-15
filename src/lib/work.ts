@@ -28,6 +28,8 @@ export interface Work {
   summary: string;
   cover: WorkImage;
   coverAlt: string;
+  /** The cover is a laptop on a transparent background, drawn without the plate. */
+  coverMockup: boolean;
   /** The picture of the link preview; null when the entry has none. */
   ogImage: WorkImage | null;
   /** The card colour follows the place in the list, in a loop. */
@@ -71,6 +73,7 @@ async function loadWorks(withDrafts: boolean): Promise<Work[]> {
         summary: entry.summary,
         cover,
         coverAlt: entry.coverAlt,
+        coverMockup: entry.coverMockup,
         ogImage: entry.ogImage ? await readImage(entry.ogImage) : null,
         tone: tones[index % tones.length],
       };
@@ -258,6 +261,7 @@ export function cardProps(work: Work) {
     year: work.year,
     cover: work.cover,
     coverAlt: work.coverAlt,
+    mockup: work.coverMockup,
     href: `/work/${work.slug}`,
     tags: work.tags,
     tone: work.tone,

@@ -385,6 +385,12 @@ export default config({
             "Describe what the cover shows. Screen readers read it, and it appears if the picture does not load.",
           validation: { isRequired: true },
         }),
+        coverMockup: fields.checkbox({
+          label: "Show the cover in a laptop",
+          description:
+            "The cover is a plain screenshot of the site, about 16:10 (for example 1800 × 1029). The card puts it on the screen of a laptop and drops the grey plate: the screen as wide as the card content, the base reaching the card edges. The screenshot drifts inside the screen while the page scrolls.",
+          defaultValue: false,
+        }),
         ogImage: fields.image({
           label: "Sharing picture (OG)",
           description:
