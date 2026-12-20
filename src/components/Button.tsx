@@ -13,34 +13,34 @@ type ButtonSize = "md" | "lg";
 
 interface ButtonBaseProps {
   /**
-   * Вигляд кнопки.
-   * `primary` — основна дія, заливка `accent`.
-   * `secondary` — другорядна дія, без заливки, межа `ink-muted`.
-   * `ghost` — тільки текст, без межі й заливки; для третьорядних дій (LinkedIn).
-   * `soft` — на «підложці» `surface` з м'якою тінню; для дій у шапці (Resume).
+   * The look of the button.
+   * `primary`: the main action, `accent` fill.
+   * `secondary`: a second action, no fill, `ink-muted` border.
+   * `ghost`: text only, no border or fill; for third actions.
+   * `soft`: on `surface` with a soft shadow; for header actions (Resume).
    * @default "primary"
    */
   variant?: ButtonVariant;
   /**
-   * Розмір: `md` — звичайний, `lg` — великий.
+   * Size: `md` is regular, `lg` is large.
    * @default "md"
    */
   size?: ButtonSize;
   /**
-   * Вимкнена кнопка. Це `aria-disabled`, а не атрибут `disabled`:
-   * кнопка лишається у фокусі, але натискання нічого не робить.
+   * A disabled button. It uses `aria-disabled`, not the `disabled` attribute:
+   * the button stays focusable, but a click does nothing.
    * @default false
    */
   disabled?: boolean;
   /**
-   * Пояснення під вимкненою кнопкою, чому вона недоступна.
-   * Зв'язується з кнопкою через `aria-describedby`.
-   * Показується тільки коли `disabled` увімкнено.
+   * The reason under a disabled button.
+   * Linked to the button with `aria-describedby`.
+   * Shown only when `disabled` is on.
    */
   disabledReason?: string;
   /**
-   * Кругла іконка-стрілка праворуч від тексту. Стрілка повертається на 45°
-   * при hover і focus. Для основних дій на кшталт «View work».
+   * A round arrow icon after the text. The arrow turns 45°
+   * on hover and focus. For main actions such as "View work".
    * @default false
    */
   arrow?: boolean;
@@ -48,15 +48,15 @@ interface ButtonBaseProps {
 
 type ButtonAsButton = ButtonBaseProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> & {
-    /** Без `href` це звичайна кнопка. */
+    /** Without `href` it is a normal button. */
     href?: undefined;
   };
 
 type ButtonAsLink = ButtonBaseProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
     /**
-     * Адреса: з `href` кнопка стає посиланням (`<a>`) з тим самим виглядом.
-     * Для переходу на сторінку чи якір, а не для дії.
+     * Address: with `href` the button becomes a link (`<a>`) with the same look.
+     * For going to a page or an anchor, not for an action.
      */
     href: string;
   };
@@ -129,10 +129,10 @@ const disabledStyle =
   "cursor-not-allowed border-line bg-surface text-ink-muted";
 
 /**
- * Кнопка дизайн-системи. Основна й другорядна, два розміри.
- * З `href` це посилання з виглядом кнопки.
- * Кути завжди `rounded-control`. Усі кольори, розміри тексту й відступи
- * беруться з токенів `@theme`.
+ * The design system button. Primary and secondary, two sizes.
+ * With `href` it is a link that looks like a button.
+ * Corners are always `rounded-control`. All colours, text sizes and spacing
+ * come from the `@theme` tokens.
  */
 export function Button(props: ButtonProps) {
   const {

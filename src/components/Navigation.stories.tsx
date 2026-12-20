@@ -20,44 +20,44 @@ const meta = {
     docs: {
       description: {
         component: `
-Меню сайту: Work, About, Contact. На широкому екрані пункти в ряд, на вузькому меню згортається в кнопку з іконкою.
+Site menu: Work, About, Contact. A row on wide screens, a button with an icon on small ones.
 
-**Параметри**
-- \`items\`: список пунктів \`{ id, label, href }\`; за замовчуванням Work (\`/work\`), About (\`/about\`), Contact (\`/contact\`).
-- \`menuActions\`: дії під пунктами у згорнутому меню; від \`lg\` не показуються.
-- \`activeId\`: \`id\` пункту, який активний незалежно від адреси (сторінка кейсу позначає Work).
+**Props**
+- \`items\`: a list of \`{ id, label, href }\`; by default Work (\`/work\`), About (\`/about\`), Contact (\`/contact\`).
+- \`menuActions\`: actions under the items in the collapsed menu; hidden from \`lg\`.
+- \`activeId\`: \`id\` of an item that is active whatever the address (a case page marks Work).
 
-Активний пункт компонент визначає сам за поточною адресою (\`usePathname\`). На \`/\` активного пункту в меню немає: головну позначає ім'я в \`Header\`.
+The component finds the active item by the current address (\`usePathname\`). On \`/\` no item is active: the name in \`Header\` marks the home page.
 
-**Варіанти й стани**
-Пункт має стани:
-- default: текст \`ink-muted\`.
-- hover: текст \`accent-deep\` (зелений), без заливки.
-- focus: контур \`ink\` з відступом, видно при навігації клавішею Tab.
-- активний: заливка \`ink\`, текст \`accent\`, атрибут \`aria-current="page"\`.
+**Variants and states**
+An item has these states:
+- default: \`ink-muted\` text.
+- hover: \`accent-deep\` (green) text, no fill.
+- focus: an \`ink\` outline, visible when moving with Tab.
+- active: \`ink\` fill, \`accent\` text, \`aria-current="page"\`.
 
-Вузький екран (менше брейкпоінта \`lg\`): пункти сховані повністю, видно кнопку з іконкою й доступною назвою «Menu»; іконка міняється за \`aria-expanded\`. Відкрите меню — плашка \`canvas\` з межею \`line\` і кутами \`rounded-card\`, вона лежить поверх контенту й не зсуває сторінку; сторінка під ним не прокручується. Закривається клавішею Escape (фокус повертається на кнопку), кліком поза меню, вибором пункту, зміною адреси або повторним натисненням кнопки (Enter і пробіл теж працюють). Ролей \`menu\` і \`menuitem\` немає: це disclosure за W3C APG. Кнопка має \`aria-expanded\` і \`aria-controls\`.
+Small screens (below \`lg\`): the items are hidden and a button named "Menu" is shown; its icon follows \`aria-expanded\`. The open menu is a \`canvas\` panel with a \`line\` border and \`rounded-card\` corners over the content; the page under it does not scroll. It closes with Escape (focus returns to the button), a click outside, choosing an item, a change of address or the button again. No \`menu\` roles: it is a disclosure as in the W3C APG.
 
-**Токени**
-- Кольори: \`ink\`, \`ink-muted\`, \`accent-deep\`, \`accent\`, \`canvas\`, \`line\`.
-- Текст: \`text-label\` з \`font-display\`.
-- Кути: \`rounded-control\` (пункти, кнопка), \`rounded-card\` (відкрите меню).
-- Відступи: кнопка \`p-4\` (поле натискання не менше 44×44), пункт \`px-4 py-4\` (на широкому \`py-2\`), риска над діями \`border-line\` і \`pt-2\`, проміжок між пунктами \`gap-2\`, поле плашки \`p-3\`.
+**Tokens**
+- Colours: \`ink\`, \`ink-muted\`, \`accent-deep\`, \`accent\`, \`canvas\`, \`line\`.
+- Text: \`text-label\` with \`font-display\`.
+- Corners: \`rounded-control\` (items, button), \`rounded-card\` (open menu).
+- Spacing: button \`p-4\` (target at least 44×44), item \`px-4 py-4\` (\`py-2\` on wide screens), a \`border-line\` rule above the actions with \`pt-2\`, gap \`gap-2\`, panel \`p-3\`.
 
-**Коли використовувати**
-Для головного меню сайту в шапці. Одне меню на сторінку. Кнопка згорнутого меню стоїть праворуч у шапці: відкрите меню вирівнюється по її правому краю.
+**When to use**
+For the main menu in the header. One menu per page. The menu button sits on the right: the open menu aligns to its right edge.
 
-**Коли не використовувати**
-Дії на кшталт «Resume» чи «LinkedIn» не роби пунктами меню: передавай кнопки в \`menuActions\`. Не став більше п'яти пунктів.
+**When not to use**
+Do not make actions such as "Resume" menu items: pass buttons to \`menuActions\`. No more than five items.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 import { Navigation } from "@/components/Navigation";
 
 <Navigation />
 \`\`\`
 
-Вузький екран дивись у Storybook через Viewport у тулбарі.
+See small screens in Storybook with Viewport in the toolbar.
 `,
       },
     },

@@ -41,6 +41,45 @@ export interface OptionColors {
   stepText?: string;
 }
 
+/** One row of "Plan vs site". */
+export interface Change {
+  topic: string;
+  planned: string;
+  now: string;
+  why: string;
+}
+
+export interface Prompt {
+  title: string;
+  prompt: string;
+  got: string;
+  changed: string;
+}
+
+export interface Changes {
+  title: string;
+  rows: Change[];
+}
+
+export interface BeforeAfter {
+  title: string;
+  figures: { caption: string; image: KitImage }[];
+  note?: string;
+}
+
+export interface Ai {
+  title: string;
+  tools: Cell[];
+  prompts: Prompt[];
+  note?: string;
+  misses: Cell[];
+}
+
+export interface Results {
+  title: string;
+  cells: Cell[];
+}
+
 /** A card of the UI Kit that shows one piece as an image. */
 export interface KitPiece {
   label: string;
@@ -87,7 +126,8 @@ export interface Solution {
 
 export interface CaseStudy {
   /** The demo site: the button in the hero and in the night block. */
-  demo: { href: string };
+  /** `label` replaces "Visit online demo" on the two buttons. */
+  demo: { href: string; label?: string };
   hero: { title: string; lead: string; scene: DeviceSceneProps };
   /** The project card on the left. */
   sidebar: {
@@ -127,7 +167,16 @@ export type SceneFrames = Omit<DeviceSceneProps, "caption" | "title">;
 
 /** The blocks the admin can put into a case text. */
 export type SectionName =
-  "overview" | "challenge" | "process" | "decisions" | "solution" | "uikit";
+  | "overview"
+  | "challenge"
+  | "process"
+  | "decisions"
+  | "solution"
+  | "uikit"
+  | "changes"
+  | "beforeafter"
+  | "ai"
+  | "results";
 
 /**
  * A case text in the order of the admin: a ready block, or the free text and
@@ -147,6 +196,10 @@ export interface CaseSections {
   decisions?: CaseStudy["decisions"];
   solution?: Solution;
   uiKit?: UiKit;
+  changes?: Changes;
+  beforeAfter?: BeforeAfter;
+  ai?: Ai;
+  results?: Results;
 }
 
 /** Everything one case page is drawn from. */

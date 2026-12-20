@@ -17,33 +17,33 @@ const meta = {
     docs: {
       description: {
         component: `
-Картка кроку процесу.
+A process step card.
 
-**Параметри**
-- \`number\`: номер.
-- \`title\`: заголовок.
-- \`text\`: текст, завжди є в розмітці.
-- \`image\`: необов'язкова картинка між заголовком і текстом (\`src\`, \`alt\`; для адреси рядком ще \`width\` і \`height\`).
-- \`code\` і \`codeLabel\`: необов'язковий блок коду й його доступна назва.
-- \`tone\`: \`canvas\` (світла) або \`ink\` (темна, \`surface-night\`).
+**Props**
+- \`number\`: the number.
+- \`title\`: the title.
+- \`text\`: the text, always in the markup.
+- \`image\`: optional picture between title and text (\`src\`, \`alt\`; for a string address also \`width\` and \`height\`).
+- \`code\` and \`codeLabel\`: optional code block and its accessible name.
+- \`tone\`: \`canvas\` (light) or \`ink\` (dark, \`surface-night\`).
 
-**Варіанти й стани**
-- default: \`canvas\`, межа \`line\`; від \`lg\` з мишею текст прозорий.
-- hover і focus: межа \`ink-muted\`, заголовок \`accent-deep\`, текст проявляється.
-- менше \`lg\` і на дотикових пристроях: текст видно завжди.
-- темна (\`tone="ink"\`): ролі кольорів перевернуті; при hover і focus заголовок \`accent\` (лайм), бо \`accent-deep\` на чорному не читається.
-- disabled немає: картка не виконує дії.
+**Variants and states**
+- default: \`canvas\`, \`line\` border; from \`lg\` with a mouse the text is transparent.
+- hover and focus: \`ink-muted\` border, \`accent-deep\` title, the text appears.
+- below \`lg\` and on touch devices: the text is always visible.
+- dark (\`tone="ink"\`): colour roles are swapped; on hover and focus the title turns \`accent\` (lime), because \`accent-deep\` is unreadable on black.
+- no disabled state: the card has no action.
 
-**Токени**
-- \`canvas\`, \`surface\` (блок коду), \`line\`, \`ink\`, \`ink-muted\`, \`accent-deep\`; \`text-caption\` (код); \`text-label\`, \`text-heading\`, \`text-body\`; \`rounded-card\`; \`p-6\`, \`gap-3\`.
+**Tokens**
+- \`canvas\`, \`surface\` (code block), \`line\`, \`ink\`, \`ink-muted\`, \`accent-deep\`; \`text-caption\` (code); \`text-label\`, \`text-heading\`, \`text-body\`; \`rounded-card\`; \`p-6\`, \`gap-3\`.
 
-**Коли використовувати**
-Для кроків у «How I work».
+**When to use**
+For the steps in "How I work".
 
-**Коли не використовувати**
-Не для посилань і кнопок.
+**When not to use**
+Not for links or buttons.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 <StepCard number={1} title="Competitor research" text="I start with competitor analysis to understand the market." />
 \`\`\`

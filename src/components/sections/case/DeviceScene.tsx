@@ -33,6 +33,8 @@ export interface DeviceSceneProps {
    * screens take the shape of the image.
    */
   fit?: "clip" | "viewport";
+  /** With `viewport`: the laptop and the phone keep the sizes of `clip`. */
+  smallPhone?: boolean;
   /** What moves. Without it, or with reduced motion, the scene stands still. */
   motion?: SceneMotion;
 }
@@ -131,9 +133,11 @@ export function DeviceScene({
   caption,
   title,
   fit = "clip",
+  smallPhone = false,
   motion,
 }: DeviceSceneProps) {
   const clip = fit === "clip";
+  const small = clip || smallPhone;
   const figureRef = useRef<HTMLElement>(null);
   const animationsRef = useRef<Animation[]>([]);
   const pausedRef = useRef(false);
@@ -229,7 +233,7 @@ export function DeviceScene({
             Pause animation: {title ?? "home page"}
           </button>
         ) : null}
-        <div className={`hidden md:block ${clip ? "w-11/12" : "w-5/6"}`}>
+        <div className={`hidden md:block ${small ? "w-11/12" : "w-5/6"}`}>
           <div className="rounded-card bg-ink p-3">
             <div
               data-screen="desktop"
@@ -248,7 +252,7 @@ export function DeviceScene({
         <div
           data-screen="mobile"
           className={`relative mx-auto aspect-phone w-1/2 overflow-hidden rounded-card border-8 border-ink bg-canvas md:absolute md:bottom-0 md:right-0 md:mx-0 ${
-            clip ? "md:w-1/5" : "md:w-1/4"
+            small ? "md:w-1/5" : "md:w-1/4"
           }`}
         >
           <Frames images={mobile} priority={clip} fill={!clip} />

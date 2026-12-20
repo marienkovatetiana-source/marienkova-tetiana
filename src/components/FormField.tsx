@@ -5,26 +5,26 @@ import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 interface FormFieldBaseProps {
   /**
-   * Підпис поля. Завжди стоїть над полем.
+   * Field label. Always above the field.
    */
   label: string;
   /**
-   * `id` поля, щоб на нього можна було послатися (наприклад, зі зведення
-   * помилок). Без нього `id` створюється автоматично.
+   * The field `id`, so that something can link to it (for example
+   * an error summary). Without it an `id` is created automatically.
    */
   id?: string;
   /**
-   * Підказка під полем. У стані помилки її замінює текст помилки.
+   * A hint under the field. In the error state the error text replaces it.
    */
   hint?: string;
   /**
-   * Стан помилки: межа поля стає `danger`, під полем з'являється
-   * іконка й текст помилки.
+   * The error state: the border turns `danger`, an icon and
+   * the error text appear under the field.
    * @default false
    */
   error?: boolean;
   /**
-   * Текст помилки під полем. Показується тільки коли `error` увімкнено.
+   * The error text under the field. Shown only when `error` is on.
    */
   errorText?: string;
 }
@@ -32,7 +32,7 @@ interface FormFieldBaseProps {
 type SingleLineProps = FormFieldBaseProps &
   Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "size"> & {
     /**
-     * Багаторядкове поле (`textarea`) замість однорядкового.
+     * A multi-line field (`textarea`) instead of a single line.
      * @default false
      */
     multiline?: false;
@@ -46,10 +46,10 @@ type MultiLineProps = FormFieldBaseProps &
 export type FormFieldProps = SingleLineProps | MultiLineProps;
 
 /**
- * Текстове поле з підписом, однорядкове або багаторядкове. Підпис над полем,
- * під ним підказка або текст помилки. Кути `rounded-control`
- * (багаторядкове: `rounded-card`), межа `ink-muted`. Кольори, текст і
- * відступи беруться з токенів `@theme`.
+ * A text field with a label, single-line or multi-line. The label is above,
+ * the hint or error below. Corners `rounded-control`
+ * (multi-line: `rounded-card`), `ink-muted` border. Colours, text and
+ * spacing come from the `@theme` tokens.
  */
 export function FormField(props: FormFieldProps) {
   const {

@@ -16,27 +16,27 @@ const meta = {
     docs: {
       description: {
         component: `
-Картка з номером, заголовком і текстом: картки секції «Approach» і картка-заклик у стосі відгуків.
+A card with a number, title and text: the Approach cards and the call to action in the reviews stack.
 
-**Параметри**
-- \`number\`: номер, необов'язковий.
+**Props**
+- \`number\`: optional number.
 - \`title\`, \`text\`.
-- \`tone\`: \`surface\` (за замовчуванням) або \`accent\` для картки-заклику, \`ink\` для темної картки-акценту (\`surface-night\`).
-- \`children\`: дія.
+- \`tone\`: \`surface\` (default), \`accent\` for a call to action, \`ink\` for a dark accent card (\`surface-night\`).
+- \`children\`: the action.
 
-**Варіанти й стани**
-Два фони. Сама не клікабельна; стани має кнопка всередині.
+**Variants and states**
+The card is not clickable; the button inside has the states.
 
-**Токени**
+**Tokens**
 - \`surface\`, \`accent\`, \`line\`, \`ink\`, \`ink-muted\`; \`text-heading\`, \`text-display\`, \`text-body\`; \`rounded-card\`; \`p-8\`, \`gap-4\`.
 
-**Коли використовувати**
-Для рішень у ряд і для картки-заклику в стосі; липкість задає секція.
+**When to use**
+For decisions in a row and for the call to action in a stack; the section makes it sticky.
 
-**Коли не використовувати**
-Не для відгуків і робіт.
+**When not to use**
+Not for reviews or projects.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 <StackCard number="01" title="Research before screens" text="..." />
 \`\`\`

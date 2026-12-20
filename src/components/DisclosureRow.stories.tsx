@@ -16,30 +16,30 @@ const meta = {
     docs: {
       description: {
         component: `
-Рядок списку, що розкривається.
+A list row that opens.
 
-**Параметри**
-- \`title\`, \`meta\`, \`children\` (текст).
+**Props**
+- \`title\`, \`meta\`, \`children\` (text).
 - \`defaultOpen\`.
 - \`disabled\`, \`disabledReason\`.
 
-**Варіанти й стани**
-- default: назва \`ink\`, значок «+».
-- hover: назва \`accent-deep\`.
-- focus: контур \`ink\`.
-- відкритий: значок «−», текст видно, \`aria-expanded\`.
-- disabled: \`aria-disabled\`, текст \`ink-muted\`, пояснення під рядком.
+**Variants and states**
+- default: \`ink\` title, "+" sign.
+- hover: \`accent-deep\` title.
+- focus: an \`ink\` outline.
+- open: "−" sign, the text is visible, \`aria-expanded\`.
+- disabled: \`aria-disabled\`, \`ink-muted\` text, the reason under the row.
 
-**Токени**
+**Tokens**
 - \`line\`, \`ink\`, \`ink-muted\`, \`accent-deep\`, \`accent\`; \`text-heading\`, \`text-caption\`, \`text-body\`; \`rounded-control\`; \`py-4\`, \`gap-4\`.
 
-**Коли використовувати**
-Список досвіду в «Experience». Можна відкрити кілька рядків.
+**When to use**
+A list of experience. Several rows can be open.
 
-**Коли не використовувати**
-Не для важливого тексту, який має бути видно одразу.
+**When not to use**
+Not for important text that must be visible at once.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 <DisclosureRow title="Content and SMM" meta="~4 years">Content and social media for a beauty salon.</DisclosureRow>
 \`\`\`

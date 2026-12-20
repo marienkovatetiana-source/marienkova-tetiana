@@ -2,65 +2,65 @@ import { Meta, ColorPalette, ColorItem, Unstyled } from "@storybook/addon-docs/b
 
 <Meta title="Foundations/Tokens" />
 
-# Токени
+# Tokens
 
-Єдине джерело значень — блок `@theme` у `src/app/globals.css`. Тут вони показані такими, як їх бачить сайт. Це чернетка v2: дивимось «на око» й виправляємо.
+The only source of values is the `@theme` block in `src/app/globals.css`. Here they look the way the site sees them.
 
-## Кольори (8 ролей)
+## Colours (8 roles)
 
 <ColorPalette>
   <ColorItem
     title="canvas"
-    subtitle="фон сторінки · bg-canvas"
+    subtitle="page background · bg-canvas"
     colors={["var(--color-canvas)"]}
   />
   <ColorItem
     title="surface"
-    subtitle="картки, поля · bg-surface"
+    subtitle="cards and fields · bg-surface"
     colors={["var(--color-surface)"]}
   />
   <ColorItem
     title="line"
-    subtitle="розділювачі й рамки карток · border-line"
+    subtitle="dividers and card borders · border-line"
     colors={["var(--color-line)"]}
   />
   <ColorItem
     title="accent"
-    subtitle="заливка основної кнопки · bg-accent"
+    subtitle="primary button fill · bg-accent"
     colors={["var(--color-accent)"]}
   />
   <ColorItem
     title="ink"
-    subtitle="текст · text-ink"
+    subtitle="text · text-ink"
     colors={["var(--color-ink)"]}
   />
   <ColorItem
     title="ink-muted"
-    subtitle="приглушений текст, межа поля · text-ink-muted"
+    subtitle="secondary text, field border · text-ink-muted"
     colors={["var(--color-ink-muted)"]}
   />
   <ColorItem
     title="accent-deep"
-    subtitle="глибокий зелений: hover пункту меню, іконка на картці · text-accent-deep"
+    subtitle="deep green: menu hover, card icon · text-accent-deep"
     colors={["var(--color-accent-deep)"]}
   />
   <ColorItem
     title="danger"
-    subtitle="помилка (запропоновано) · text-danger, border-danger"
+    subtitle="errors · text-danger, border-danger"
     colors={["var(--color-danger)"]}
   />
 </ColorPalette>
 
-## Шрифти
+## Fonts
 
 <Unstyled>
 <div className="flex flex-col gap-4">
-  <span className="block font-display text-heading">font-display — DM Sans. Заголовки, кнопки, меню, бейджі. Кирилиця: Привіт, світе.</span>
-  <span className="block font-text text-body">font-text — Inter. Описи, підписи, номери. Кирилиця: Привіт, світе.</span>
+  <span className="block font-display text-heading">font-display is DM Sans: headings, buttons, menu and badges.</span>
+  <span className="block font-text text-body">font-text is Inter: descriptions, captions and numbers.</span>
 </div>
 </Unstyled>
 
-## Розміри тексту (9)
+## Text sizes (9)
 
 <Unstyled>
 <div className="flex flex-col gap-6">
@@ -69,11 +69,11 @@ import { Meta, ColorPalette, ColorItem, Unstyled } from "@storybook/addon-docs/b
     <span className="block font-display text-display">I design and build websites</span>
   </div>
   <div>
-    <span className="block text-caption text-ink-muted">text-hero (h1 до md)</span>
+    <span className="block text-caption text-ink-muted">text-hero (h1 below md)</span>
     <span className="block font-display text-hero">I design and build websites</span>
   </div>
   <div>
-    <span className="block text-caption text-ink-muted">text-section (h2 секцій до md)</span>
+    <span className="block text-caption text-ink-muted">text-section (section h2 below md)</span>
     <span className="block font-display text-section">From problem to website</span>
   </div>
   <div>
@@ -103,7 +103,7 @@ import { Meta, ColorPalette, ColorItem, Unstyled } from "@storybook/addon-docs/b
 </div>
 </Unstyled>
 
-## Радіуси (2)
+## Radii (2)
 
 <Unstyled>
 <div className="flex flex-wrap items-center gap-6">
@@ -117,12 +117,12 @@ import { Meta, ColorPalette, ColorItem, Unstyled } from "@storybook/addon-docs/b
   </div>
   <div className="flex flex-col gap-2">
     <div className="rounded-control bg-accent px-6 py-2 font-display text-button">View work</div>
-    <span className="block text-caption">control на кнопці (pill)</span>
+    <span className="block text-caption">control on a button (pill)</span>
   </div>
 </div>
 </Unstyled>
 
-## Відступи (5 кроків і section)
+## Spacing (5 steps and section)
 
 <Unstyled>
 <div className="flex items-end gap-6">
@@ -131,13 +131,13 @@ import { Meta, ColorPalette, ColorItem, Unstyled } from "@storybook/addon-docs/b
   <div className="h-4 w-4 bg-accent" />
   <div className="h-6 w-6 bg-accent" />
   <div className="h-8 w-8 bg-accent" />
-  <span className="block text-caption text-ink-muted">кроки spacing: 2, 3, 4, 6, 8</span>
+  <span className="block text-caption text-ink-muted">spacing steps: 2, 3, 4, 6, 8</span>
 </div>
 </Unstyled>
 
-Відстань між великими секціями: `section` (спеціальний токен для сторінок).
+Space between large sections: `section`, a token for pages only.
 
-## Пропорції картинок
+## Image ratios
 
 <Unstyled>
 <div className="flex flex-wrap items-end gap-6">
@@ -160,7 +160,7 @@ import { Meta, ColorPalette, ColorItem, Unstyled } from "@storybook/addon-docs/b
 </div>
 </Unstyled>
 
-## Ефекти й нахил
+## Effects and tilt
 
 <Unstyled>
 <div className="flex flex-wrap items-center gap-6">

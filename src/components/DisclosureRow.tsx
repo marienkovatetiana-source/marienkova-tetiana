@@ -4,29 +4,29 @@ import { useId, useState } from "react";
 import type { ReactNode } from "react";
 
 export interface DisclosureRowProps {
-  /** Назва рядка. */
+  /** Row title. */
   title: string;
-  /** Додаткова позначка праворуч, наприклад тривалість. */
+  /** An extra note on the right, for example the duration. */
   meta?: string;
-  /** Текст, що розкривається. */
+  /** The text that opens. */
   children: ReactNode;
   /**
-   * Чи відкритий рядок спочатку.
+   * Whether the row starts open.
    * @default false
    */
   defaultOpen?: boolean;
   /**
-   * Вимкнений рядок: `aria-disabled`, фокус лишається, не відкривається.
+   * A disabled row: `aria-disabled`, stays focusable, does not open.
    * @default false
    */
   disabled?: boolean;
-  /** Пояснення під вимкненим рядком. */
+  /** The reason under a disabled row. */
   disabledReason?: string;
 }
 
 /**
- * Рядок списку, що розкривається. Кожен рядок відкривається окремо, тож
- * відкритими можуть бути кілька.
+ * A list row that opens. Each row opens on its own, so
+ * several can be open.
  */
 export function DisclosureRow({
   title,

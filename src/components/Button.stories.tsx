@@ -9,51 +9,51 @@ const meta = {
     docs: {
       description: {
         component: `
-Кнопка для головних дій на сторінці: «View work», «Resume», «Написати мені».
+A button for the main actions on a page: "View work", "Resume", "Write to me".
 
-**Параметри**
-- \`variant\`: \`primary\` (за замовчуванням), \`secondary\`, \`ghost\` або \`soft\`.
-- \`size\`: \`md\` (за замовчуванням) або \`lg\`.
-- \`disabled\`: вимкнена кнопка (за замовчуванням вимкнено перемикач).
-- \`disabledReason\`: пояснення під вимкненою кнопкою.
-- \`arrow\`: кругла іконка-стрілка праворуч від тексту (коло \`accent-deep\`, стрілка \`accent\`; у основної кнопки при hover кольори міняються місцями), повертається на 45° при hover і focus.
-- решта атрибутів кнопки або посилання (\`onClick\`, \`type\`, \`aria-*\`) передаються далі.
+**Props**
+- \`variant\`: \`primary\` (default), \`secondary\`, \`ghost\` or \`soft\`.
+- \`size\`: \`md\` (default) or \`lg\`.
+- \`disabled\`: a disabled button (off by default).
+- \`disabledReason\`: the explanation under a disabled button.
+- \`arrow\`: a round arrow icon after the text (\`accent-deep\` circle, \`accent\` arrow; on the primary button the colours swap on hover). It turns 45° on hover and focus.
+- other button or link attributes (\`onClick\`, \`type\`, \`aria-*\`) are passed on.
 
-**Варіанти**
-- \`primary\`: заливка \`accent\`, текст \`ink\`. Одна на блок, головна дія.
-- \`secondary\`: без заливки, межа \`ink-muted\`, текст \`ink\`. Для другорядних дій поруч з основною.
-- \`ghost\`: тільки текст \`ink-muted\`, без межі й заливки. Для третьорядних дій (LinkedIn у шапці).
-- \`soft\`: заливка \`surface\` з м'якою тінню \`shadow-soft\`. Для дії на «підложці» (Resume у шапці).
+**Variants**
+- \`primary\`: \`accent\` fill, \`ink\` text. One per block, the main action.
+- \`secondary\`: no fill, \`ink-muted\` border, \`ink\` text. For second actions next to the main one.
+- \`ghost\`: \`ink-muted\` text only, no border or fill. For third actions.
+- \`soft\`: \`surface\` fill with the soft \`shadow-soft\`. For an action in the header (Resume).
 
-**Стани**
-- default: кольори варіанта.
-- hover: основна стає \`accent-deep\` з текстом \`accent\`; другорядна, ghost і soft отримують заливку \`accent\`.
-- focus: контур \`ink\` з відступом, видно при навігації клавішею Tab.
-- натискання (active): кнопка на мить стискається до 95% (\`active:scale-95\`); при зменшеному русі стискання вимкнене.
-- Зміни стану тривають 200 мс (\`duration-200\`, \`ease-out\`), стрілка повертається за той самий час. Без GSAP, лише Tailwind.
-- disabled: \`aria-disabled\`, заливка \`surface\`, межа \`line\`, текст \`ink-muted\`. Кнопка лишається у фокусі, натискання нічого не робить, пояснення під нею зв'язане через \`aria-describedby\`.
+**States**
+- default: the colours of the variant.
+- hover: primary turns \`accent-deep\` with \`accent\` text; secondary, ghost and soft get an \`accent\` fill.
+- focus: an \`ink\` outline with an offset, visible when moving with Tab.
+- active: the button shrinks to 95% for a moment (\`active:scale-95\`); off with reduced motion.
+- State changes take 200 ms (\`duration-200\`, \`ease-out\`), the arrow turns in the same time. No GSAP, Tailwind only.
+- disabled: \`aria-disabled\`, \`surface\` fill, \`line\` border, \`ink-muted\` text. The button stays focusable, a click does nothing, and the reason is linked with \`aria-describedby\`.
 
-**Токени**
-- Кольори: \`accent\`, \`accent-deep\`, \`ink\`, \`ink-muted\`, \`canvas\`, \`surface\`, \`line\`.
-- Тінь: \`shadow-soft\` (variant \`soft\`).
-- Текст: \`text-button\`, \`font-display\`; пояснення: \`text-caption\`, \`font-text\`.
-- Кути: \`rounded-control\`.
-- Відступи: \`md\` — \`px-6 py-3\`, \`lg\` — \`px-8 py-4\`, проміжок до пояснення \`gap-2\`.
+**Tokens**
+- Colours: \`accent\`, \`accent-deep\`, \`ink\`, \`ink-muted\`, \`canvas\`, \`surface\`, \`line\`.
+- Shadow: \`shadow-soft\` (variant \`soft\`).
+- Text: \`text-button\`, \`font-display\`; the reason: \`text-caption\`, \`font-text\`.
+- Corners: \`rounded-control\`.
+- Spacing: \`md\` is \`px-6 py-3\`, \`lg\` is \`px-8 py-4\`, gap to the reason \`gap-2\`.
 
-**Коли використовувати**
-Для дії, яку виконує користувач: відкрити, надіслати. Основна кнопка одна на екран чи блок. Для переходу на сторінку чи якір дай \`href\`: це посилання з виглядом кнопки.
+**When to use**
+For an action: open, send. One primary button per screen or block. To go to a page or an anchor pass \`href\`: it is a link that looks like a button.
 
-**Коли не використовувати**
-Не став кілька основних кнопок поруч. Не вимикай кнопку без пояснення: завжди додавай \`disabledReason\`.
+**When not to use**
+Do not put several primary buttons side by side. Never disable a button without a reason: always add \`disabledReason\`.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 import { Button } from "@/components/Button";
 
 <Button variant="primary" size="lg">View work</Button>
 <Button variant="secondary">Resume</Button>
 <Button href="#work" size="lg" arrow>View work</Button>
-<Button disabled disabledReason="Заповніть форму, щоб надіслати.">Надіслати</Button>
+<Button disabled disabledReason="Fill in the form to send it.">Send</Button>
 \`\`\`
 `,
       },
@@ -70,7 +70,7 @@ import { Button } from "@/components/Button";
     arrow: { control: "boolean" },
     href: {
       control: "text",
-      description: "Порожнє значення: кнопка; з адресою: посилання.",
+      description: "Empty: a button; with an address: a link.",
     },
   },
   args: {
@@ -78,7 +78,7 @@ import { Button } from "@/components/Button";
     variant: "primary",
     size: "md",
     disabled: false,
-    disabledReason: "Заповніть форму, щоб надіслати.",
+    disabledReason: "Fill in the form to send it.",
     arrow: false,
     href: "",
   },

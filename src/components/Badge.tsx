@@ -2,20 +2,20 @@ import type { ReactNode } from "react";
 
 export interface BadgeProps {
   /**
-   * Текст бейджа.
+   * Badge text.
    */
   children: ReactNode;
   /**
-   * HTML-елемент: `p` для звичайної мітки, `h2` коли бейдж є назвою секції.
-   * Вигляд однаковий.
+   * HTML element: `p` for a plain label, `h2` when the badge names a section.
+   * The look is the same.
    * @default "p"
    */
   as?: "p" | "h2" | "span";
 }
 
 /**
- * Бейдж: мітка-«пігулка» з лаймовою крапкою. Для назв секцій і коротких
- * позначок. Один вигляд для всіх місць, де він зустрічається.
+ * Badge: a pill label with a lime dot. For section names and short
+ * notes. One look everywhere.
  */
 export function Badge({ children, as: Tag = "p" }: BadgeProps) {
   return (

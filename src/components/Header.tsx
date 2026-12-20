@@ -11,42 +11,42 @@ import type { NavigationItem } from "./Navigation";
 
 export interface HeaderProps {
   /**
-   * `id` шапки, щоб на неї можна було послатися якорем.
+   * Header `id`, so that an anchor can link to it.
    */
   id?: string;
   /**
-   * Ім'я або назва бренду.
+   * Name of the person or brand.
    */
   brandName: string;
   /**
-   * Аватар біля імені. Імпортуй картинку з теки `assets`.
+   * The avatar next to the name. Import the image from `assets`.
    */
   avatar: StaticImageData;
   /**
-   * Куди веде клік по бренду.
+   * Where the brand links.
    * @default "/"
    */
   brandHref?: string;
   /**
-   * Кнопки праворуч (наприклад, LinkedIn і Resume). На вузькому екрані
-   * переходять у згорнуте меню.
+   * Buttons on the right (for example Resume). On small screens
+   * they move into the collapsed menu.
    */
   actions?: ReactNode;
   /**
-   * Пункти меню, якщо на сторінці вони інші, ніж за замовчуванням.
+   * Menu items, if a page needs different ones.
    */
   navItems?: NavigationItem[];
   /**
-   * `id` активного пункту меню (див. `Navigation`).
+   * `id` of the active menu item (see `Navigation`).
    */
   navActiveId?: string;
 }
 
 /**
- * Шапка сайту: бренд (аватар і ім'я), навігація, кнопки дій. Липка,
- * з ефектом матового скла (`bg-canvas` з прозорістю й `backdrop-blur-glass`).
- * Ховається при прокручуванні вниз і з'являється при прокручуванні вгору
- * чи коли на неї переходить фокус.
+ * Site header: brand (avatar and name), navigation and actions. Sticky,
+ * with frosted glass (`bg-canvas` with transparency and `backdrop-blur-glass`).
+ * Hides on scroll down and returns on scroll up
+ * or when it gets focus.
  */
 export function Header({
   id,

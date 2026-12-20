@@ -19,7 +19,7 @@ async function Picture({ src, alt }: { src: string; alt?: string }) {
       height={image.height}
       alt={alt ?? ""}
       sizes="(min-width: 1024px) 66vw, 100vw"
-      className="h-auto w-full rounded-card bg-line"
+      className="h-auto w-full"
     />
   );
 }

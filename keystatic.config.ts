@@ -262,6 +262,64 @@ const caseBlocks = {
       }),
     },
   }),
+  changes: block({
+    label: "Plan vs site",
+    description: "What was planned, what is on the site and why it changed.",
+    schema: {
+      title: fields.text({ label: "Heading", validation: { isRequired: true } }),
+      rows: fields.array(
+        fields.object({
+          topic: fields.text({ label: "What it is about", validation: { isRequired: true } }),
+          planned: fields.text({ label: "Planned", multiline: true, validation: { isRequired: true } }),
+          now: fields.text({ label: "On the site", multiline: true, validation: { isRequired: true } }),
+          why: fields.text({ label: "Why", multiline: true, validation: { isRequired: true } }),
+        }),
+        { label: "Changes", itemLabel: (props) => props.fields.topic.value },
+      ),
+    },
+  }),
+  beforeafter: block({
+    label: "Before and after",
+    description: "Two pictures side by side and one note under them.",
+    schema: {
+      title: fields.text({ label: "Heading", validation: { isRequired: true } }),
+      figures: fields.array(
+        fields.object({
+          caption: fields.text({ label: "Caption", validation: { isRequired: true } }),
+          ...pictureFields,
+        }),
+        { label: "Pictures", itemLabel: (props) => props.fields.caption.value },
+      ),
+      note: fields.text({ label: "Note", multiline: true }),
+    },
+  }),
+  ai: block({
+    label: "Working with AI",
+    description: "Tools, real prompts and where AI did not help.",
+    schema: {
+      title: fields.text({ label: "Heading", validation: { isRequired: true } }),
+      tools: cellList("Tools"),
+      prompts: fields.array(
+        fields.object({
+          title: fields.text({ label: "Title", validation: { isRequired: true } }),
+          prompt: fields.text({ label: "My prompt", multiline: true, validation: { isRequired: true } }),
+          got: fields.text({ label: "What I got", multiline: true, validation: { isRequired: true } }),
+          changed: fields.text({ label: "What I changed", multiline: true, validation: { isRequired: true } }),
+        }),
+        { label: "Prompts", itemLabel: (props) => props.fields.title.value },
+      ),
+      note: fields.text({ label: "Note under the prompts" }),
+      misses: cellList("Where AI did not help"),
+    },
+  }),
+  results: block({
+    label: "Results",
+    description: "Cards with the outcome: how to measure it, what to do differently.",
+    schema: {
+      title: fields.text({ label: "Heading", validation: { isRequired: true } }),
+      cells: cellList("Results"),
+    },
+  }),
   uikit: block({
     label: "UI Kit",
     description: "The key pieces with their states, and accessibility.",

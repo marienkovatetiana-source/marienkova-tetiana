@@ -16,25 +16,25 @@ const meta = {
     docs: {
       description: {
         component: `
-Лічильник стосу «01 / 03».
+A stack counter "01 / 03".
 
-**Параметри**
-- \`current\`: поточний номер.
-- \`total\`: всього.
+**Props**
+- \`current\`: the current number.
+- \`total\`: how many in all.
 
-**Варіанти й стани**
-Варіант один, не клікабельний. Прихований від скрінрідера.
+**Variants and states**
+One variant, not clickable. Hidden from screen readers.
 
-**Токени**
+**Tokens**
 - \`ink\`, \`ink-muted\`; \`text-display\`, \`font-display\`.
 
-**Коли використовувати**
-Поруч зі стосом від \`lg\`.
+**When to use**
+Next to a stack from \`lg\`.
 
-**Коли не використовувати**
-Не як єдине джерело номера: номери мають бути в картках.
+**When not to use**
+Not as the only source of the number: the cards must have numbers.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 <StackCounter current={1} total={3} />
 \`\`\`

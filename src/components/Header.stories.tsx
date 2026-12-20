@@ -13,33 +13,33 @@ const meta = {
     docs: {
       description: {
         component: `
-Шапка сайту: бренд (аватар і ім'я), навігація, кнопки дій. Липка, з ефектом матового скла.
+Site header: brand (avatar and name), navigation and action buttons. Sticky, with a frosted glass effect.
 
-**Параметри**
-- \`id\`: \`id\` шапки для якоря.
-- \`brandName\`: ім'я або назва бренду.
-- \`avatar\`: аватар, картинка з теки \`assets\`.
-- \`brandHref\`: куди веде клік по бренду (за замовчуванням \`/\`; на цій сторінці бренд отримує \`aria-current="page"\`).
-- \`actions\`: кнопки праворуч, наприклад дві \`Button\` з \`href\`.
+**Props**
+- \`id\`: header \`id\` for an anchor.
+- \`brandName\`: name of the person or brand.
+- \`avatar\`: an image from the \`assets\` folder.
+- \`brandHref\`: where the brand links (\`/\` by default; on that page the brand gets \`aria-current="page"\`).
+- \`actions\`: buttons on the right, for example two \`Button\` with \`href\`.
 
-**Варіанти й стани**
-Варіант один. Бренд має hover (підкреслення) і focus (контур \`ink\` з відступом). Пункти меню й кнопки мають свої стани. На вузькому екрані (менше брейкпоінта \`lg\`) лишаються аватар та ім'я, а меню згортається в кнопку; \`actions\` переходять у відкрите меню. Шапка ховається при прокручуванні вниз і з'являється при прокручуванні вгору чи отриманні фокуса. Вузький екран дивись через Viewport у тулбарі.
+**Variants and states**
+One variant. The brand has hover (underline) and focus (\`ink\` outline). Menu items and buttons have their own states. Below \`lg\` the avatar and name stay, the menu collapses into a button and \`actions\` move into the open menu. The header hides on scroll down and returns on scroll up or on focus. See small screens with Viewport in the toolbar.
 
-**Токени**
-- Кольори: \`canvas\` з прозорістю (скло), \`line\`, \`ink\`.
-- Ефекти: \`backdrop-blur-glass\` (токен \`--blur-glass\`).
-- Текст: \`text-label\`, \`font-display\`.
-- Кути: \`rounded-card\` (шапка), \`rounded-control\` (аватар).
-- Пропорція аватара: \`aspect-avatar\`.
-- Відступи: \`px-3 py-2\`, проміжки \`gap-3\`, \`gap-6\`.
+**Tokens**
+- Colours: \`canvas\` with transparency (glass), \`line\`, \`ink\`.
+- Effects: \`backdrop-blur-glass\` (token \`--blur-glass\`).
+- Text: \`text-label\`, \`font-display\`.
+- Corners: \`rounded-card\` (header), \`rounded-control\` (avatar).
+- Avatar ratio: \`aspect-avatar\`.
+- Spacing: \`px-3 py-2\`, gaps \`gap-3\`, \`gap-6\`.
 
-**Коли використовувати**
-Одна шапка на сторінку, зверху. Липка: повертається, щойно починаєш прокручувати вгору.
+**When to use**
+One header per page, at the top. Sticky: it returns as soon as you scroll up.
 
-**Коли не використовувати**
-Не клади в шапку більше двох кнопок дій і більше п'яти пунктів меню.
+**When not to use**
+No more than two action buttons and five menu items.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 import avatar from "@/assets/avatar.jpg";
 import { Header } from "@/components/Header";

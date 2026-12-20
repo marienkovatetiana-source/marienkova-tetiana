@@ -3,33 +3,33 @@ import type { StaticImageData } from "next/image";
 
 export interface PortraitCardProps {
   /**
-   * Портрет. Імпортуй картинку з теки `assets`.
+   * Portrait. Import the image from `assets`.
    */
   image: StaticImageData;
   /**
-   * Alt-текст портрета.
+   * Alt text of the portrait.
    */
   alt: string;
   /**
-   * Ім'я на плашці внизу.
+   * Name on the plate at the bottom.
    */
   name: string;
   /**
-   * Роль під іменем. Без неї на плашці лишається тільки ім'я.
+   * Role under the name. Without it the plate shows only the name.
    */
   role?: string;
   /**
-   * Нахил картки. Вимикай, коли кілька фото стоять поруч.
+   * Card tilt. Turn it off when several photos stand side by side.
    * @default true
    */
   tilt?: boolean;
 }
 
 /**
- * Картка з портретом: фото за пропорцією `aspect-portrait`, нахил
- * `tilt-card` (вимикається `tilt={false}`), плашка з іменем і роллю з ефектом матового скла.
- * Кути `rounded-card`. Навколо потрібен запас місця: нахилена картка
- * виступає за свою рамку.
+ * A portrait card: photo in `aspect-portrait`, `tilt-card` tilt
+ * (off with `tilt={false}`), a frosted glass plate with name and role.
+ * Corners `rounded-card`. Leave room around it: a tilted card
+ * goes past its frame.
  */
 export function PortraitCard({
   image,

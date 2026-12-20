@@ -5,33 +5,33 @@ import { Button } from "./Button";
 
 export interface ReviewCardProps {
   /**
-   * Головна думка відгуку: одна-дві фрази, дослівно з тексту. Показується
-   * крупно в лапках.
+   * The main thought of the review: one or two sentences, word for word. Shown
+   * large, in quotation marks.
    */
   highlight: string;
   /**
-   * Повний текст відгуку. Порожній рядок у тексті починає новий абзац.
+   * The full review. An empty line starts a new paragraph.
    */
   quote: string;
   /**
-   * Ім'я автора відгуку.
+   * Author name.
    */
   name: string;
   /**
-   * Роль автора: посада й компанія чи тип бізнесу.
+   * Author role: position and company or type of business.
    */
   role: string;
   /**
-   * Адреса, де відгук можна перевірити (рекомендація на LinkedIn). Без неї
-   * посилання немає.
+   * Address where the review can be checked (LinkedIn recommendation). Without it
+   * there is no link.
    */
   sourceHref?: string;
 }
 
 /**
- * Картка відгуку замовника: крупна цитата, ім'я, роль і повний текст. Менше
- * `md` повний текст згорнутий і відкривається кнопкою.
- * Заливка `surface`, межа `line`, кути `rounded-card`.
+ * A client review card: a large quote, name, role and full text. Below
+ * `md` the full text is folded and opens with a button.
+ * `surface` fill, `line` border, `rounded-card` corners.
  */
 export function ReviewCard({
   highlight,

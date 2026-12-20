@@ -138,6 +138,23 @@ export async function getAdminSections(
     };
   }
 
+  if (blocks.changes) sections.changes = blocks.changes;
+  if (blocks.ai) sections.ai = blocks.ai;
+  if (blocks.results) sections.results = blocks.results;
+  if (blocks.beforeafter) {
+    const { title, figures, note } = blocks.beforeafter;
+    sections.beforeAfter = {
+      title,
+      figures: await Promise.all(
+        figures.map(async (figure) => ({
+          caption: figure.caption,
+          image: await kitImage(slug, figure.image, figure.imageAlt),
+        })),
+      ),
+      ...(note ? { note } : {}),
+    };
+  }
+
   if (blocks.uikit) {
     const kit = blocks.uikit;
     sections.uiKit = {

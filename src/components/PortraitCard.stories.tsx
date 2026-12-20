@@ -17,34 +17,34 @@ const meta = {
     docs: {
       description: {
         component: `
-Картка з портретом для головного екрана: фото, нахил, плашка з іменем і, за потреби, роллю.
+A portrait card for the first screen: photo, tilt, a name plate and, if needed, a role.
 
-**Параметри**
-- \`image\`: портрет, картинка з теки \`assets\`.
-- \`alt\`: alt-текст портрета.
-- \`name\`: ім'я на плашці.
-- \`role\`: роль під іменем, необов'язкова. На головній її не передають: роль уже є в \`Badge\`.
-- \`tilt\`: нахил картки, за замовчуванням увімкнений.
+**Props**
+- \`image\`: the portrait, an image from \`assets\`.
+- \`alt\`: alt text of the portrait.
+- \`name\`: name on the plate.
+- \`role\`: optional role under the name. Not passed on the home page: the \`Badge\` already says it.
+- \`tilt\`: card tilt, on by default.
 
-**Варіанти й стани**
-З нахилом і без (\`tilt\`), інтерактивних станів немає (картка не клікабельна).
+**Variants and states**
+With or without tilt (\`tilt\`); no interactive states (the card is not clickable).
 
-**Токени**
-- Кольори: \`surface\` (поки фото завантажується), \`line\`, \`canvas\` з прозорістю (плашка), \`ink\`, \`ink-muted\`.
-- Нахил: \`tilt-card\` (токен \`--tilt-card\`).
-- Ефекти: \`backdrop-blur-glass\` (\`--blur-glass\`).
-- Пропорція: \`aspect-portrait\`.
-- Кути: \`rounded-card\`.
-- Текст: ім'я \`text-heading\` з \`font-display\`, роль \`text-caption\` з \`font-text\`.
-- Відступи: плашка \`px-4 py-3\`, \`gap-2\`, відступ від краю \`inset-x-3 bottom-3\`.
+**Tokens**
+- Colours: \`surface\` (while the photo loads), \`line\`, \`canvas\` with transparency (plate), \`ink\`, \`ink-muted\`.
+- Tilt: \`tilt-card\` (token \`--tilt-card\`).
+- Effects: \`backdrop-blur-glass\` (\`--blur-glass\`).
+- Ratio: \`aspect-portrait\`.
+- Corners: \`rounded-card\`.
+- Text: name \`text-heading\` with \`font-display\`, role \`text-caption\` with \`font-text\`.
+- Spacing: plate \`px-4 py-3\`, \`gap-2\`, offset \`inset-x-3 bottom-3\`.
 
-**Коли використовувати**
-З нахилом: один раз на першому екрані поруч із заголовком; дай навколо запас місця, бо нахилена картка виступає за свою рамку. Без нахилу: кілька фото в ряд (сторінка «Про мене»).
+**When to use**
+With tilt: once on the first screen next to the heading; leave room around it, because a tilted card goes past its frame. Without tilt: several photos in a row (About page).
 
-**Коли не використовувати**
-Не для списку проєктів (там \`WorkCard\`).
+**When not to use**
+Not for a list of projects (use \`WorkCard\`).
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 import portrait from "@/assets/portrait.jpg";
 import { PortraitCard } from "@/components/PortraitCard";

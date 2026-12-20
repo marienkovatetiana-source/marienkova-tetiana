@@ -2,19 +2,19 @@ import Image from "next/image";
 import type { StaticImageData } from "next/image";
 
 export interface StepCardProps {
-  /** Номер кроку. */
+  /** Step number. */
   number: number;
-  /** Заголовок кроку. */
+  /** Step title. */
   title: string;
   /**
-   * Текст кроку. Завжди є в розмітці. Від `lg` з мишею видимий при наведенні
-   * й фокусі; на вужчих екранах і на дотикових пристроях видимий завжди.
+   * Step text. Always in the markup. From `lg` with a mouse it shows on hover
+   * and focus; on narrower screens and touch devices it is always visible.
    */
   text: string;
   /**
-   * Картинка між заголовком і текстом (наприклад, кадр з Figma). Для
-   * імпортованої картинки `width` і `height` не потрібні, для адреси
-   * рядком обов'язкові. `alt` описує, що на картинці.
+   * A picture between title and text (for example a Figma frame). An
+   * imported image needs no `width` and `height`, a string address
+   * requires them. `alt` says what is in the picture.
    */
   image?: {
     src: StaticImageData | string;
@@ -23,21 +23,21 @@ export interface StepCardProps {
     height?: number;
   };
   /**
-   * Уривок коду між заголовком і текстом. Рядки розділяються переносом.
-   * `codeLabel` — доступна назва блоку.
+   * A code snippet between title and text. Lines are split by line breaks.
+   * `codeLabel` is the accessible name of the block.
    */
   code?: string;
   codeLabel?: string;
   /**
-   * `canvas` — світла картка, `ink` — темна (`surface-night`).
+   * `canvas`: a light card, `ink`: a dark one (`surface-night`).
    * @default "canvas"
    */
   tone?: "canvas" | "ink";
 }
 
 /**
- * Картка кроку: номер угорі праворуч, заголовок, необов'язкові картинка чи
- * код, текст, що відкривається.
+ * A step card: number at the top right, title, optional picture or
+ * code, text that opens.
  */
 export function StepCard({
   number,

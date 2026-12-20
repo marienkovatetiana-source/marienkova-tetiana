@@ -1,19 +1,19 @@
 import { Tag } from "./Tag";
 
 export interface ServiceCellProps {
-  /** Дрібна мітка зверху; показується великими літерами. */
+  /** A small label on top, shown in capitals. */
   label: string;
-  /** Назва напряму. */
+  /** Name of the service. */
   title: string;
-  /** Один рядок опису. */
+  /** One line of description. */
   description: string;
-  /** Теги під описом, наприклад інструменти напряму. Не клікабельні. */
+  /** Tags under the description, for example tools. Not clickable. */
   tags?: string[];
 }
 
 /**
- * Клітинка сітки сервісів: мітка, назва, опис і за потреби теги знизу. Не клікабельна. Лінії між
- * клітинками й рамку задає сітка в секції.
+ * A cell of the services grid: label, title, description and optional tags. Not clickable. The lines
+ * between cells and the frame come from the grid of the section.
  */
 export function ServiceCell({
   label,

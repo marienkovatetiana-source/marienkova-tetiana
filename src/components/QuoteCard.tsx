@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
 
 export interface QuoteCardProps {
-  /** Текст цитати. */
+  /** Quote text. */
   quote: string;
-  /** Дія під цитатою, наприклад `Button variant="soft"`. */
+  /** The action under the quote, for example `Button variant="soft"`. */
   children?: ReactNode;
 }
 
 /**
- * Картка-цитата: великий рядок і дія під ним. Не клікабельна.
+ * A quote card: a large line and an action under it. Not clickable.
  */
 export function QuoteCard({ quote, children }: QuoteCardProps) {
   return (

@@ -6,6 +6,7 @@ import type { CaseFromAdmin, SceneFrames } from "./types";
 import { okvadaCase } from "./okvada";
 import { solutionFrames as okvadaFrames } from "./okvada/solution";
 import { plantinCase } from "./plantin";
+import { portfolioCase } from "./portfolio";
 import { solutionFrames as plantinFrames } from "./plantin/solution";
 import { viseoriCase } from "./viseori";
 import { solutionFrames as viseoriFrames } from "./viseori/solution";
@@ -17,4 +18,5 @@ export const codeCases: Record<
   okvada: { study: okvadaCase, frames: okvadaFrames },
   viseori: { study: viseoriCase, frames: viseoriFrames },
   "plantin-beauty": { study: plantinCase, frames: plantinFrames },
+  portfolio: { study: portfolioCase, frames: [] },
 };

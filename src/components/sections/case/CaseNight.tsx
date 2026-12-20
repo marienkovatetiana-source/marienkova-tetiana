@@ -21,7 +21,7 @@ export function CaseNight({
           arrow
           className="w-full flex-none whitespace-nowrap lg:w-auto"
         >
-          Visit online demo
+          {demo.label ?? "Visit online demo"}
         </Button>
       </Reveal>
     </section>

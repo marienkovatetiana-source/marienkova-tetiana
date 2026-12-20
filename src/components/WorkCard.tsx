@@ -6,60 +6,60 @@ import { Tag } from "./Tag";
 
 export interface WorkCardProps {
   /**
-   * Назва роботи.
+   * Project title.
    */
   title: string;
   /**
-   * Короткий опис: тип проєкту одним рядком.
+   * Short description: the type of project in one line.
    */
   description: string;
   /**
-   * Обкладинка. Картинка дизайну: імпорт з теки `assets`. Обкладинка кейсу з
-   * адмінки: об'єкт `{ src, width, height }` з реальними розмірами файла в
+   * The cover. A design image: import from `assets`. A cover from the
+   * admin: `{ src, width, height }` with the real size of the file in
    * `public/images/work/`.
    */
   cover: StaticImageData;
   /**
-   * Alt-текст обкладинки. За замовчуванням порожній: обкладинка
-   * декоративна, бо назва вже є в тексті посилання.
+   * Alt text of the cover. Empty by default: the cover is
+   * decorative, because the title is already in the link text.
    * @default ""
    */
   coverAlt?: string;
   /**
-   * Роль у проєкті. Показується внизу картки разом із роком.
+   * Role in the project. Shown at the bottom with the year.
    */
   role?: string;
   /**
-   * Рік проєкту. Показується внизу картки разом із роллю.
+   * Year of the project. Shown at the bottom with the role.
    */
   year?: number;
   /**
-   * Куди веде картка (сторінка кейсу).
+   * Where the card leads (the case page).
    */
   href: string;
   /**
-   * Розкладка: `stacked` — обкладинка над текстом; `wide` — від `lg`
-   * обкладинка й текст поруч; `sheet` — «аркуш» із загнутим кутом,
-   * кольоровим фоном і тегами; `sheet-wide` — такий самий «аркуш», але від
-   * `lg` текст ліворуч, а обкладинка праворуч (для картки на всю ширину).
+   * Layout: `stacked` is cover above text; `wide` puts them side by side`
+   * from `lg`; `sheet` is a card with a folded corner,
+   * coloured background and tags; `sheet-wide` is the same, but from
+   * `lg` the text is left and the cover right (for a full-width card).
    * @default "stacked"
    */
   layout?: "stacked" | "wide" | "sheet" | "sheet-wide";
   /**
-   * Фон «аркуша». Діє з `layout="sheet"` і `"sheet-wide"`.
+   * Sheet background. Works with `layout="sheet"` and `"sheet-wide"`.
    * @default "surface"
    */
   tone?: "surface" | "accent" | "ink";
   /**
-   * Теги внизу «аркуша». Діє з `layout="sheet"` і `"sheet-wide"`.
+   * Tags at the bottom of the sheet. Works with `layout="sheet"` and `"sheet-wide"`.
    */
   tags?: string[];
   /**
-   * Показати обкладинку на екрані ноутбука. Обкладинка — звичайний скріншот
-   * сайту (приблизно 16:10), рамка ноутбука нерухома й лежить поверх.
-   * Картка не малює сіру підкладку: екран на ширину вмісту картки, основання
-   * (клавіатура) доходить до країв картки. Скріншот усередині екрана дрейфує
-   * при скролі, як звичайна обкладинка. Діє з `layout="sheet"` і
+   * Show the cover on a laptop screen. The cover is a normal screenshot
+   * of the site (about 16:10), the laptop frame stands still on top.
+   * The card draws no grey plate: the screen is as wide as the content,
+   * the base reaches the card edges. The screenshot inside drifts
+   * on scroll, like a normal cover. Works with `layout="sheet"` and
    * `"sheet-wide"`.
    * @default false
    */
@@ -100,9 +100,9 @@ function Arrow() {
 }
 
 /**
- * Картка роботи: обкладинка, назва, короткий опис. Уся картка — одне
- * посилання. Кути `rounded-card`, обкладинка за пропорцією `aspect-cover`,
- * на обкладинці кругла іконка-стрілка (скло з `accent`, колір `accent-deep`).
+ * A work card: cover, title, short description. The whole card is one
+ * link. `rounded-card` corners, cover in `aspect-cover`,
+ * a round arrow icon on the cover (`accent` glass, `accent-deep` colour).
  */
 export function WorkCard({
   title,

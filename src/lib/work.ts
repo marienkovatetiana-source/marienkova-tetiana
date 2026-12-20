@@ -179,6 +179,23 @@ export interface CaseBlocks {
     comparison?: (BlockPicture & { caption: string })[];
     comparisonNote?: string;
   };
+  changes?: {
+    title: string;
+    rows: { topic: string; planned: string; now: string; why: string }[];
+  };
+  beforeafter?: {
+    title: string;
+    figures: (BlockPicture & { caption: string })[];
+    note?: string;
+  };
+  ai?: {
+    title: string;
+    tools: BlockCell[];
+    prompts: { title: string; prompt: string; got: string; changed: string }[];
+    note?: string;
+    misses: BlockCell[];
+  };
+  results?: { title: string; cells: BlockCell[] };
   uikit?: {
     lead: string;
     colors: { name: string; value: string }[];
@@ -208,6 +225,10 @@ const sectionNames: SectionName[] = [
   "decisions",
   "solution",
   "uikit",
+  "changes",
+  "beforeafter",
+  "ai",
+  "results",
 ];
 
 /** A paragraph with nothing in it: the editor leaves one at the end. */

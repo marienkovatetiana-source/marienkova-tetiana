@@ -9,28 +9,28 @@ const meta = {
     docs: {
       description: {
         component: `
-Бейдж: мітка-«пігулка» з лаймовою крапкою. Використовується як назва секції («Selected work») і як коротка позначка («UI/UX Designer & Web Developer»). Вигляд один, щоб усі назви секцій були однакові.
+Badge: a pill label with a lime dot. It names a section ("Selected work") or adds a short note ("UI/UX Designer & Web Developer"). One look, so all section names match.
 
-**Параметри**
-- \`children\`: текст бейджа.
-- \`as\`: HTML-елемент, \`p\` (за замовчуванням), \`h2\` або \`span\`. \`h2\` ставлять, коли бейдж є назвою секції: вигляд не змінюється.
+**Props**
+- \`children\`: badge text.
+- \`as\`: HTML element, \`p\` (default), \`h2\` or \`span\`. Use \`h2\` when the badge names a section: the look stays the same.
 
-**Варіанти й стани**
-Варіант один. Бейдж не інтерактивний, тому станів hover, focus і disabled немає.
+**Variants and states**
+One variant. The badge is not interactive, so it has no hover, focus or disabled state.
 
-**Токени**
-- Кольори: \`canvas\` (заливка), \`line\` (межа й обідок крапки), \`accent\` (крапка), \`ink\` (текст).
-- Текст: \`text-label\` з \`font-display\`.
-- Кути: \`rounded-control\`.
-- Відступи: \`py-2 pl-3 pr-4\`, проміжок \`gap-2\`, крапка \`h-3 w-3\`.
+**Tokens**
+- Colours: \`canvas\` (fill), \`line\` (border and dot ring), \`accent\` (dot), \`ink\` (text).
+- Text: \`text-label\` with \`font-display\`.
+- Corners: \`rounded-control\`.
+- Spacing: \`py-2 pl-3 pr-4\`, gap \`gap-2\`, dot \`h-3 w-3\`.
 
-**Коли використовувати**
-Як назва кожної секції сторінки й як роль біля заголовка героя. Не міняй стиль для окремих секцій.
+**When to use**
+As the name of every page section and as the role next to the hero heading. Do not restyle it for one section.
 
-**Коли не використовувати**
-Не для кнопок і посилань (там \`Button\`), не для довгого тексту.
+**When not to use**
+Not for buttons or links (use \`Button\`), not for long text.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 import { Badge } from "@/components/Badge";
 

@@ -16,31 +16,31 @@ const meta = {
     docs: {
       description: {
         component: `
-Картка відгуку замовника: крупна цитата, ім'я й роль автора, повний текст. Для секції відгуків.
+A client review card: a large quote, the author name and role, the full text. For the reviews section.
 
-**Параметри**
-- \`highlight\`: головна думка, одна-дві фрази дослівно з відгуку.
-- \`quote\`: повний текст відгуку.
-- \`name\`: ім'я автора.
-- \`role\`: роль автора (посада й компанія чи тип бізнесу).
-- \`sourceHref\`: необов'язкова адреса, де відгук можна перевірити; під роллю (від \`md\` праворуч від автора) з'являється посилання «View on LinkedIn» (\`Button\` ghost, у новій вкладці). Лише для відгуків, які там справді є.
+**Props**
+- \`highlight\`: the main thought, one or two sentences word for word from the review.
+- \`quote\`: the full review.
+- \`name\`: author name.
+- \`role\`: author role (position and company or type of business).
+- \`sourceHref\`: optional address where the review can be checked; it adds a "View on LinkedIn" link (\`Button\` ghost, new tab). Only for reviews that are really there.
 
-**Варіанти й стани**
-Варіант один. Сама картка не клікабельна. Менше \`md\` повний текст згорнутий, його відкриває кнопка «Read full review» (\`Button\` secondary, \`aria-expanded\`; стани default, hover, focus). Відкрита кнопка має назву «Show less». Від \`md\` текст видно завжди, кнопки немає. Вимкненого стану немає: картка без тексту не показується.
+**Variants and states**
+One variant. The card is not clickable. Below \`md\` the full text is folded and opens with "Read full review" (\`Button\` secondary, \`aria-expanded\`; default, hover, focus). The open button says "Show less". From \`md\` the text is always visible. There is no disabled state: a card without text is not shown.
 
-**Токени**
-- Кольори: \`surface\` (заливка), \`line\` (межа), \`ink\`, \`ink-muted\`.
-- Текст: цитата \`text-lead\` з \`font-display\`; відгук \`text-body\` з \`font-text\`; ім'я \`text-label\` з \`font-display\`; роль \`text-caption\` з \`font-text\`.
-- Кути: \`rounded-card\`.
-- Відступи: поле картки \`p-6\`, проміжок \`gap-6\` між блоками, \`pt-6\` під лінією над повним текстом, \`gap-2\` між іменем і роллю.
+**Tokens**
+- Colours: \`surface\` (fill), \`line\` (border), \`ink\`, \`ink-muted\`.
+- Text: quote \`text-lead\` with \`font-display\`; review \`text-body\` with \`font-text\`; name \`text-label\`; role \`text-caption\`.
+- Corners: \`rounded-card\`.
+- Spacing: card \`p-6\`, \`gap-6\` between blocks, \`pt-6\` under the line above the full text, \`gap-2\` between name and role.
 
-**Коли використовувати**
-У секції відгуків: від \`md\` картки складаються стосом (липкість задає секція), на вузькому екрані йдуть одна під одною. Картка займає всю висоту обгортки.
+**When to use**
+In the reviews section: from \`md\` the cards stack (the section makes them sticky), on small screens they follow one another. The card fills the height of its wrapper.
 
-**Коли не використовувати**
-Не для проєктів (там \`WorkCard\`). Крім кнопки розкриття й посилання на джерело, не додавай у картку інших кнопок чи посилань.
+**When not to use**
+Not for projects (use \`WorkCard\`). Add no other buttons or links besides the open button and the source link.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 import { ReviewCard } from "@/components/ReviewCard";
 

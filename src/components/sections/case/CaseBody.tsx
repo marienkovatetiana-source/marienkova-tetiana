@@ -2,10 +2,14 @@ import { Fragment } from "react";
 import type { CaseRender, SectionName } from "@/data/cases/types";
 import { Reveal } from "../Reveal";
 import { WorkTextPart } from "../WorkMarkdoc";
+import { CaseAi } from "./CaseAi";
+import { CaseBeforeAfter } from "./CaseBeforeAfter";
 import { CaseChallenge } from "./CaseChallenge";
+import { CaseChanges } from "./CaseChanges";
 import { CaseDecisions } from "./CaseDecisions";
 import { CaseOverview } from "./CaseOverview";
 import { CaseProcess } from "./CaseProcess";
+import { CaseResults } from "./CaseResults";
 import { CaseSidebar } from "./CaseSidebar";
 import { CaseSolution } from "./CaseSolution";
 import { CaseUiKit } from "./CaseUiKit";
@@ -19,6 +23,10 @@ const labels: Record<SectionName, string> = {
   decisions: "Decisions",
   solution: "Solution",
   uikit: "UI Kit",
+  changes: "Plan vs site",
+  beforeafter: "Before and after",
+  ai: "Working with AI",
+  results: "Results",
 };
 
 // Two columns: the left one is sticky from lg. The right one follows the
@@ -69,6 +77,22 @@ export function CaseBody({
         );
       case "uikit":
         return study.uiKit && <CaseUiKit number={number} {...study.uiKit} />;
+      case "changes":
+        return (
+          study.changes && <CaseChanges number={number} {...study.changes} />
+        );
+      case "beforeafter":
+        return (
+          study.beforeAfter && (
+            <CaseBeforeAfter number={number} {...study.beforeAfter} />
+          )
+        );
+      case "ai":
+        return study.ai && <CaseAi number={number} {...study.ai} />;
+      case "results":
+        return (
+          study.results && <CaseResults number={number} {...study.results} />
+        );
     }
   }
 

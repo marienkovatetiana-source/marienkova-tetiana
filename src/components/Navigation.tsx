@@ -6,28 +6,28 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 export interface NavigationItem {
-  /** Стабільний ідентифікатор пункту; за ним визначається активний. */
+  /** A stable item id; the active item is found by it. */
   id: string;
-  /** Текст пункту. */
+  /** Item text. */
   label: string;
-  /** Адреса сторінки або якір (`/#contact`), куди веде пункт. */
+  /** Page address or anchor (`/#contact`) the item leads to. */
   href: string;
 }
 
 export interface NavigationProps {
   /**
-   * Пункти меню. За замовчуванням: Work (веде на сторінку `/work`), About (на `/about`), Contact (на `/contact`).
+   * Menu items. By default: Work (`/work`), About (`/about`), Contact (`/contact`).
    */
   items?: NavigationItem[];
   /**
-   * Додаткові дії у згорнутому меню під пунктами (наприклад, Resume і
-   * LinkedIn). Від `lg` не показуються.
+   * Extra actions in the collapsed menu under the items (for example
+   * Resume). Hidden from `lg`.
    */
   menuActions?: ReactNode;
   /**
-   * `id` пункту, який вважається активним, незалежно від адреси. Потрібен
-   * сторінкам, що належать до розділу, але мають іншу адресу (кейс робіт
-   * позначає Work). Без нього активний пункт визначається за адресою.
+   * `id` of an item that counts as active whatever the address. For
+   * pages that belong to a section but have another address (a case
+   * marks Work). Without it the address decides.
    */
   activeId?: string;
 }
@@ -50,11 +50,11 @@ export function currentPath(pathname: string | null) {
 const wideScreen = "(min-width: 64rem)";
 
 /**
- * Навігація сайту. На широкому екрані пункти стоять у ряд. На вузькому
- * меню згортається в кнопку; відкрите меню лежить поверх контенту, не
- * зсуває сторінку, а сторінка під ним не прокручується. Закривається клавішею Escape, кліком поза меню або
- * вибором пункту, а також коли змінюється адреса. Активний пункт — той,
- * чия адреса збігається з поточною сторінкою.
+ * Site navigation. A row on wide screens. On small ones the menu
+ * collapses into a button; the open menu lies over the content, does not
+ * move the page, and the page under it does not scroll. It closes with Escape, a click outside,
+ * choosing an item or a change of address. The active item is the one
+ * whose address matches the current page.
  */
 export function Navigation({
   items = defaultItems,

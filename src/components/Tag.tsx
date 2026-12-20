@@ -2,19 +2,19 @@ import type { ReactNode } from "react";
 
 export interface TagProps {
   /**
-   * Текст тега.
+   * Tag text.
    */
   children: ReactNode;
   /**
-   * `light` — на світлому фоні (`canvas`, `surface`, `accent`),
-   * `dark` — на темному (`ink`): текст і контур `canvas`.
+   * `light`: on a light background (`canvas`, `surface`, `accent`),
+   * `dark`: on a dark one (`ink`): `canvas` text and outline.
    * @default "light"
    */
   tone?: "light" | "dark";
 }
 
 /**
- * Тег-пігулка без лаймової крапки. Не клікабельний.
+ * A pill tag without the lime dot. Not clickable.
  */
 export function Tag({ children, tone = "light" }: TagProps) {
   return (

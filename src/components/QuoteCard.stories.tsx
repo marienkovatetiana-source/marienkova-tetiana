@@ -17,25 +17,25 @@ const meta = {
     docs: {
       description: {
         component: `
-Картка-цитата з дією.
+A quote card with an action.
 
-**Параметри**
-- \`quote\`: текст.
-- \`children\`: дія.
+**Props**
+- \`quote\`: the text.
+- \`children\`: the action.
 
-**Варіанти й стани**
-Варіант один, сама не клікабельна; стани має кнопка.
+**Variants and states**
+One variant; the card is not clickable, the button has the states.
 
-**Токени**
+**Tokens**
 - \`surface\`, \`line\`, \`ink\`; \`text-lead\`; \`rounded-card\`; \`p-8\`, \`gap-6\`.
 
-**Коли використовувати**
-У секції «Experience».
+**When to use**
+In the experience section.
 
-**Коли не використовувати**
-Для відгуків є \`ReviewCard\`.
+**When not to use**
+For reviews use \`ReviewCard\`.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 <QuoteCard quote="..."><Button href="#" variant="soft">Resume</Button></QuoteCard>
 \`\`\`

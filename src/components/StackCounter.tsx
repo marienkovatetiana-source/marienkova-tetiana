@@ -1,15 +1,15 @@
 export interface StackCounterProps {
-  /** Номер поточної картки, починаючи з 1. */
+  /** Number of the current card, starting at 1. */
   current: number;
-  /** Скільки всього карток. */
+  /** How many cards there are. */
   total: number;
 }
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
 /**
- * Лічильник стосу «01 / 03». Прихований від скрінрідера: номери вже є в
- * картках.
+ * A stack counter "01 / 03". Hidden from screen readers: the numbers are
+ * already on the cards.
  */
 export function StackCounter({ current, total }: StackCounterProps) {
   return (

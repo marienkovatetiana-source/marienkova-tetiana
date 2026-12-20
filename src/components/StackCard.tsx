@@ -1,24 +1,24 @@
 import type { ReactNode } from "react";
 
 export interface StackCardProps {
-  /** Номер картки, наприклад «01». Без нього номера немає. */
+  /** Card number, for example "01". Without it there is no number. */
   number?: string;
-  /** Заголовок. */
+  /** Title. */
   title: string;
-  /** Текст під заголовком. */
+  /** Text under the title. */
   text?: string;
   /**
-   * `surface` — звичайна картка, `accent` — картка-заклик, `ink` — темна
-   * картка-акцент.
+   * `surface`: a normal card, `accent`: a call to action, `ink`: a dark
+   * accent card.
    * @default "surface"
    */
   tone?: "surface" | "accent" | "ink";
-  /** Дія внизу, наприклад `Button`. */
+  /** The action at the bottom, for example `Button`. */
   children?: ReactNode;
 }
 
 /**
- * Картка стосу. Липкість і накладання задає секція.
+ * A stack card. The section handles sticking and overlap.
  */
 const tones = {
   surface: "bg-surface",

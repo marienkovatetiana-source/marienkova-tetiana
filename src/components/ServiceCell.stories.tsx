@@ -16,27 +16,27 @@ const meta = {
     docs: {
       description: {
         component: `
-Клітинка сітки сервісів: мітка, назва, опис і за потреби теги.
+A cell of the services grid: label, title, description and optional tags.
 
-**Параметри**
-- \`label\`: мітка (показується великими літерами).
-- \`title\`: назва.
-- \`description\`: один рядок.
-- \`tags\`: необовʼязковий список тегів (\`Tag\`) знизу клітинки.
+**Props**
+- \`label\`: a label (shown in capitals).
+- \`title\`: the title.
+- \`description\`: one line.
+- \`tags\`: optional list of tags (\`Tag\`) at the bottom of the cell.
 
-**Варіанти й стани**
-Варіант один, не клікабельна, інтерактивних станів немає.
+**Variants and states**
+One variant, not clickable, no interactive states.
 
-**Токени**
-- \`canvas\`, \`ink\`, \`ink-muted\`; \`text-label\`, \`text-heading\`, \`text-body\`; \`p-6\`, \`gap-3\`; теги: \`gap-2\`, \`pt-3\`.
+**Tokens**
+- \`canvas\`, \`ink\`, \`ink-muted\`; \`text-label\`, \`text-heading\`, \`text-body\`; \`p-6\`, \`gap-3\`; tags: \`gap-2\`, \`pt-3\`.
 
-**Коли використовувати**
-У сітці секції «What I do»: лінії між клітинками й рамку задає сітка.
+**When to use**
+In the "What I do" grid: the grid draws the lines and the frame.
 
-**Коли не використовувати**
-Не для клікабельних карток.
+**When not to use**
+Not for clickable cards.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 <ServiceCell label="Design" title="UI/UX design" description="Interfaces built around a clear user path." tags={["Figma", "Storybook"]} />
 \`\`\`

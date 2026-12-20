@@ -16,25 +16,25 @@ const meta = {
     docs: {
       description: {
         component: `
-Тег-пігулка без лаймової крапки.
+A pill tag without the lime dot.
 
-**Параметри**
-- \`children\`: текст.
-- \`tone\`: \`light\` (за замовчуванням) або \`dark\`.
+**Props**
+- \`children\`: text.
+- \`tone\`: \`light\` (default) or \`dark\`.
 
-**Варіанти й стани**
-\`light\`: фон \`canvas\`, межа \`line\`, текст \`ink\`. \`dark\`: без заливки, межа й текст \`canvas\`, для фону \`ink\`. Не клікабельний, тому станів hover, focus, disabled немає.
+**Variants and states**
+\`light\`: \`canvas\` background, \`line\` border, \`ink\` text. \`dark\`: no fill, \`canvas\` border and text, for an \`ink\` background. Not clickable, so no hover, focus or disabled state.
 
-**Токени**
+**Tokens**
 - \`canvas\`, \`line\`, \`ink\`; \`text-label\`, \`font-display\`; \`rounded-control\`; \`px-4 py-2\`.
 
-**Коли використовувати**
-Короткі позначки на картках робіт.
+**When to use**
+Short notes on work cards.
 
-**Коли не використовувати**
-Для назв секцій є \`Badge\`.
+**When not to use**
+For section names use \`Badge\`.
 
-**Як брати в код**
+**How to use in code**
 \`\`\`tsx
 <Tag>SEO</Tag>
 <Tag tone="dark">Lead generation</Tag>
