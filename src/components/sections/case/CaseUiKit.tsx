@@ -85,9 +85,11 @@ export function CaseUiKit({
         <h2 className="font-display text-section text-ink md:text-display">
           The key pieces
         </h2>
-        <p className="max-w-prose font-text text-body text-ink md:text-lead">
-          {lead}
-        </p>
+        {lead ? (
+          <p className="max-w-prose font-text text-body text-ink md:text-lead">
+            {lead}
+          </p>
+        ) : null}
       </Reveal>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <KitCard label="Colour">

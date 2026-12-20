@@ -118,7 +118,7 @@ export async function getAdminSections(
     const solution = blocks.solution;
     sections.solution = {
       title: solution.title,
-      lead: solution.lead,
+      lead: solution.lead ?? "",
       scenes: solution.scenes,
       ...(solution.results?.length ? { results: solution.results } : {}),
       ...(solution.comparisonTitle && solution.comparison?.length
@@ -158,7 +158,7 @@ export async function getAdminSections(
   if (blocks.uikit) {
     const kit = blocks.uikit;
     sections.uiKit = {
-      lead: kit.lead,
+      lead: kit.lead ?? "",
       colors: kit.colors,
       colorColumns: kit.colorColumns === "2" ? 2 : 3,
       type: {

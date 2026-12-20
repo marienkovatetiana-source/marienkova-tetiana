@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     "/*": ["./src/content/work/**/*"],
     "/**": ["./src/content/work/**/*"],
   },
+  // The 404 page for addresses no page matches (app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   cacheComponents: true,
   partialPrefetching: true,
   // The old Vercel address sends visitors to the domain. Preview deployments

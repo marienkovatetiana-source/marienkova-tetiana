@@ -31,7 +31,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const preview = (await draftMode()).isEnabled;
   const work = await getWork(slug, preview);
-  if (!work) return {};
+  // The tab of a missing case says so too, like the 404 page.
+  if (!work) return { title: "Page not found | Tetiana Marienkova" };
   // A preview of a draft is never for search engines.
   return preview
     ? { ...workMetadata(work), robots: { index: false, follow: false } }

@@ -216,11 +216,7 @@ const caseBlocks = {
         label: "Heading",
         validation: { isRequired: true },
       }),
-      lead: fields.text({
-        label: "Intro",
-        multiline: true,
-        validation: { isRequired: true },
-      }),
+      lead: fields.text({ label: "Intro (optional)", multiline: true }),
       scenes: fields.array(
         fields.object({
           title: fields.text({
@@ -324,11 +320,7 @@ const caseBlocks = {
     label: "UI Kit",
     description: "The key pieces with their states, and accessibility.",
     schema: {
-      lead: fields.text({
-        label: "Intro",
-        multiline: true,
-        validation: { isRequired: true },
-      }),
+      lead: fields.text({ label: "Intro (optional)", multiline: true }),
       colors: fields.array(
         fields.object({
           name: fields.text({

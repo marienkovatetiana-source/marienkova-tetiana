@@ -93,6 +93,7 @@
 - Після змін у компоненті оновлюй його історію й docs у Storybook. Змінився `@theme`: онови сторінку `Foundations/Tokens` і перезапусти dev-сервери (нові класи без перезапуску можуть не з'явитися).
 - Брейкпоінти: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовуються.
 - Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють. Сторінки сайту лежать у `src/app/(site)/` (route group, адреси не змінюються); адмінка має власний кореневий layout у `src/app/(keystatic)/`.
+- Сторінка 404: `NotFoundSection`; її показують `src/app/(site)/not-found.tsx` (кейсу немає) і `src/app/global-not-found.tsx` (адреси немає; прапорець `experimental.globalNotFound`).
 - Секції сторінок лежать у `src/components/sections/`. Це не компоненти системи: історій у Storybook не потребують.
 
 ## Адмінка (Keystatic)
