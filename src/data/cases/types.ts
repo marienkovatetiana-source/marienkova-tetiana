@@ -19,6 +19,28 @@ export interface KitImage {
   alt: string;
 }
 
+/** One of the options compared under the decisions: a path, step by step. */
+export interface Option {
+  label: string;
+  title: string;
+  steps: string[];
+  points?: string[];
+  chosen?: boolean;
+}
+
+/** The client's brand colors for the compared options. */
+export interface OptionColors {
+  ink?: string;
+  accent?: string;
+  accentText?: string;
+  surface?: string;
+  line?: string;
+  /** For a dark brand: the card and the chosen step. */
+  card?: string;
+  step?: string;
+  stepText?: string;
+}
+
 /** A card of the UI Kit that shows one piece as an image. */
 export interface KitPiece {
   label: string;
@@ -83,6 +105,8 @@ export interface CaseStudy {
   };
   decisions: {
     cells: Cell[];
+    /** The rejected and the chosen option side by side. */
+    options?: { items: Option[]; colors?: OptionColors; note?: string };
     /** A second block: how the decisions were checked. */
     checks?: { title: string; cells: Cell[]; columns?: 2 | 3 };
   };

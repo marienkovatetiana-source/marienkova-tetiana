@@ -148,6 +148,24 @@ export interface CaseBlocks {
   };
   decisions?: {
     cells: BlockCell[];
+    options?: {
+      label: string;
+      title: string;
+      steps: string[];
+      points?: string[];
+      chosen?: boolean;
+    }[];
+    optionsColors?: {
+      ink?: string;
+      accent?: string;
+      accentText?: string;
+      surface?: string;
+      line?: string;
+      card?: string;
+      step?: string;
+      stepText?: string;
+    };
+    optionsNote?: string;
     checksTitle?: string;
     checks?: BlockCell[];
     checksColumns?: "2" | "3";

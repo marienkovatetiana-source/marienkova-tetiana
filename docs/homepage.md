@@ -50,11 +50,11 @@
 
 | № | Заголовок картки | Текст (розкривається) |
 |---|---|---|
-| 1 | Competitor research | I study competitors to understand the market. |
+| 1 | Competitor research | After the brief, I study competitors to understand the market. |
 | 2 | User flow | I map the key path, so the right button is always at hand. |
 | 3 | Wireframes | The structure comes first, without visual distractions. |
 | 4 | Test | I walk through the key tasks and fix what gets in the way before UI. |
-| 5 | Design in code | I code the design, so the site matches the Figma file. |
+| 5 | Design in code | I code the design to match the Figma file, then launch it. |
 
 - Картка: номер угорі праворуч (`ink-muted`), заголовок `text-heading`; фон `canvas`, рамка `line`, `rounded-card`. Іконок у системі поки немає (лише стрілки) — якщо потрібні іконки, Claude питає.
 - 1024 і 1440: дві колонки «драбинкою» — картки 2 і 4 зсунуті вниз відносно 1 і 3 (зсув кроком відступів/section-токеном, без значень у дужках). При наведенні й фокусі заголовок стає `accent-deep`, під ним розкривається текст.

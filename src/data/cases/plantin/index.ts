@@ -22,13 +22,14 @@ export const plantinCase: CaseFromAdmin = {
   sidebar: {
     facts: [
       { term: "Client", value: "Plantin Beauty Studio, Antwerp" },
-      {
-        term: "Industry",
-        value: "Beauty: nails, lashes, permanent make-up, academy",
-      },
       { term: "Year", value: "2026" },
+      {
+        term: "Status",
+        value: "Real client and real brief. Demo, not launched: the studio has since closed.",
+      },
       { term: "Role", value: "Research, UX/UI design, front-end" },
       { term: "Platform", value: "Responsive website" },
+      { term: "Tools", value: "Figma, Claude Code" },
       {
         term: "Deliverables",
         value: "9 pages and flows, UI Kit, tokens, demo site",

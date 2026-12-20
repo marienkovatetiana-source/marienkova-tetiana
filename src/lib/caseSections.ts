@@ -82,9 +82,26 @@ export async function getAdminSections(
   }
 
   if (blocks.decisions) {
-    const { cells, checksTitle, checks = [], checksColumns } = blocks.decisions;
+    const {
+      cells,
+      options = [],
+      optionsColors,
+      optionsNote,
+      checksTitle,
+      checks = [],
+      checksColumns,
+    } = blocks.decisions;
     sections.decisions = {
       cells,
+      ...(options.length
+        ? {
+            options: {
+              items: options,
+              ...(optionsColors ? { colors: optionsColors } : {}),
+              ...(optionsNote ? { note: optionsNote } : {}),
+            },
+          }
+        : {}),
       ...(checks.length && checksTitle
         ? {
             checks: {

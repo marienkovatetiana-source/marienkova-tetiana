@@ -23,14 +23,14 @@ export const viseoriCase: CaseFromAdmin = {
   sidebar: {
     facts: [
       { term: "Client", value: "VISEORI, digital agency" },
-      {
-        term: "Industry",
-        value: "Websites, SEO, Google and Meta ads, SMM, Amazon",
-      },
       { term: "Year", value: "2026" },
+      {
+        term: "Status",
+        value: "Real client and real brief. Demo, not launched. Some content is temporary.",
+      },
       { term: "Role", value: "UX/UI design, front-end" },
       { term: "Platform", value: "Responsive website" },
-      { term: "Languages", value: "English, Russian; Ukrainian in progress" },
+      { term: "Tools", value: "Figma, Claude Code" },
       {
         term: "Deliverables",
         value: "Multi-page website, UI Kit, tokens, online demo",

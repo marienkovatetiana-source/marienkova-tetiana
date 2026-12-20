@@ -2,10 +2,12 @@ import { Badge } from "@/components/Badge";
 import type { CaseStudy } from "@/data/cases/types";
 import { Reveal } from "../Reveal";
 import { CaseCells } from "./CaseCells";
+import { CaseOptions } from "./CaseOptions";
 
 export function CaseDecisions({
   number,
   cells,
+  options,
   checks,
 }: CaseStudy["decisions"] & { number: string }) {
   return (
@@ -17,6 +19,7 @@ export function CaseDecisions({
         </h2>
       </Reveal>
       <CaseCells cells={cells} />
+      {options ? <CaseOptions {...options} /> : null}
       {checks ? (
         <>
           <Reveal className="flex flex-col gap-4">

@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 const steps = [
   {
     title: "Competitor research",
-    text: "I study competitors to understand the market.",
+    text: "After the brief, I study competitors to understand the market.",
   },
   {
     title: "User flow",
@@ -21,7 +21,7 @@ const steps = [
   },
   {
     title: "Design in code",
-    text: "I code the design, so the site matches the Figma file.",
+    text: "I code the design to match the Figma file, then launch it.",
   },
 ];
 

@@ -143,6 +143,55 @@ const caseBlocks = {
     description: "What was chosen and why; an optional second row of checks.",
     schema: {
       cells: cellList("Decisions"),
+      options: fields.array(
+        fields.object({
+          label: fields.text({
+            label: "Label",
+            description: "For example Rejected or Chosen.",
+            validation: { isRequired: true },
+          }),
+          title: fields.text({
+            label: "Title",
+            validation: { isRequired: true },
+          }),
+          steps: fields.array(fields.text({ label: "Step" }), {
+            label: "Steps of the path",
+            itemLabel: (props) => props.value,
+          }),
+          points: fields.array(fields.text({ label: "Point" }), {
+            label: "Short points under the path",
+            itemLabel: (props) => props.value,
+          }),
+          chosen: fields.checkbox({ label: "Chosen", defaultValue: false }),
+        }),
+        {
+          label: "Compared options",
+          description:
+            "The options side by side under the decisions. Leave empty when there is nothing to compare.",
+          itemLabel: (props) => props.fields.title.value,
+        },
+      ),
+      optionsColors: fields.object(
+        {
+          ink: fields.text({ label: "Text and chosen steps" }),
+          accent: fields.text({ label: "Chosen border" }),
+          accentText: fields.text({ label: "Chosen label" }),
+          surface: fields.text({ label: "Background" }),
+          line: fields.text({ label: "Lines" }),
+          card: fields.text({ label: "Card (white if empty)" }),
+          step: fields.text({ label: "Chosen step (text color if empty)" }),
+          stepText: fields.text({ label: "Chosen step text (white if empty)" }),
+        },
+        {
+          label: "Comparison colors of the client brand",
+          description:
+            "Hex values, for example #0b2545. Leave empty to use the portfolio colors.",
+        },
+      ),
+      optionsNote: fields.text({
+        label: "Comparison note",
+        multiline: true,
+      }),
       checksTitle: fields.text({
         label: "Checks heading",
         description: "Leave empty when there is no second row.",
