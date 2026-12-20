@@ -8,23 +8,22 @@ tags:
   - Design system
 summary: From a one-page plan to a live site with a design system
 cover: /images/work/portfolio/cover.webp
-coverAlt: "Home page of the portfolio: I design and code interfaces that turn visitors into customers"
+coverAlt: >-
+  Home page of the portfolio: I design and code interfaces that turn visitors
+  into customers
 coverMockup: true
-ogImage: /images/work/portfolio/og.jpg
-draft: true
+ogImage: /images/work/portfolio/ogImage.jpg
+draft: false
 ---
 {% overview
    title="A portfolio that has to get me hired"
-   text="This is my own portfolio site. I wanted it to help me find a stable job in a company and still be clear to business owners. I planned it, chose the design and built it with Claude Code, and it is live at bytetiana.com."
-   /%}
+   text="This is my own portfolio site. I wanted it to help me find a stable job in a company and still be clear to business owners. I planned it, chose the design and built it with Claude Code, and it is live at bytetiana.com." /%}
 
 {% challenge
-   problems=[{title: "Recruiters first", text: "My goal is a stable job, so a recruiter has to find my work and my resume quickly."}, {title: "Clear to business owners", text: "Clients visit too, so the words stay simple, without developer terms."}, {title: "Easy to grow", text: "New work should be added in an admin, not by editing pages by hand."}]
-   /%}
+   problems=[{title: "Recruiters first", text: "My goal is a stable job, so a recruiter has to find my work and my resume quickly."}, {title: "Clear to business owners", text: "Clients visit too, so the words stay simple, without developer terms."}, {title: "Easy to grow", text: "New work should be added in an admin, not by editing pages by hand."}] /%}
 
 {% process
-   steps=[{title: "Plan", text: "A one-page plan: positioning, pages and the blocks of the home page."}, {title: "Design", text: "A first screen in Figma, then references, design tokens and components in Storybook."}, {title: "Code", text: "Next.js, TypeScript and Tailwind, built with Claude Code. Cases are edited in Keystatic."}, {title: "Check", text: "Every page at 375, 768, 1024 and 1440, then fixes for what broke."}, {title: "Launch", text: "Hosted on Vercel at bytetiana.com."}]
-   /%}
+   steps=[{title: "Plan", text: "A one-page plan: positioning, pages and the blocks of the home page.", dark: false}, {title: "Design", text: "A first screen in Figma, then references, design tokens and components in Storybook.", dark: false}, {title: "Code", text: "Next.js, TypeScript and Tailwind, built with Claude Code. Cases are edited in Keystatic.", dark: false}, {title: "Check", text: "Every page at 375, 768, 1024 and 1440, then fixes for what broke.", dark: false}, {title: "Launch", text: "Hosted on Vercel at bytetiana.com.", dark: false}] /%}
 
 ![Admin panel in a laptop: the list of case studies with their order and draft status](/images/work/portfolio/admin-macbook.webp)
 
@@ -32,14 +31,12 @@ The admin panel. I add and edit case studies here, without touching the code.
 
 {% changes
    title="What changed on the way"
-   rows=[{topic: "Positioning", planned: "Websites for companies and entrepreneurs.", now: "Interfaces that turn visitors into customers.", why: "The first screen says right away what I do, for whom and which problem I solve. I say interfaces, not websites, because my work in a team is not limited to websites."}, {topic: "First screen", planned: "View work, Resume and LinkedIn.", now: "One button: Let's work together.", why: "View work repeated the menu, and LinkedIn is already on the Contact page."}, {topic: "Contacts", planned: "No separate page.", now: "A Contact page and a form.", why: "All the ways to reach me are in one place, and the home page stays light."}]
-   /%}
+   rows=[{topic: "Positioning", planned: "Websites for companies and entrepreneurs.", now: "Interfaces that turn visitors into customers.", why: "The first screen says right away what I do, for whom and which problem I solve. I say interfaces, not websites, because my work in a team is not limited to websites."}, {topic: "First screen", planned: "View work, Resume and LinkedIn.", now: "One button: Let's work together.", why: "View work repeated the menu, and LinkedIn is already on the Contact page."}, {topic: "Contacts", planned: "No separate page.", now: "A Contact page and a form.", why: "All the ways to reach me are in one place, and the home page stays light."}] /%}
 
 {% beforeafter
    title="The first screen, then and now"
    figures=[{caption: "First version: six items in the header and two buttons.", image: "/images/work/portfolio/before-zoom.webp", imageAlt: "First version of the home page: I design and code websites for businesses starting from zero, with two buttons"}, {caption: "Now: four items and one button.", image: "/images/work/portfolio/after-zoom.webp", imageAlt: "Current home page: I design and code interfaces that turn visitors into customers, with one button"}]
-   note="The first version spoke to new businesses and offered two buttons. Now it has one action and a shorter menu."
-   /%}
+   note="The first version spoke to new businesses and offered two buttons. Now it has one action and a shorter menu." /%}
 
 {% uikit
    lead="Eight colour tokens, two typefaces, the button and the form field with their states. Each component has a story in Storybook."
@@ -47,17 +44,15 @@ The admin panel. I add and edit case studies here, without touching the code.
    colorColumns="2"
    type={image: "/images/work/portfolio/uikit-type.webp", imageAlt: "Heading sample in DM Sans: I design and code interfaces that turn visitors into customers", rounded: false, headingNote: "DM Sans · headings", sample: "From competitor research to live code, I build each interface.", textNote: "Inter · text"}
    pieces=[{label: "Button", image: "/images/work/portfolio/uikit-button.webp", imageAlt: "Button in four states: default, hover, focus, disabled with the reason under it", caption: "A disabled button says why and stays in the focus order.", wide: true, scrollLabel: "Button states, scrolls sideways", rounded: true}, {label: "Text field", image: "/images/work/portfolio/uikit-field.webp", imageAlt: "Text field in four states: default, focus, error with a message, disabled", caption: "The error is said in words, with an icon and a red border.", wide: true, scrollLabel: "Text field states, scrolls sideways", rounded: true}]
-   accessibility=[{label: "Contrast", title: "Readable", description: "Field and button borders have at least 3:1 contrast with the page."}, {label: "Touch and focus", title: "Easy to tap and see", description: "Menu targets are at least 44 px, and every control shows a focus ring."}, {label: "Errors", title: "Said in words", description: "A message under the field, tied to it for screen readers."}, {label: "Motion", title: "Off when asked", description: "With reduced motion, nothing slides or scales."}]
-   /%}
+   result=[]
+   accessibility=[{label: "Contrast", title: "Readable", description: "Field and button borders have at least 3:1 contrast with the page."}, {label: "Touch and focus", title: "Easy to tap and see", description: "Menu targets are at least 44 px, and every control shows a focus ring."}, {label: "Errors", title: "Said in words", description: "A message under the field, tied to it for screen readers."}, {label: "Motion", title: "Off when asked", description: "With reduced motion, nothing slides or scales."}] /%}
 
 {% ai
    title="Working with AI"
    tools=[{label: "Design", title: "Figma", description: "The first screen, before any code."}, {label: "Build", title: "Claude Code", description: "Code, checks and editing of the texts."}]
    prompts=[{title: "A grid on the background", prompt: "Instead of squares I would like a standard 12-column grid on the background, as in Figma, so that the layout of the blocks is visible. Let's try it before publishing.", got: "A filled grid that looked like wallpaper.", changed: "I had thin guide lines in mind. After seeing it, I went back to the squares."}, {title: "A comparison in the client's brand", prompt: "Add a comparison of the rejected and the chosen option to the case.", got: "Cards in the style of my portfolio.", changed: "I had the OKVADA brand in mind, so the cards were redone in the client's colours."}]
-   misses=[{label: "Motion", title: "How it feels", description: "AI cannot see how an animation feels. I checked the pace myself and asked for changes several times."}, {label: "Taste", title: "What looks right", description: "I chose the grid, the colours and the angle of a cover only after seeing the result."}]
-   /%}
+   misses=[{label: "Motion", title: "How it feels", description: "AI cannot see how an animation feels. I checked the pace myself and asked for changes several times."}, {label: "Taste", title: "What looks right", description: "I chose the grid, the colours and the angle of a cover only after seeing the result."}] /%}
 
 {% results
    title="How I'd know it works"
-   cells=[{label: "Success", title: "How I'd measure it", description: "Interview invitations and replies that mention the portfolio."}, {label: "Learned", title: "What I learned", description: "Choosing one main visitor made it easier to decide what to remove."}]
-   /%}
+   cells=[{label: "Success", title: "How I'd measure it", description: "Interview invitations and replies that mention the portfolio."}, {label: "Learned", title: "What I learned", description: "Choosing one main visitor made it easier to decide what to remove."}] /%}
