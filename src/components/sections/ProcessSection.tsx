@@ -45,12 +45,13 @@ export function ProcessSection() {
           From brief to a live site
         </h2>
       </Reveal>
-      {/* From `lg` every second card sits lower; the bottom padding holds the shift. */}
-      <ol className="grid gap-6 lg:grid-cols-2 lg:pb-section">
+      {/* Four in a row from `lg`, every second one a little lower, so the whole
+          section fits one screen; the bottom padding holds the shift. */}
+      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:pb-8">
         {steps.map((step, index) => (
           <li
             key={step.title}
-            className={index % 2 ? "lg:relative lg:top-section" : ""}
+            className={index % 2 ? "lg:relative lg:top-8" : ""}
           >
             <Reveal className="h-full">
               <StepCard number={index + 1} {...step} />
