@@ -52,12 +52,12 @@ export function ProcessSection() {
       {/* From `lg` four in a row with every second card a little lower, and the
           second row moved half a card to the right: nine columns, two per card.
           The bottom padding holds the shift. */}
-      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-9 lg:pb-8">
+      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-9 lg:gap-y-8 lg:pb-6">
         {steps.map((step, index) => (
           <li
             key={step.title}
             className={`lg:col-span-2 ${index === 4 ? "lg:col-start-2" : ""} ${
-              index % 2 ? "lg:relative lg:top-8" : ""
+              index % 2 ? "lg:relative lg:top-6" : ""
             }`}
           >
             <Reveal className="h-full">
