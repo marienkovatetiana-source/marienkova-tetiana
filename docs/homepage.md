@@ -44,7 +44,7 @@
 - 1024 і 1440: три колонки.
 
 ## 4. How I work — `process` (картки «драбинкою», як у himeshmehta.in)
-- Зміст: Badge «How I work»; заголовок h2 «From brief to a live site»; без підзаголовка; 7 карток. Інструменти перенесено в `services`.
+- Зміст: Badge «How I work»; заголовок h2 «From brief to a live site»; без підзаголовка; 8 карток. Інструменти перенесено в `services`.
 
 | № | Заголовок картки | Текст (розкривається) |
 |---|---|---|
@@ -53,8 +53,9 @@
 | 3 | User flow | I map the key path, so the right button is always at hand. |
 | 4 | Wireframes | The structure comes first, without visual distractions. |
 | 5 | Test | I walk through the key tasks and fix what gets in the way before UI. |
-| 6 | Design in code | I code the design to match the Figma file. |
-| 7 | Launch | I check forms, speed and SEO, put the site online and hand it over. |
+| 6 | UI design | I design the screens in Figma, with components, states and mobile. |
+| 7 | Code | I turn the Figma file into a responsive site in HTML, CSS and JavaScript. |
+| 8 | Launch | I check forms, speed and SEO, put the site online and hand it over. |
 
 - Картка: номер угорі праворуч (`ink-muted`), заголовок `text-heading`; фон `canvas`, рамка `line`, `rounded-card`. Іконок у системі поки немає (лише стрілки) — нові іконки додаються окремо.
 - 1024 і 1440: чотири колонки «драбинкою», кожна друга картка трохи нижче (зсув кроком відступів/section-токеном, без значень у дужках). При наведенні й фокусі заголовок стає `accent-deep`, під ним розкривається текст.

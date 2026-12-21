@@ -24,8 +24,12 @@ const steps = [
     text: "I walk through the key tasks and fix what gets in the way before UI.",
   },
   {
-    title: "Design in code",
-    text: "I code the design to match the Figma file.",
+    title: "UI design",
+    text: "I design the screens in Figma, with components, states and mobile.",
+  },
+  {
+    title: "Code",
+    text: "I turn the Figma file into a responsive site in HTML, CSS and JavaScript.",
   },
   {
     title: "Launch",
