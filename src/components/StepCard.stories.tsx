@@ -76,7 +76,7 @@ export const Playground: Story = {};
 export const WithImage: Story = {
   args: {
     title: "Research",
-    text: "Simulated interviews with five roles, built on my years inside the studio.",
+    text: "Interviews with five people.",
     image: { src: cover, alt: "Cover of the Plantin Beauty Studio project" },
   },
 };
