@@ -1,10 +1,8 @@
 # Сторінка «Про мене»: опис
 
-Затверджено 28 листопада 2026; того ж дня тексти відредаговано під нові умови і затверджено. Адреса `/about`. Мова сайту — англійська. Тексти нижче не змінювати без узгодження з Тетяною.
+Адреса `/about`. Мова сайту: англійська.
 
 Точки: 375 / 768 / 1024 / 1440 (без префікса / `md:` / `lg:` / `xl:`). Шапка, футер, фон-сітка й ширина контенту — спільні, див. [layout.md](layout.md); у навігації активний пункт About, у футері є посилання на цю сторінку. Відстань між секціями й поява блоків при скролі — як на головній.
-
-Оновлено 2 грудня 2026 за зауваженнями до портфоліо: біо, третя картка «Working with me», досвід таймлайном, англійська B2.
 
 Порядок секцій: top → life → how → experience (із закликом `next` унизу).
 
@@ -49,11 +47,11 @@
 - 375: одна колонка. 768: дві колонки, третя картка на всю ширину. 1024 і 1440: три в ряд.
 
 ## 4. Досвід — `experience`
-Переписано 4 грудня 2026 (прохання Тетяни): дуже стисла версія резюме, щоб рекрутер захотів відкрити PDF. Тексти — чернетка, ще не затверджені.
+Дуже стисла версія резюме, щоб рекрутер захотів відкрити PDF.
 - Компоненти: `Badge`, h2, `Button size="lg" arrow`, дві сітки `ServiceCell` у рамках.
 - Badge: «Experience». h2: «My resume in short».
-- Кнопка «Download resume (PDF)» стоїть угорі секції (сюди веде Resume у шапці): завантажує `public/Tetiana_Marienkova_UI_UX_Designer.pdf` (резюме під ATS, з телефоном; згода Тетяни, 4 грудня 2026). 375 — під заголовком на всю ширину; від `md` — праворуч від заголовка.
-- Блок навичок стоїть на темній плашці (`surface-night`, `rounded-card`), як послуги на головній, щоб сторінка не була суцільно світлою (4 грудня 2026).
+- Кнопка «Download resume (PDF)» стоїть угорі секції (сюди веде Resume у шапці): завантажує `public/Tetiana_Marienkova_UI_UX_Designer.pdf` (резюме під ATS). 375 — під заголовком на всю ширину; від `md` — праворуч від заголовка.
+- Блок навичок стоїть на темній плашці (`surface-night`, `rounded-card`), як послуги на головній, щоб сторінка не була суцільно світлою.
 - Навички (мітка · назва · опис · теги):
   - «UX» · «From research to prototype» · «I find out what people need before I draw screens.» · User Interviews, Usability Testing, User Flows, Prototyping
   - «UI» · «Design systems» · «Consistent interfaces for every screen size.» · Figma, UI Kits, Design Tokens, WCAG AA
@@ -63,7 +61,7 @@
   - «April 2022 – January 2026» · «Graphic Designer & Salon Administrator, PNS Belgium» · «Brand visuals, ad creatives, Google banners, print and social media content for the company’s businesses; client service and bookings at its beauty salon.»
   - «Education · GoIT» · «UX/UI Engineering with AI» · «2026–2027. Also Full Stack Development (2026–2027) and UI/UX Design (2026).»
   - «Languages» · «English: Upper-Intermediate (B2)» · «Ukrainian and Russian are native.»
-  - OKVADA і Plantin у досвіді не показуємо: це проєкти, а не місця роботи (рішення Тетяни, 3 грудня 2026).
+  - OKVADA і Plantin у досвіді не показуємо: це проєкти, а не місця роботи.
 - 375: усе в одну колонку. 768: навички в одну колонку, досвід і освіта у дві. 1024 і 1440: навички в три, досвід у дві.
 
 ## 5. Заклик — `next`

@@ -3,6 +3,8 @@
 Portfolio website of Tetiana Marienkova, built on its own design system.
 Live: https://www.bytetiana.com
 
+Designed by Tetiana Marienkova, built with Claude Code.
+
 Next.js (App Router), TypeScript, Tailwind CSS v4, Storybook.
 
 ## Run
@@ -25,4 +27,4 @@ The contact form sends mail through Resend and needs `RESEND_API_KEY`.
 - `src/data/cases/` — texts, scenes and timing of the case studies
 - `src/app/globals.css` — design tokens
 - `public/cases/` — screens of the case studies
-- `docs/` — decisions about pages and tokens
+- `docs/` — notes on pages and tokens

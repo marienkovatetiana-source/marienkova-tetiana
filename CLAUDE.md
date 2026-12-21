@@ -121,7 +121,6 @@
 
 ## Посилання
 
-- План сайту: [docs/План сайту-портфоліо — чернетка.md](docs/План%20сайту-портфоліо%20—%20чернетка.md)
 - Рішення про токени: [docs/token-decisions.md](docs/token-decisions.md)
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
