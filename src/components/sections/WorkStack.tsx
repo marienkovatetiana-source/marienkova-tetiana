@@ -147,6 +147,7 @@ export function WorkStack({
           />
         ) : null}
       </div>
+      {Heading === "h1" ? <h2 className="sr-only">Case studies</h2> : null}
       {/* The home page fan has its own scroll motion; the plain grid of /work
           brings its cards out one by one. */}
       {fanned ? grid : <Reveal>{grid}</Reveal>}

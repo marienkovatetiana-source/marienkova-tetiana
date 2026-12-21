@@ -2,22 +2,17 @@ import { Badge } from "@/components/Badge";
 import { DisclosureRow } from "@/components/DisclosureRow";
 import { Reveal } from "./Reveal";
 
-// For freelance clients: the doubts before the first message.
+// The doubts before the first message, from employers and clients alike.
 const questions = [
+  {
+    question: "How do you work?",
+    answer:
+      "With employers, full-time or part-time. With clients, project by project. Remotely worldwide, or hybrid in Kaunas or Vilnius.",
+  },
   {
     question: "What should I include in my first message?",
     answer:
-      "A few lines are enough: what your business does, why you need a website, a link to your current site if you have one, and when you would like to launch.",
-  },
-  {
-    question: "Can my website be in another language?",
-    answer:
-      "Yes, I can build it in any other language. I send you the translation to review, and you check with a native speaker that it sounds natural.",
-  },
-  {
-    question: "Can I get in touch if I don’t have a brief yet?",
-    answer:
-      "Yes. Describe the task in your own words. That is enough to see where to start, and I’ll ask about the rest.",
+      "A few lines are enough: what your business does, what you need, a link to your current site if you have one, and when you would like to start. You don’t need a brief yet.",
   },
   {
     question: "Can I hire you for design only?",
@@ -35,14 +30,9 @@ const questions = [
       "It depends on the number of pages and languages, the features you need, such as forms or online booking, and how ready your texts and photos are. Once these are clear, I send you an estimate before the work starts.",
   },
   {
-    question: "What if my texts and photos aren’t ready?",
+    question: "Can my website be in another language?",
     answer:
-      "You can still get in touch. I can help plan what each page needs to say and which photos it calls for. Keep in mind that the timeline depends on when the content is ready.",
-  },
-  {
-    question: "Can we work remotely, and which languages do you speak?",
-    answer:
-      "Yes. I’m based in Kaunas and work remotely worldwide. I speak English, Ukrainian and Russian, and you can follow the progress on a live page.",
+      "Yes, I can build it in any language. I send you the translation to review, and you check with a native speaker that it sounds natural. I speak English, Ukrainian and Russian.",
   },
 ];
 

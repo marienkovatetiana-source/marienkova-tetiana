@@ -1,5 +1,8 @@
+import { Button } from "@/components/Button";
 import { HeroIntro } from "@/components/motion/HeroIntro";
+import { StackCard } from "@/components/StackCard";
 import { cardProps, getWorks } from "@/lib/work";
+import { Reveal } from "./Reveal";
 import { WorkStack } from "./WorkStack";
 
 // The page of all projects: the home page's work section as a page of its own.
@@ -14,6 +17,16 @@ export async function AllWorkSection() {
         headingAs="h1"
         fan={false}
       />
+      <Reveal className="flex flex-col pt-6">
+        <StackCard
+          title="Brand and graphic design"
+          text="Logos, workwear and truck branding, price lists, business cards and flyers."
+        >
+          <Button href="/graphic" variant="secondary" arrow>
+            View graphic work
+          </Button>
+        </StackCard>
+      </Reveal>
     </HeroIntro>
   );
 }

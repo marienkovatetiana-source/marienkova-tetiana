@@ -23,7 +23,7 @@ export function AboutTeaserSection() {
           </p>
           <Link
             href="/about"
-            className="rounded-control font-display text-body text-ink underline outline-ink hover:text-accent-deep focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="rounded-control py-3 font-display text-body text-ink underline outline-ink hover:text-accent-deep focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             More about me
           </Link>

@@ -40,14 +40,14 @@ export function CaseSidebar({
             </div>
           ))}
         </dl>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex w-fit items-center gap-2 rounded-control font-display text-button text-ink hover:text-accent-deep ${focusRing}`}
+              className={`inline-flex w-fit items-center gap-2 rounded-control py-3 font-display text-button text-ink hover:text-accent-deep ${focusRing}`}
             >
               {link.label}
               <svg

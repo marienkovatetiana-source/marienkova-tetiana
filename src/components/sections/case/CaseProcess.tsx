@@ -1,7 +1,7 @@
 import { Badge } from "@/components/Badge";
-import { StepCard } from "@/components/StepCard";
 import type { CaseStudy } from "@/data/cases/types";
 import { Reveal } from "../Reveal";
+import { StepZoom } from "./StepZoom";
 
 export function CaseProcess({
   number,
@@ -23,7 +23,7 @@ export function CaseProcess({
             className={index % 2 ? "lg:relative lg:top-section" : ""}
           >
             <Reveal className="h-full">
-              <StepCard number={index + 1} {...step} />
+              <StepZoom number={index + 1} {...step} />
             </Reveal>
           </li>
         ))}

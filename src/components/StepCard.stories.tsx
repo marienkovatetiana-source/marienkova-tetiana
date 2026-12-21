@@ -25,6 +25,7 @@ A process step card.
 - \`text\`: the text, always in the markup.
 - \`image\`: optional picture between title and text (\`src\`, \`alt\`; for a string address also \`width\` and \`height\`).
 - \`code\` and \`codeLabel\`: optional code block and its accessible name.
+- \`onOpen\`: with a picture, the card opens it larger: the picture is a button with an icon, a click anywhere on the card does the same.
 - \`tone\`: \`canvas\` (light) or \`ink\` (dark, \`surface-night\`).
 
 **Variants and states**
@@ -32,7 +33,8 @@ A process step card.
 - hover and focus: \`ink-muted\` border, \`accent-deep\` title, the text appears.
 - below \`lg\` and on touch devices: the text is always visible.
 - dark (\`tone="ink"\`): colour roles are swapped; on hover and focus the title turns \`accent\` (lime), because \`accent-deep\` is unreadable on black.
-- no disabled state: the card has no action.
+- with \`onOpen\`: \`cursor-zoom-in\`; the keyboard focuses the picture button, and the text appears with it.
+- no disabled state.
 
 **Tokens**
 - \`canvas\`, \`surface\` (code block), \`line\`, \`ink\`, \`ink-muted\`, \`accent-deep\`; \`text-caption\` (code); \`text-label\`, \`text-heading\`, \`text-body\`; \`rounded-card\`; \`p-6\`, \`gap-3\`.
@@ -41,7 +43,7 @@ A process step card.
 For the steps in "How I work".
 
 **When not to use**
-Not for links or buttons.
+Not for links. The only action is opening its own picture.
 
 **How to use in code**
 \`\`\`tsx
@@ -77,6 +79,10 @@ export const WithImage: Story = {
     text: "Simulated interviews with five roles, built on my years inside the studio.",
     image: { src: cover, alt: "Cover of the Plantin Beauty Studio project" },
   },
+};
+
+export const OpensPicture: Story = {
+  args: { ...WithImage.args, onOpen: () => {} },
 };
 
 export const DarkWithCode: Story = {

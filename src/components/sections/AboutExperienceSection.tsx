@@ -42,6 +42,7 @@ const background = [
     title: "Graphic Designer & Salon Administrator, PNS Belgium",
     description:
       "Brand visuals, ad creatives, Google banners, print and social media content for the company’s businesses; client service and bookings at its beauty salon.",
+    link: { href: "/graphic", label: "See my graphic design work" },
   },
   {
     label: "Education · GoIT",
@@ -113,9 +114,21 @@ export function AboutExperienceSection() {
       </div>
       <Reveal>
         <ul className="grid overflow-hidden rounded-card border border-line md:grid-cols-2">
-          {background.map((entry, index) => (
-            <li key={entry.title} className={backgroundDividers(index)}>
-              <ServiceCell {...entry} />
+          {background.map(({ link, ...entry }, index) => (
+            <li
+              key={entry.title}
+              className={`flex flex-col bg-canvas ${backgroundDividers(index)}`}
+            >
+              <div className="flex-1">
+                <ServiceCell {...entry} />
+              </div>
+              {link ? (
+                <div className="px-6 pb-6">
+                  <Button href={link.href} variant="secondary" arrow>
+                    {link.label}
+                  </Button>
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>
