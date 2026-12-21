@@ -4,8 +4,12 @@ import { Reveal } from "./Reveal";
 
 const steps = [
   {
+    title: "Brief",
+    text: "We talk through your goals, audience and what the site has to do.",
+  },
+  {
     title: "Competitor research",
-    text: "After the brief, I study competitors to understand the market.",
+    text: "I study competitors to understand the market.",
   },
   {
     title: "User flow",
@@ -21,7 +25,11 @@ const steps = [
   },
   {
     title: "Design in code",
-    text: "I code the design to match the Figma file, then launch it.",
+    text: "I code the design to match the Figma file.",
+  },
+  {
+    title: "Launch",
+    text: "I check forms, speed and SEO, put the site online and hand it over.",
   },
 ];
 
@@ -34,10 +42,10 @@ export function ProcessSection() {
       <Reveal className="flex flex-col gap-6">
         <Badge>How I work</Badge>
         <h2 className="font-display text-section text-ink md:text-display">
-          From research to a live site
+          From brief to a live site
         </h2>
       </Reveal>
-      {/* From `lg` cards 2 and 4 sit lower; the bottom padding holds the shift. */}
+      {/* From `lg` every second card sits lower; the bottom padding holds the shift. */}
       <ol className="grid gap-6 lg:grid-cols-2 lg:pb-section">
         {steps.map((step, index) => (
           <li

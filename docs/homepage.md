@@ -44,18 +44,20 @@
 - 1024 і 1440: три колонки.
 
 ## 4. How I work — `process` (картки «драбинкою», як у himeshmehta.in)
-- Зміст: Badge «How I work»; заголовок h2 «From research to a live site»; без підзаголовка; 5 карток. Інструменти перенесено в `services`.
+- Зміст: Badge «How I work»; заголовок h2 «From brief to a live site»; без підзаголовка; 7 карток. Інструменти перенесено в `services`.
 
 | № | Заголовок картки | Текст (розкривається) |
 |---|---|---|
-| 1 | Competitor research | After the brief, I study competitors to understand the market. |
-| 2 | User flow | I map the key path, so the right button is always at hand. |
-| 3 | Wireframes | The structure comes first, without visual distractions. |
-| 4 | Test | I walk through the key tasks and fix what gets in the way before UI. |
-| 5 | Design in code | I code the design to match the Figma file, then launch it. |
+| 1 | Brief | We talk through your goals, audience and what the site has to do. |
+| 2 | Competitor research | I study competitors to understand the market. |
+| 3 | User flow | I map the key path, so the right button is always at hand. |
+| 4 | Wireframes | The structure comes first, without visual distractions. |
+| 5 | Test | I walk through the key tasks and fix what gets in the way before UI. |
+| 6 | Design in code | I code the design to match the Figma file. |
+| 7 | Launch | I check forms, speed and SEO, put the site online and hand it over. |
 
 - Картка: номер угорі праворуч (`ink-muted`), заголовок `text-heading`; фон `canvas`, рамка `line`, `rounded-card`. Іконок у системі поки немає (лише стрілки) — нові іконки додаються окремо.
-- 1024 і 1440: дві колонки «драбинкою» — картки 2 і 4 зсунуті вниз відносно 1 і 3 (зсув кроком відступів/section-токеном, без значень у дужках). При наведенні й фокусі заголовок стає `accent-deep`, під ним розкривається текст.
+- 1024 і 1440: дві колонки «драбинкою» — кожна друга картка зсунута вниз (зсув кроком відступів/section-токеном, без значень у дужках). При наведенні й фокусі заголовок стає `accent-deep`, під ним розкривається текст.
 - 375 і 768: картки одна під одною, без зсуву, текст видно завжди (на дотик наведення немає). На дотикових пристроях від 1024 текст теж видно завжди.
 - Текст карток завжди є в розмітці (скрінрідер читає його незалежно від наведення).
 
