@@ -278,6 +278,12 @@ export async function getCaseBlocks(
   return { blocks: blocks as CaseBlocks, segments };
 }
 
+// A share picture replaced under the same file name: social networks keep the
+// old one until its address changes.
+const shareImageVersions: Record<string, string> = {
+  "plantin-beauty": "?v=2",
+};
+
 /** Title, description and link preview of a case from its Keystatic entry. */
 export function workMetadata(work: Work): Metadata {
   return pageMetadata({
@@ -286,7 +292,11 @@ export function workMetadata(work: Work): Metadata {
     path: `/work/${work.slug}`,
     // No picture in the OG field: the shared one is used.
     image: work.ogImage
-      ? { ...work.ogImage, url: work.ogImage.src, alt: work.coverAlt }
+      ? {
+          ...work.ogImage,
+          url: `${work.ogImage.src}${shareImageVersions[work.slug] ?? ""}`,
+          alt: work.coverAlt,
+        }
       : null,
   });
 }

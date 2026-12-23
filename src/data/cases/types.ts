@@ -132,8 +132,10 @@ export interface CaseStudy {
   /** The project card on the left. */
   sidebar: {
     facts: { term: string; value: string }[];
-    /** Short name of the link to the demo. */
+    /** Short name of the first link: the demo, or `siteHref` when set. */
     siteName: string;
+    /** The first link instead of the demo, which the page buttons already open. */
+    siteHref?: string;
     sourceHref: string;
   };
   overview: { title: string; text: string };

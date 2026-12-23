@@ -103,7 +103,7 @@ export function CaseBody({
     >
       <CaseSidebar
         {...study.sidebar}
-        siteHref={study.demo.href}
+        siteHref={study.sidebar.siteHref ?? study.demo.href}
         contents={contents}
       />
       <div className="flex flex-col gap-section lg:w-2/3">

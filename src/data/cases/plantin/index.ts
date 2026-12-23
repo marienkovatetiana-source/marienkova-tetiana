@@ -35,7 +35,8 @@ export const plantinCase: CaseFromAdmin = {
         value: "9 pages and flows, UI Kit, tokens, demo site",
       },
     ],
-    siteName: "plantin-beauty",
+    siteName: "Storybook",
+    siteHref: `${demoHref}storybook/`,
     sourceHref: "https://github.com/marienkovatetiana-source/plantin-beauty",
   },
   statement:
