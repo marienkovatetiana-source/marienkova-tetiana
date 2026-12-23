@@ -22,7 +22,6 @@ export const plantinCase: CaseFromAdmin = {
   sidebar: {
     facts: [
       { term: "Client", value: "Plantin Beauty Studio, Antwerp" },
-      { term: "Year", value: "2026" },
       {
         term: "Status",
         value: "Real client and real brief. Demo, not launched: the studio has since closed.",

@@ -23,7 +23,6 @@ export const viseoriCase: CaseFromAdmin = {
   sidebar: {
     facts: [
       { term: "Client", value: "VISEORI, digital agency" },
-      { term: "Year", value: "2026" },
       {
         term: "Status",
         value: "Real client and real brief. Demo, not launched. Some content is temporary.",

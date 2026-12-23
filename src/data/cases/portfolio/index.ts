@@ -80,7 +80,6 @@ export const portfolioCase: CaseFromAdmin = {
   sidebar: {
     facts: [
       { term: "Client", value: "My own portfolio" },
-      { term: "Year", value: "2026" },
       { term: "Status", value: "Live at bytetiana.com." },
       { term: "Role", value: "UX/UI design, front-end" },
       { term: "Platform", value: "Responsive website" },
